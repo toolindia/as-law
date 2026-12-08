@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Partner Admin Portal — Database & Content Control | AS Law Firm & Associates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-deep: #072220;
+    --teal-primary: #0D3B38;
+    --teal-mid: #14524E;
+    --teal-soft: #E8F1F0;
+    --teal-tint: #F4F8F7;
+    --ink-dark: #101C1B;
+    --ink-muted: #425654;
+    --ink-light: #6B807E;
+    --gold-accent: #B89352;
+    --gold-light: #DFC38D;
+    --parchment: #FCFBF7;
+    --white: #FFFFFF;
+    --off-white: #F9FBFB;
+    --border-subtle: #D8E4E3;
+    --shadow-sm: 0 4px 18px rgba(7, 34, 32, 0.05);
+    --shadow-md: 0 16px 40px rgba(7, 34, 32, 0.09);
+    --shadow-lg: 0 28px 64px rgba(7, 34, 32, 0.14);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--white);
+    color: var(--ink-dark);
+    font-family: var(--font-sans);
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { overflow-x: hidden; background: var(--white); }
+
+  /* Hybrid Calligraphic Nib + Cursor Pointer (Desktop Pointer Devices) */
+  @media (hover: hover) and (pointer: fine) {
+    body, a, button, input, select, textarea, [role="button"], .interactive-card {
+      cursor: none !important;
+    }
+    #as-nib-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 999999;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+    }
+    #as-nib-cursor svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 3px 8px rgba(7, 34, 32, 0.28));
+      transition: transform 0.22s var(--ease-luxury);
+    }
+    #as-nib-cursor.is-hover svg { transform: scale(1.22) rotate(-9deg); }
+    #as-nib-cursor.is-down svg { transform: scale(0.92) rotate(5deg); }
+
+    #as-nib-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(13, 59, 56, 0.28);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999998;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.3s var(--ease-luxury), height 0.3s var(--ease-luxury), border-color 0.3s ease, background 0.3s ease;
+      will-change: transform;
+    }
+    #as-nib-trail.is-hover {
+      width: 48px;
+      height: 48px;
+      border-color: var(--gold-accent);
+      background: rgba(184, 147, 82, 0.07);
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    #as-nib-cursor, #as-nib-trail { display: none !important; }
+  }
+
+  /* Top Scroll Progress Indicator */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--teal-primary), var(--gold-accent));
+    z-index: 99990;
+    transition: width 0.08s linear;
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1.5px;
+    background: var(--gold-accent);
+    display: inline-block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Strict Scroll-Triggered Reveal System */
+  [data-anim] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  [data-anim="fade-up"] {
+    transform: translateY(36px);
+    transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+  }
+  [data-anim="fade-up"].in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .book-stage { perspective: 1800px; }
+  [data-anim="book-open"] {
+    transform-origin: left center;
+    transform: rotateY(-32deg) translateX(-22px) scale(0.96);
+    opacity: 0;
+    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury), box-shadow 1.1s var(--ease-luxury);
+  }
+  [data-anim="book-open"].in-view {
+    transform: rotateY(0deg) translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  [data-anim="book-right"] {
+    transform-origin: right center;
+    transform: rotateY(32deg) translateX(22px) scale(0.96);
+    opacity: 0;
+    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury);
+  }
+  [data-anim="book-right"].in-view {
+    transform: rotateY(0deg) translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  [data-anim="photo-reveal"] {
+    clip-path: inset(14% 0 14% 0 round 6px);
+    transform: scale(1.07);
+    opacity: 0;
+    transition: clip-path 1.15s var(--ease-luxury), transform 1.2s var(--ease-luxury), opacity 0.85s ease;
+  }
+  [data-anim="photo-reveal"].in-view {
+    clip-path: inset(0% 0 0% 0 round 6px);
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  [data-anim="text-unfold"] {
+    transform: translateY(24px) skewY(1.1deg);
+    opacity: 0;
+    transition: transform 0.9s var(--ease-luxury), opacity 0.85s ease;
+  }
+  [data-anim="text-unfold"].in-view {
+    transform: translateY(0) skewY(0deg);
+    opacity: 1;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 26px;
+    font-size: 0.89rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s var(--ease-luxury);
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--teal-primary);
+    color: var(--white);
+    border-color: var(--teal-primary);
+  }
+  .btn-primary:hover {
+    background: var(--teal-deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-gold {
+    background: var(--gold-accent);
+    color: var(--white);
+  }
+  .btn-gold:hover {
+    background: #A37F42;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--teal-primary);
+    border-color: var(--teal-primary);
+  }
+  .btn-outline:hover {
+    background: var(--teal-primary);
+    color: var(--white);
+  }
+  .btn-outline-light {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    border-color: rgba(255,255,255,0.34);
+  }
+  .btn-outline-light:hover {
+    background: var(--white);
+    color: var(--teal-deep);
+  }
+
+  /* Modal System */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 34, 32, 0.76);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99900;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--white);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 38px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    border-top: 4px solid var(--teal-primary);
+    animation: modalRise 0.38s var(--ease-luxury);
+  }
+  @keyframes modalRise {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: var(--teal-tint);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    color: var(--teal-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  <style>
+    body { background: var(--off-white); }
+    .auth-screen { min-height: 82vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .auth-card {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--teal-primary);
+      border-radius: 6px;
+      padding: 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-card h1 { font-size: 1.85rem; color: var(--teal-deep); margin-bottom: 8px; }
+    .admin-shell { display: none; padding: 36px 0 80px 0; }
+    .admin-topbar {
+      background: var(--teal-deep);
+      color: var(--white);
+      padding: 20px 28px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .tab-btn {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      padding: 11px 20px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--teal-primary); color: var(--white); border-color: var(--teal-primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .admin-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
+    .card-box {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--teal-primary);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-box h2 { font-size: 1.5rem; color: var(--teal-deep); margin-bottom: 18px; }
+    .fg { margin-bottom: 14px; }
+    .fg label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-deep);
+      margin-bottom: 5px;
+    }
+    .fc { width: 100%; padding: 10px 13px; border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-sans); font-size: 0.9rem; }
+    .fc:focus { outline: none; border-color: var(--teal-primary); }
+    .record-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--off-white);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .record-item h4 { font-family: var(--font-serif); font-size: 1.18rem; color: var(--teal-deep); margin-bottom: 4px; }
+    .record-item p { font-size: 0.83rem; color: var(--ink-muted); }
+    .btn-danger { background: #A51D24; color: var(--white); border: none; padding: 7px 12px; border-radius: 3px; font-size: 0.76rem; font-weight: 600; flex-shrink: 0; }
+    .btn-sm { padding: 7px 12px; font-size: 0.76rem; }
+    .preview-thumb { max-width: 140px; max-height: 100px; object-fit: cover; border-radius: 4px; margin-top: 8px; border: 1px solid var(--border-subtle); display: none; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--teal-deep);
+      color: var(--white);
+      border-left: 4px solid var(--gold-accent);
+      padding: 14px 22px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      z-index: 99995;
+      display: none;
+    }
+    @media (max-width: 960px) { .admin-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <span class="eyebrow">Restricted Access</span>
+      <h1>AS Law Firm Admin Portal</h1>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 22px;">Enter your Partner Security Key to manage LinkedIn-style publications, Base64 gallery uploads, regional branches, and client briefs.</p>
+      <form id="loginForm">
+        <div class="fg">
+          <label for="adminPinInput">Security Key (PIN)</label>
+          <input type="password" id="adminPinInput" class="fc" required placeholder="Enter Security PIN">
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; margin-top: 8px;">Authenticate &amp; Open Console</button>
+        <div id="authErr" style="color: #A51D24; font-size: 0.84rem; margin-top: 12px; display: none;"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="container admin-shell" id="adminShell">
+    <div class="admin-topbar">
+      <div>
+        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light);">AS Law Firm &amp; Associates</div>
+        <h1 style="font-size: 1.65rem; color: var(--white);">Chambers Database &amp; Content Console</h1>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-outline-light btn-sm" onclick="refreshAllAdminData()">Sync Database</button>
+        <button class="btn btn-gold btn-sm" onclick="logoutAdmin()">Lock Console</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" data-tab="tabBlogs">Blogs &amp; Legal Posts</button>
+      <button class="tab-btn" data-tab="tabGallery">Gallery (Base64 Upload)</button>
+      <button class="tab-btn" data-tab="tabBranches">Branches &amp; Lawyers</button>
+      <button class="tab-btn" data-tab="tabConsults">Client Briefs</button>
+      <button class="tab-btn" data-tab="tabSettings">Firm Settings &amp; Social URLs</button>
+    </div>
+
+    <div class="panel active" id="tabBlogs">
+      <div class="admin-grid">
+        <form class="card-box" id="blogForm">
+          <h2>Publish LinkedIn-Style Legal Post</h2>
+          <div class="fg">
+            <label>Headline *</label>
+            <input type="text" id="bHeadline" class="fc" required placeholder="e.g., Constitutional Scope of Article 226 in Statutory Adjudications">
+          </div>
+          <div class="fg">
+            <label>Practice Category *</label>
+            <input type="text" id="bCategory" class="fc" required value="Constitutional Law" placeholder="Category">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="fg">
+              <label>Author Name</label>
+              <input type="text" id="bAuthor" class="fc" value="Adv. Satyapal Yadav">
+            </div>
+            <div class="fg">
+              <label>Author Designation</label>
+              <input type="text" id="bRole" class="fc" value="Founding Principal | AS Law Firm & Associates">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Executive Summary *</label>
+            <textarea id="bSummary" class="fc" rows="2" required placeholder="Concise overview displayed in post feed..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Full Article Body *</label>
+            <textarea id="bContent" class="fc" rows="6" required placeholder="Write detailed legal commentary, constitutional articles, and takeaways..."></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="fg">
+              <label>Read Time</label>
+              <input type="text" id="bReadTime" class="fc" value="6 min read">
+            </div>
+            <div class="fg">
+              <label>Feature in Dark Footer?</label>
+              <select id="bFooter" class="fc">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Cover Image (Optional - Auto Converts to Drive URL)</label>
+            <input type="file" id="bImageFile" class="fc" accept="image/*" onchange="previewFile(this, 'bPreview')">
+            <img id="bPreview" class="preview-thumb" alt="">
+          </div>
+          <button type="submit" class="btn btn-primary" id="bSaveBtn" style="width:100%;">Publish Article to Live Site</button>
+        </form>
+
+        <div class="card-box">
+          <h2>Published Articles (<span id="blogCount">0</span>)</h2>
+          <div id="adminBlogsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="tabGallery">
+      <div class="admin-grid">
+        <form class="card-box" id="galleryForm">
+          <h2>Upload Photograph (Base64 &rarr; Drive URL)</h2>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 16px;">Select an image from your device. It will be converted to Base64, uploaded to Google Drive, and stored as a fast public URL in your Google Sheet.</p>
+          <div class="fg">
+            <label>Photo Title *</label>
+            <input type="text" id="gTitle" class="fc" required placeholder="e.g., New Delhi Headquarters Chambers">
+          </div>
+          <div class="fg">
+            <label>Category</label>
+            <input type="text" id="gCategory" class="fc" value="Chambers & Seminars" placeholder="e.g., Chambers, Seminars, Bar Events">
+          </div>
+          <div class="fg">
+            <label>Caption / Description</label>
+            <textarea id="gCaption" class="fc" rows="2" placeholder="Optional caption for gallery lightbox..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Select Image File *</label>
+            <input type="file" id="gFile" class="fc" accept="image/*" required onchange="previewFile(this, 'gPreview')">
+            <img id="gPreview" class="preview-thumb" alt="">
+          </div>
+          <button type="submit" class="btn btn-primary" id="gSaveBtn" style="width:100%;">Upload &amp; Save to Gallery</button>
+        </form>
+
+        <div class="card-box">
+          <h2>Live Gallery Archive (<span id="galCount">0</span>)</h2>
+          <div id="adminGalleryList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="tabBranches">
+      <div class="admin-grid">
+        <form class="card-box" id="branchForm">
+          <h2>Add Regional Branch &amp; Resident Counsel</h2>
+          <div class="fg">
+            <label>Branch Name *</label>
+            <input type="text" id="brName" class="fc" required placeholder="e.g., Mumbai Regional Chambers">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="fg">
+              <label>City &amp; State *</label>
+              <input type="text" id="brCity" class="fc" required placeholder="e.g., Mumbai, Maharashtra">
+            </div>
+            <div class="fg">
+              <label>Headquarters?</label>
+              <select id="brHq" class="fc">
+                <option value="No">Branch Office</option>
+                <option value="Yes">Headquarters (HQ)</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Full Street Address *</label>
+            <textarea id="brAddress" class="fc" rows="2" required placeholder="Complete office address..."></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="fg">
+              <label>Branch Phone</label>
+              <input type="text" id="brPhone" class="fc" placeholder="+91 ...">
+            </div>
+            <div class="fg">
+              <label>Branch Email</label>
+              <input type="email" id="brEmail" class="fc" placeholder="branch@aslawfirm.in">
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border-subtle); margin: 16px 0;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;">Resident Lawyer Profile (Optional)</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="fg">
+              <label>Advocate / Partner Name</label>
+              <input type="text" id="brLawyerName" class="fc" placeholder="Optional">
+            </div>
+            <div class="fg">
+              <label>Designation / Practice</label>
+              <input type="text" id="brLawyerDesig" class="fc" placeholder="Optional">
+            </div>
+          </div>
+          <div class="fg">
+            <label>Advocate Profile Note</label>
+            <textarea id="brLawyerBio" class="fc" rows="2" placeholder="Optional brief profile..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Advocate Photo (Optional)</label>
+            <input type="file" id="brLawyerFile" class="fc" accept="image/*" onchange="previewFile(this, 'brPreview')">
+            <img id="brPreview" class="preview-thumb" alt="">
+          </div>
+          <button type="submit" class="btn btn-primary" id="brSaveBtn" style="width:100%;">Save Branch to Directory</button>
+        </form>
+
+        <div class="card-box">
+          <h2>Active Chambers &amp; Branches (<span id="branchCount">0</span>)</h2>
+          <div id="adminBranchesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="tabConsults">
+      <div class="card-box">
+        <h2>Client Brief Submissions (<span id="consultCount">0</span>)</h2>
+        <div id="adminConsultsList"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="tabSettings">
+      <form class="card-box" id="settingsForm" style="max-width: 760px;">
+        <h2>Firm Settings &amp; Social Media Links</h2>
+        <div class="fg">
+          <label>Headquarters Address</label>
+          <input type="text" id="setAddress" class="fc">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="fg">
+            <label>Contact Numbers</label>
+            <input type="text" id="setPhones" class="fc">
+          </div>
+          <div class="fg">
+            <label>Official Email</label>
+            <input type="email" id="setEmail" class="fc">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Hero Portrait Image URL</label>
+          <input type="url" id="setFounderImg" class="fc">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="fg">
+            <label>LinkedIn URL</label>
+            <input type="url" id="setLinkedin" class="fc">
+          </div>
+          <div class="fg">
+            <label>Facebook URL</label>
+            <input type="url" id="setFacebook" class="fc">
+          </div>
+          <div class="fg">
+            <label>Instagram URL</label>
+            <input type="url" id="setInstagram" class="fc">
+          </div>
+          <div class="fg">
+            <label>YouTube URL</label>
+            <input type="url" id="setYoutube" class="fc">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Update Admin Security PIN (Leave blank to keep current PIN)</label>
+          <input type="text" id="setNewPin" class="fc" placeholder="Enter new PIN only if changing">
+        </div>
+        <button type="submit" class="btn btn-primary" id="setSaveBtn">Save All Settings</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+
+<div id="scroll-progress"></div>
+<div id="as-nib-trail"></div>
+<div id="as-nib-cursor" aria-hidden="true">
+  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.5 3.5L13.8 27.5L17.4 18.2L26.8 14.5L3.5 3.5Z" fill="#0D3B38" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M3.5 3.5L15.6 16.4" stroke="#DFC38D" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="16.4" cy="17.2" r="1.7" fill="#B89352"/>
+  </svg>
+</div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
+
+  (function initPenCursor() {
+    const nib = document.getElementById('as-nib-cursor');
+    const trail = document.getElementById('as-nib-trail');
+    if (!nib || !trail || window.matchMedia('(pointer: coarse)').matches) return;
+
+    let mx = -100, my = -100, tx = -100, ty = -100;
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      nib.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
+    }, { passive: true });
+
+    function animateTrail() {
+      tx += (mx - tx) * 0.18;
+      ty += (my - ty) * 0.18;
+      trail.style.transform = `translate3d(${tx - 17}px, ${ty - 17}px, 0)`;
+      requestAnimationFrame(animateTrail);
+    }
+    requestAnimationFrame(animateTrail);
+
+    document.addEventListener('mousedown', () => nib.classList.add('is-down'));
+    document.addEventListener('mouseup', () => nib.classList.remove('is-down'));
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, input, select, textarea, [role="button"], .interactive-card')) {
+        nib.classList.add('is-hover');
+        trail.classList.add('is-hover');
+      } else {
+        nib.classList.remove('is-hover');
+        trail.classList.remove('is-hover');
+      }
+    });
+  })();
+
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    const bar = document.getElementById('scroll-progress');
+    if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+  }, { passive: true });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.getAttribute('data-delay') || 0;
+        setTimeout(() => {
+          entry.target.classList.add('in-view');
+        }, Number(delay));
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+
+  function observeAnimations(scope = document) {
+    scope.querySelectorAll('[data-anim]').forEach(el => revealObserver.observe(el));
+  }
+  document.addEventListener('DOMContentLoaded', () => observeAnimations());
+
+  async function fetchFirmData(action = 'all') {
+    const cacheKey = 'aslaw_cache_' + action;
+    try {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Date.now() - parsed._ts < 45000) {
+          return parsed.data;
+        }
+      }
+    } catch (e) {}
+
+    const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
+    const data = await res.json();
+    try {
+      sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data }));
+    } catch (e) {}
+    return data;
+  }
+
+  function escapeHTML(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+</script>
+
+<script>
+  let ADMIN_PIN = sessionStorage.getItem('aslaw_admin_pin') || '';
+  let ADMIN_DATA = { blogs: [], gallery: [], branches: [], consultations: [], settings: [] };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  function previewFile(input, imgId) {
+    const img = document.getElementById(imgId);
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        img.src = e.target.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function readFileAsBase64(fileInput) {
+    return new Promise((resolve) => {
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) return resolve(null);
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      reader.onload = () => resolve({ base64: reader.result, mime: file.type });
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function apiPost(payload) {
+    payload.pin = ADMIN_PIN;
+    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+    return await res.json();
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('authErr');
+    btn.disabled = true;
+    btn.textContent = 'Verifying Security Key...';
+    err.style.display = 'none';
+
+    ADMIN_PIN = document.getElementById('adminPinInput').value.trim();
+    try {
+      const resp = await apiPost({ action: 'verifyPin' });
+      if (resp.status === 'success') {
+        sessionStorage.setItem('aslaw_admin_pin', ADMIN_PIN);
+        ADMIN_DATA = resp.data;
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('adminShell').style.display = 'block';
+        renderAdminConsole();
+      } else {
+        err.textContent = resp.message || 'Invalid Security PIN.';
+        err.style.display = 'block';
+      }
+    } catch (ex) {
+      err.textContent = 'Connection error. Verify Apps Script deployment access.';
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Authenticate & Open Console';
+    }
+  });
+
+  function logoutAdmin() {
+    sessionStorage.removeItem('aslaw_admin_pin');
+    ADMIN_PIN = '';
+    location.reload();
+  }
+
+  async function refreshAllAdminData() {
+    showToast('Synchronizing with Google Sheets...');
+    const resp = await apiPost({ action: 'verifyPin' });
+    if (resp.status === 'success') {
+      ADMIN_DATA = resp.data;
+      sessionStorage.clear();
+      sessionStorage.setItem('aslaw_admin_pin', ADMIN_PIN);
+      renderAdminConsole();
+      showToast('Database synchronized.');
+    }
+  }
+
+  function renderAdminConsole() {
+    const blogs = ADMIN_DATA.blogs || [];
+    document.getElementById('blogCount').textContent = blogs.length;
+    document.getElementById('adminBlogsList').innerHTML = blogs.map(b => `
+      <div class="record-item">
+        <div>
+          <h4>${escapeHTML(b.Headline)}</h4>
+          <p><strong>${escapeHTML(b.Category)}</strong> &bull; By ${escapeHTML(b.Author_Name)}</p>
+        </div>
+        <button class="btn-danger" onclick="deleteItem('Blogs', '${escapeHTML(b.ID)}')">Delete</button>
+      </div>
+    `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No articles found.</p>';
+
+    const gal = ADMIN_DATA.gallery || [];
+    document.getElementById('galCount').textContent = gal.length;
+    document.getElementById('adminGalleryList').innerHTML = gal.map(g => `
+      <div class="record-item">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <img src="${escapeHTML(g.Image_URL)}" style="width:62px; height:62px; object-fit:cover; border-radius:4px;" alt="">
+          <div>
+            <h4>${escapeHTML(g.Title)}</h4>
+            <p>${escapeHTML(g.Category)}</p>
+          </div>
+        </div>
+        <button class="btn-danger" onclick="deleteItem('Gallery', '${escapeHTML(g.ID)}')">Delete</button>
+      </div>
+    `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No gallery photos uploaded yet.</p>';
+
+    const branches = ADMIN_DATA.branches || [];
+    document.getElementById('branchCount').textContent = branches.length;
+    document.getElementById('adminBranchesList').innerHTML = branches.map(br => `
+      <div class="record-item">
+        <div>
+          <h4>${escapeHTML(br.Branch_Name)} ${String(br.Is_HQ).toLowerCase() === 'yes' ? '(HQ)' : ''}</h4>
+          <p>${escapeHTML(br.Full_Address)}</p>
+          ${br.Lawyer_Name ? `<p style="color:var(--teal-primary); font-weight:600; margin-top:4px;">Counsel: ${escapeHTML(br.Lawyer_Name)}</p>` : ''}
+        </div>
+        <button class="btn-danger" onclick="deleteItem('Branches', '${escapeHTML(br.ID)}')">Delete</button>
+      </div>
+    `).join('');
+
+    const consults = ADMIN_DATA.consultations || [];
+    document.getElementById('consultCount').textContent = consults.length;
+    document.getElementById('adminConsultsList').innerHTML = consults.map(c => `
+      <div class="record-item">
+        <div>
+          <h4>${escapeHTML(c.Client_Name)} &mdash; <span style="font-family:var(--font-sans); font-size:0.85rem; color:var(--teal-primary);">${escapeHTML(c.Phone)}</span></h4>
+          <p><strong>${escapeHTML(c.Practice_Area)}</strong> | Forum: ${escapeHTML(c.Forum_Location || 'Not specified')}</p>
+          <p style="margin-top:6px; color:var(--ink-dark);">${escapeHTML(c.Case_Summary)}</p>
+        </div>
+        <button class="btn-danger" onclick="deleteItem('Consultations', '${escapeHTML(c.ID)}')">Remove</button>
+      </div>
+    `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No client briefs logged yet.</p>';
+
+    const sMap = {};
+    (ADMIN_DATA.settings || []).forEach(r => { sMap[r.Key] = r.Value; });
+    document.getElementById('setAddress').value = sMap.hq_address || '';
+    document.getElementById('setPhones').value = sMap.phones || '';
+    document.getElementById('setEmail').value = sMap.email || '';
+    document.getElementById('setFounderImg').value = sMap.founder_image || '';
+    document.getElementById('setLinkedin').value = sMap.linkedin_url || '';
+    document.getElementById('setFacebook').value = sMap.facebook_url || '';
+    document.getElementById('setInstagram').value = sMap.instagram_url || '';
+    document.getElementById('setYoutube').value = sMap.youtube_url || '';
+  }
+
+  async function deleteItem(sheetName, id) {
+    if (!confirm('Remove this record permanently from Google Sheets?')) return;
+    showToast('Deleting record...');
+    const res = await apiPost({ action: 'deleteRecord', sheetName, id });
+    if (res.status === 'success') await refreshAllAdminData();
+    else showToast(res.message || 'Delete failed.');
+  }
+
+  document.getElementById('blogForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('bSaveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Publishing to Database...';
+    const fileData = await readFileAsBase64(document.getElementById('bImageFile'));
+    const res = await apiPost({
+      action: 'saveBlog',
+      headline: document.getElementById('bHeadline').value.trim(),
+      category: document.getElementById('bCategory').value.trim(),
+      author_name: document.getElementById('bAuthor').value.trim(),
+      author_role: document.getElementById('bRole').value.trim(),
+      summary: document.getElementById('bSummary').value.trim(),
+      full_content: document.getElementById('bContent').value.trim(),
+      read_time: document.getElementById('bReadTime').value.trim(),
+      featured_in_footer: document.getElementById('bFooter').value,
+      cover_image_base64: fileData ? fileData.base64 : '',
+      mime_type: fileData ? fileData.mime : ''
+    });
+    btn.disabled = false;
+    btn.textContent = 'Publish Article to Live Site';
+    if (res.status === 'success') {
+      e.target.reset();
+      document.getElementById('bPreview').style.display = 'none';
+      await refreshAllAdminData();
+      showToast('Article published successfully.');
+    } else showToast(res.message || 'Error saving blog.');
+  });
+
+  document.getElementById('galleryForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('gSaveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Encoding Base64 & Uploading to Drive...';
+    const fileData = await readFileAsBase64(document.getElementById('gFile'));
+    if (!fileData) {
+      btn.disabled = false;
+      btn.textContent = 'Upload & Save to Gallery';
+      return showToast('Please select an image file.');
+    }
+    const res = await apiPost({
+      action: 'addGallery',
+      title: document.getElementById('gTitle').value.trim(),
+      category: document.getElementById('gCategory').value.trim(),
+      caption: document.getElementById('gCaption').value.trim(),
+      image_base64: fileData.base64,
+      mime_type: fileData.mime
+    });
+    btn.disabled = false;
+    btn.textContent = 'Upload & Save to Gallery';
+    if (res.status === 'success') {
+      e.target.reset();
+      document.getElementById('gPreview').style.display = 'none';
+      await refreshAllAdminData();
+      showToast('Photo uploaded and saved as public URL.');
+    } else showToast(res.message || 'Upload failed.');
+  });
+
+  document.getElementById('branchForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('brSaveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving Branch & Counsel...';
+    const fileData = await readFileAsBase64(document.getElementById('brLawyerFile'));
+    const res = await apiPost({
+      action: 'saveBranch',
+      branch_name: document.getElementById('brName').value.trim(),
+      city_state: document.getElementById('brCity').value.trim(),
+      is_hq: document.getElementById('brHq').value,
+      full_address: document.getElementById('brAddress').value.trim(),
+      contact_phone: document.getElementById('brPhone').value.trim(),
+      branch_email: document.getElementById('brEmail').value.trim(),
+      lawyer_name: document.getElementById('brLawyerName').value.trim(),
+      lawyer_designation: document.getElementById('brLawyerDesig').value.trim(),
+      lawyer_bio: document.getElementById('brLawyerBio').value.trim(),
+      lawyer_photo_base64: fileData ? fileData.base64 : '',
+      mime_type: fileData ? fileData.mime : ''
+    });
+    btn.disabled = false;
+    btn.textContent = 'Save Branch to Directory';
+    if (res.status === 'success') {
+      e.target.reset();
+      document.getElementById('brPreview').style.display = 'none';
+      await refreshAllAdminData();
+      showToast('Branch & counsel saved.');
+    } else showToast(res.message || 'Error saving branch.');
+  });
+
+  document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('setSaveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Updating Settings...';
+    const updates = {
+      hq_address: document.getElementById('setAddress').value.trim(),
+      phones: document.getElementById('setPhones').value.trim(),
+      email: document.getElementById('setEmail').value.trim(),
+      founder_image: document.getElementById('setFounderImg').value.trim(),
+      linkedin_url: document.getElementById('setLinkedin').value.trim(),
+      facebook_url: document.getElementById('setFacebook').value.trim(),
+      instagram_url: document.getElementById('setInstagram').value.trim(),
+      youtube_url: document.getElementById('setYoutube').value.trim()
+    };
+    const newPin = document.getElementById('setNewPin').value.trim();
+    if (newPin) updates.admin_pin = newPin;
+
+    const res = await apiPost({ action: 'updateSettings', settings: updates });
+    btn.disabled = false;
+    btn.textContent = 'Save All Settings';
+    if (res.status === 'success') {
+      if (newPin) {
+        ADMIN_PIN = newPin;
+        sessionStorage.setItem('aslaw_admin_pin', newPin);
+      }
+      await refreshAllAdminData();
+      showToast('Settings updated across website.');
+    } else showToast(res.message || 'Settings update failed.');
+  });
+
+  if (ADMIN_PIN) {
+    apiPost({ action: 'verifyPin' }).then(resp => {
+      if (resp.status === 'success') {
+        ADMIN_DATA = resp.data;
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('adminShell').style.display = 'block';
+        renderAdminConsole();
+      }
+    }).catch(() => {});
+  }
+</script>
+</body>
+</html>
