@@ -2,49 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Partner Admin Portal — Database & Content Control | AS Law Firm & Associates</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Partner Admin Console | AS Law Firm & Associates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --teal-deep: #072220;
-    --teal-primary: #0D3B38;
-    --teal-mid: #14524E;
-    --teal-soft: #E8F1F0;
-    --teal-tint: #F4F8F7;
-    --ink-dark: #101C1B;
-    --ink-muted: #425654;
-    --ink-light: #6B807E;
-    --gold-accent: #B89352;
-    --gold-light: #DFC38D;
-    --parchment: #FCFBF7;
-    --white: #FFFFFF;
-    --off-white: #F9FBFB;
-    --border-subtle: #D8E4E3;
-    --shadow-sm: 0 4px 18px rgba(7, 34, 32, 0.05);
-    --shadow-md: 0 16px 40px rgba(7, 34, 32, 0.09);
-    --shadow-lg: 0 28px 64px rgba(7, 34, 32, 0.14);
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --teal-950: #061D1B;
+    --teal-900: #0A2E2B;
+    --teal-800: #0D3B38;
+    --teal-700: #15524E;
+    --teal-100: #E8F0EF;
+    --teal-50:  #F5F9F8;
+    --gold-600: #9E7B3E;
+    --gold-500: #B89352;
+    --gold-300: #DFC38D;
+    --ink-900:  #111B1A;
+    --ink-700:  #384A48;
+    --ink-500:  #5F7371;
+    --line:     #DCE5E4;
+    --bg-soft:  #F9FAFA;
+    --white:    #FFFFFF;
+    --serif:    'Cormorant Garamond', Georgia, serif;
+    --sans:     'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+    --radius:   6px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html {
     scroll-behavior: smooth;
+    font-size: 16px;
     background: var(--white);
-    color: var(--ink-dark);
-    font-family: var(--font-sans);
-    line-height: 1.72;
+    color: var(--ink-900);
+    font-family: var(--sans);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 
   body { overflow-x: hidden; background: var(--white); }
 
-  /* Hybrid Calligraphic Nib + Cursor Pointer (Desktop Pointer Devices) */
+  img { max-width: 100%; display: block; }
+
+  /* Hybrid Calligraphic Nib + Cursor Pointer (Desktop Pointer Devices Only) */
   @media (hover: hover) and (pointer: fine) {
     body, a, button, input, select, textarea, [role="button"], .interactive-card {
       cursor: none !important;
@@ -53,8 +56,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       pointer-events: none;
       z-index: 999999;
       transform: translate3d(-100px, -100px, 0);
@@ -63,259 +66,274 @@
     #as-nib-cursor svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 3px 8px rgba(7, 34, 32, 0.28));
-      transition: transform 0.22s var(--ease-luxury);
+      filter: drop-shadow(0 2px 6px rgba(6, 29, 27, 0.25));
+      transition: transform 0.2s var(--ease);
     }
-    #as-nib-cursor.is-hover svg { transform: scale(1.22) rotate(-9deg); }
-    #as-nib-cursor.is-down svg { transform: scale(0.92) rotate(5deg); }
+    #as-nib-cursor.is-hover svg { transform: scale(1.2) rotate(-8deg); }
+    #as-nib-cursor.is-down svg { transform: scale(0.92) rotate(4deg); }
 
     #as-nib-trail {
       position: fixed;
       top: 0;
       left: 0;
-      width: 34px;
-      height: 34px;
-      border: 1px solid rgba(13, 59, 56, 0.28);
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(13, 59, 56, 0.24);
       border-radius: 50%;
       pointer-events: none;
       z-index: 999998;
       transform: translate3d(-100px, -100px, 0);
-      transition: width 0.3s var(--ease-luxury), height 0.3s var(--ease-luxury), border-color 0.3s ease, background 0.3s ease;
+      transition: width 0.28s var(--ease), height 0.28s var(--ease), border-color 0.28s ease, background 0.28s ease;
       will-change: transform;
     }
     #as-nib-trail.is-hover {
-      width: 48px;
-      height: 48px;
-      border-color: var(--gold-accent);
-      background: rgba(184, 147, 82, 0.07);
+      width: 44px;
+      height: 44px;
+      border-color: var(--gold-500);
+      background: rgba(184, 147, 82, 0.06);
     }
   }
   @media (hover: none), (pointer: coarse) {
     #as-nib-cursor, #as-nib-trail { display: none !important; }
   }
 
-  /* Top Scroll Progress Indicator */
+  /* Reading Progress Bar */
   #scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
     height: 3px;
     width: 0%;
-    background: linear-gradient(90deg, var(--teal-primary), var(--gold-accent));
+    background: linear-gradient(90deg, var(--teal-800), var(--gold-500));
     z-index: 99990;
-    transition: width 0.08s linear;
   }
 
-  h1, h2, h3, h4, .serif {
-    font-family: var(--font-serif);
+  /* Container & Rhythm */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4vw, 32px);
+  }
+
+  .section {
+    padding: clamp(56px, 8vw, 96px) 0;
+  }
+
+  /* Typography Hierarchy */
+  h1, h2, h3, .serif {
+    font-family: var(--serif);
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.18;
+    letter-spacing: -0.015em;
+    line-height: 1.16;
   }
 
-  .eyebrow {
+  .kicker {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--teal-mid);
-    margin-bottom: 14px;
+    color: var(--teal-700);
+    margin-bottom: 12px;
   }
-  .eyebrow::before {
+  .kicker::before {
     content: "";
-    width: 26px;
+    width: 22px;
     height: 1.5px;
-    background: var(--gold-accent);
-    display: inline-block;
+    background: var(--gold-500);
   }
 
-  .container {
-    width: 100%;
-    max-width: 1260px;
-    margin: 0 auto;
-    padding: 0 24px;
+  .section-header {
+    max-width: 68ch;
+    margin-bottom: clamp(32px, 5vw, 48px);
+  }
+  .section-header h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    color: var(--teal-900);
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    font-size: clamp(0.96rem, 1.3vw, 1.04rem);
+    color: var(--ink-700);
   }
 
-  /* Strict Scroll-Triggered Reveal System (Animates strictly upon scrolling into viewport) */
-  [data-anim] {
-    opacity: 0;
-    will-change: transform, opacity;
-  }
-  [data-anim="fade-up"] {
-    transform: translateY(36px);
-    transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
-  }
-  [data-anim="fade-up"].in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .book-stage { perspective: 1800px; }
-  [data-anim="book-open"] {
-    transform-origin: left center;
-    transform: rotateY(-32deg) translateX(-22px) scale(0.96);
-    opacity: 0;
-    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury), box-shadow 1.1s var(--ease-luxury);
-  }
-  [data-anim="book-open"].in-view {
-    transform: rotateY(0deg) translateX(0) scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="book-right"] {
-    transform-origin: right center;
-    transform: rotateY(32deg) translateX(22px) scale(0.96);
-    opacity: 0;
-    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury);
-  }
-  [data-anim="book-right"].in-view {
-    transform: rotateY(0deg) translateX(0) scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="photo-reveal"] {
-    clip-path: inset(14% 0 14% 0 round 6px);
-    transform: scale(1.07);
-    opacity: 0;
-    transition: clip-path 1.15s var(--ease-luxury), transform 1.2s var(--ease-luxury), opacity 0.85s ease;
-  }
-  [data-anim="photo-reveal"].in-view {
-    clip-path: inset(0% 0 0% 0 round 6px);
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="text-unfold"] {
-    transform: translateY(24px) skewY(1.1deg);
-    opacity: 0;
-    transition: transform 0.9s var(--ease-luxury), opacity 0.85s ease;
-  }
-  [data-anim="text-unfold"].in-view {
-    transform: translateY(0) skewY(0deg);
-    opacity: 1;
-  }
-
-  /* Buttons */
+  /* Touch-Friendly Buttons (>= 44px height) */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 13px 26px;
-    font-size: 0.89rem;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 24px;
+    font-size: 0.88rem;
     font-weight: 600;
-    border-radius: 4px;
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: all 0.3s var(--ease-luxury);
     border: 1px solid transparent;
+    transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   }
-  .btn-primary {
-    background: var(--teal-primary);
-    color: var(--white);
-    border-color: var(--teal-primary);
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--teal-800); color: var(--white); border-color: var(--teal-800); }
+  .btn-primary:hover { background: var(--teal-900); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10, 46, 43, 0.16); }
+  .btn-gold { background: var(--gold-500); color: var(--white); }
+  .btn-gold:hover { background: var(--gold-600); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--teal-800); border-color: var(--teal-800); }
+  .btn-outline:hover { background: var(--teal-800); color: var(--white); }
+  .btn-ghost-light { background: rgba(255,255,255,0.08); color: var(--white); border-color: rgba(255,255,255,0.28); }
+  .btn-ghost-light:hover { background: var(--white); color: var(--teal-900); }
+
+  /* Strict Scroll-Triggered Reveal & 3D Book-Opening Animations */
+  [data-anim] { opacity: 0; will-change: transform, opacity; }
+  [data-anim="fade-up"] { transform: translateY(28px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+  [data-anim="fade-up"].in-view { opacity: 1; transform: translateY(0); }
+
+  .book-stage { perspective: 1600px; }
+  [data-anim="book-open"] {
+    transform-origin: left center;
+    transform: rotateY(-24deg) translateX(-14px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.95s var(--ease), opacity 0.75s var(--ease);
   }
-  .btn-primary:hover {
-    background: var(--teal-deep);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  [data-anim="book-open"].in-view { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+
+  [data-anim="book-right"] {
+    transform-origin: right center;
+    transform: rotateY(24deg) translateX(14px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.95s var(--ease), opacity 0.75s var(--ease);
   }
-  .btn-gold {
-    background: var(--gold-accent);
-    color: var(--white);
+  [data-anim="book-right"].in-view { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+
+  [data-anim="photo-reveal"] {
+    clip-path: inset(10% 0 10% 0 round 6px);
+    transform: scale(1.04);
+    opacity: 0;
+    transition: clip-path 1s var(--ease), transform 1.05s var(--ease), opacity 0.75s ease;
   }
-  .btn-gold:hover {
-    background: #A37F42;
-    transform: translateY(-2px);
+  [data-anim="photo-reveal"].in-view { clip-path: inset(0 0 0 0 round 6px); transform: scale(1); opacity: 1; }
+
+  [data-anim="text-unfold"] {
+    transform: translateY(18px);
+    opacity: 0;
+    transition: transform 0.8s var(--ease), opacity 0.75s ease;
   }
-  .btn-outline {
-    background: transparent;
-    color: var(--teal-primary);
-    border-color: var(--teal-primary);
-  }
-  .btn-outline:hover {
-    background: var(--teal-primary);
-    color: var(--white);
-  }
-  .btn-outline-light {
-    background: rgba(255,255,255,0.06);
-    color: var(--white);
-    border-color: rgba(255,255,255,0.34);
-  }
-  .btn-outline-light:hover {
-    background: var(--white);
-    color: var(--teal-deep);
+  [data-anim="text-unfold"].in-view { transform: translateY(0); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   }
 
   /* Modal System */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(7, 34, 32, 0.78);
+    background: rgba(6, 29, 27, 0.8);
     backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 99900;
-    padding: 20px;
+    padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
     background: var(--white);
-    border-radius: 6px;
+    border-radius: var(--radius);
     width: 100%;
-    max-width: 820px;
-    max-height: 90vh;
+    max-width: 760px;
+    max-height: 88vh;
     overflow-y: auto;
-    padding: 38px;
+    padding: clamp(24px, 4vw, 38px);
     position: relative;
-    box-shadow: var(--shadow-lg);
-    border-top: 4px solid var(--teal-primary);
-    animation: modalRise 0.38s var(--ease-luxury);
-  }
-  @keyframes modalRise {
-    from { opacity: 0; transform: translateY(20px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    box-shadow: 0 24px 60px rgba(6, 29, 27, 0.25);
+    border-top: 4px solid var(--teal-800);
   }
   .modal-close {
     position: absolute;
-    top: 18px;
-    right: 20px;
-    background: var(--teal-tint);
-    border: none;
-    width: 36px;
-    height: 36px;
+    top: 14px;
+    right: 16px;
+    background: var(--teal-50);
+    border: 1px solid var(--line);
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     font-size: 1.25rem;
-    color: var(--teal-primary);
+    color: var(--teal-800);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* INTEGRATED DARK ARCHITECTURAL FOOTER (Embedded at the bottom of every page) */
+  /* Mandatory BCI Rule 36 First-Load Disclaimer Gate */
+  #bciGateOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 29, 27, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 99980;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #bciGateOverlay.active { display: flex; }
+  .bci-gate-card {
+    background: var(--white);
+    border-top: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    max-width: 660px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 38px);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+  }
+  .bci-gate-card h2 { font-size: clamp(1.55rem, 3vw, 2rem); color: var(--teal-900); margin-bottom: 12px; }
+  .bci-gate-card p { font-size: 0.92rem; color: var(--ink-700); margin-bottom: 14px; }
+  .bci-gate-list {
+    background: var(--teal-50);
+    border-left: 3px solid var(--teal-800);
+    padding: 14px 18px 14px 32px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: var(--ink-900);
+    line-height: 1.65;
+  }
+  .bci-gate-list li { margin-bottom: 8px; }
+  .bci-gate-list li:last-child { margin-bottom: 0; }
+  .bci-gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  /* Integrated Dark Architectural Footer */
   .as-footer {
-    background: #061C1B;
-    color: rgba(255, 255, 255, 0.84);
-    border-top: 3px solid var(--gold-accent);
-    padding: 68px 0 32px 0;
-    font-family: var(--font-sans);
-    margin-top: 0;
+    background: var(--teal-950);
+    color: rgba(255, 255, 255, 0.82);
+    border-top: 3px solid var(--gold-500);
+    padding: clamp(48px, 7vw, 72px) 0 28px 0;
+    font-family: var(--sans);
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.75fr 1.1fr 1fr;
-    gap: 40px;
-    padding-bottom: 44px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    grid-template-columns: 1.2fr 0.75fr 1.1fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .footer-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .footer-side-logo {
-    width: 44px;
-    height: 44px;
-    border: 1.5px solid var(--gold-accent);
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--gold-500);
     border-radius: 4px;
     background: rgba(13, 59, 56, 0.85);
     display: flex;
@@ -323,386 +341,270 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .footer-brand-title { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 700; color: var(--white); line-height: 1.15; }
-  .footer-brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light); }
-  .footer-desc { font-size: 0.88rem; color: rgba(255, 255, 255, 0.72); margin-bottom: 20px; line-height: 1.65; }
+  .footer-brand-title { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; color: var(--white); line-height: 1.15; }
+  .footer-brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-300); }
+  .footer-desc { font-size: 0.86rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 18px; line-height: 1.62; }
   .social-row { display: flex; gap: 10px; }
   .social-link {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--white);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
   }
-  .social-link:hover { background: var(--gold-accent); border-color: var(--gold-accent); transform: translateY(-2px); }
-  .footer-col h4 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--white); margin-bottom: 18px; letter-spacing: 0.02em; }
+  .social-link:hover { background: var(--gold-500); border-color: var(--gold-500); transform: translateY(-2px); }
+  .footer-col h4 { font-family: var(--serif); font-size: 1.2rem; color: var(--white); margin-bottom: 16px; }
   .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-links a, .footer-links button {
-    background: none;
-    border: none;
-    font-family: var(--font-sans);
-    color: rgba(255, 255, 255, 0.76);
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     transition: color 0.2s ease, padding-left 0.2s ease;
     display: inline-block;
-    text-align: left;
-    padding: 0;
+    padding: 2px 0;
   }
-  .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); padding-left: 5px; }
-  .footer-blog-list { display: flex; flex-direction: column; gap: 14px; }
-  .footer-blog-item { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .footer-links a:hover { color: var(--gold-300); padding-left: 4px; }
+  .footer-blog-list { display: flex; flex-direction: column; gap: 12px; }
+  .footer-blog-item { padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .footer-blog-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .footer-blog-cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); font-weight: 600; margin-bottom: 3px; }
-  .footer-blog-item a { color: var(--white); text-decoration: none; font-size: 0.87rem; font-weight: 500; line-height: 1.45; display: block; }
-  .footer-blog-item a:hover { color: var(--gold-light); }
-  .footer-contact-item { font-size: 0.86rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 12px; }
-  .footer-contact-item strong { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-light); margin-bottom: 2px; }
-  .footer-contact-item a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+  .footer-blog-cat { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-300); font-weight: 600; margin-bottom: 2px; }
+  .footer-blog-item a { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: 500; line-height: 1.42; display: block; }
+  .footer-blog-item a:hover { color: var(--gold-300); }
+  .footer-contact-item { font-size: 0.85rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 12px; }
+  .footer-contact-item strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-300); margin-bottom: 2px; }
+  .footer-contact-item a { color: rgba(255, 255, 255, 0.88); text-decoration: none; }
 
-  /* Statutory & Google Sites Compliance Notice Strip */
   .compliance-bar {
-    padding: 20px 0;
+    padding: 18px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.68);
-    line-height: 1.65;
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.66);
+    line-height: 1.6;
   }
-  .compliance-bar strong { color: var(--gold-light); }
-  .compliance-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 10px;
-  }
+  .compliance-bar strong { color: var(--gold-300); }
+  .compliance-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
   .compliance-link {
     background: none;
     border: none;
-    color: var(--gold-light);
-    font-size: 0.78rem;
+    color: var(--gold-300);
+    font-size: 0.77rem;
     font-weight: 600;
     text-decoration: underline;
-    padding: 0;
+    padding: 4px 0;
   }
 
   .footer-bottom {
-    padding-top: 22px;
+    padding-top: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.56);
+    gap: 12px;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.54);
   }
-  @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 960px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .bci-gate-actions { flex-direction: column; }
+    .bci-gate-actions .btn { width: 100%; }
+  }
 
   
-  body { background: var(--off-white); }
-  .auth-screen { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  .auth-card { background: var(--white); border: 1px solid var(--border-subtle); border-top: 4px solid var(--teal-primary); border-radius: 6px; padding: 40px; width: 100%; max-width: 440px; box-shadow: var(--shadow-lg); }
-  .auth-card h1 { font-size: 1.85rem; color: var(--teal-deep); margin-bottom: 8px; }
-  .admin-shell { display: none; padding: 36px 0 80px 0; }
-  .admin-topbar { background: var(--teal-deep); color: var(--white); padding: 20px 28px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
-  .admin-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-  .tab-btn { background: var(--white); border: 1px solid var(--border-subtle); padding: 11px 20px; border-radius: 4px; font-size: 0.86rem; font-weight: 600; color: var(--ink-muted); transition: all 0.2s ease; }
-  .tab-btn.active, .tab-btn:hover { background: var(--teal-primary); color: var(--white); border-color: var(--teal-primary); }
-  .panel { display: none; }
-  .panel.active { display: block; }
-  .admin-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; }
-  .card-box { background: var(--white); border: 1px solid var(--border-subtle); border-top: 3px solid var(--teal-primary); border-radius: 6px; padding: 28px; box-shadow: var(--shadow-sm); }
-  .card-box h2 { font-size: 1.5rem; color: var(--teal-deep); margin-bottom: 18px; }
-  .fg { margin-bottom: 14px; }
-  .fg label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-deep); margin-bottom: 5px; }
-  .fc { width: 100%; padding: 10px 13px; border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-sans); font-size: 0.9rem; }
-  .fc:focus { outline: none; border-color: var(--teal-primary); }
-  .policy-attest { display: flex; align-items: flex-start; gap: 9px; font-size: 0.78rem; color: var(--ink-muted); margin: 12px 0 16px 0; background: var(--teal-tint); padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-subtle); }
-  .policy-attest input { margin-top: 3px; }
-  .record-item { border: 1px solid var(--border-subtle); border-radius: 4px; padding: 16px; margin-bottom: 12px; background: var(--off-white); display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-  .record-item h4 { font-family: var(--font-serif); font-size: 1.18rem; color: var(--teal-deep); margin-bottom: 4px; }
-  .record-item p { font-size: 0.83rem; color: var(--ink-muted); }
-  .btn-danger { background: #A51D24; color: var(--white); border: none; padding: 7px 12px; border-radius: 3px; font-size: 0.76rem; font-weight: 600; flex-shrink: 0; }
-  .btn-sm { padding: 7px 12px; font-size: 0.76rem; }
-  .preview-thumb { max-width: 140px; max-height: 100px; object-fit: cover; border-radius: 4px; margin-top: 8px; border: 1px solid var(--border-subtle); display: none; }
-  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--teal-deep); color: var(--white); border-left: 4px solid var(--gold-accent); padding: 14px 22px; border-radius: 4px; box-shadow: var(--shadow-lg); font-size: 0.88rem; z-index: 99995; display: none; }
-  @media (max-width: 960px) { .admin-grid { grid-template-columns: 1fr; } }
+  body { background: var(--bg-soft); }
+  .auth-wrap { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .auth-box { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--teal-800); border-radius: var(--radius); padding: clamp(24px, 4vw, 38px); width: 100%; max-width: 420px; box-shadow: 0 18px 48px rgba(6, 29, 27, 0.1); }
+  .auth-box h1 { font-size: 1.75rem; color: var(--teal-900); margin-bottom: 8px; }
+
+  .console-wrap { display: none; padding: 28px 0 72px 0; }
+  .console-head { background: var(--teal-900); color: var(--white); padding: 18px 24px; border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .tab-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 22px; padding-bottom: 4px; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .c-tab { flex: 0 0 auto; min-height: 42px; background: var(--white); border: 1px solid var(--line); padding: 9px 16px; border-radius: 4px; font-size: 0.84rem; font-weight: 600; color: var(--ink-700); white-space: nowrap; }
+  .c-tab.active, .c-tab:hover { background: var(--teal-800); color: var(--white); border-color: var(--teal-800); }
+
+  .c-panel { display: none; }
+  .c-panel.active { display: block; }
+  .c-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: start; }
+  .c-card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--teal-800); border-radius: var(--radius); padding: clamp(20px, 3vw, 26px); }
+  .c-card h2 { font-size: 1.4rem; color: var(--teal-900); margin-bottom: 16px; }
+  .fg { margin-bottom: 13px; }
+  .fg label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-900); margin-bottom: 4px; }
+  .fc { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 4px; font-family: var(--sans); font-size: 0.9rem; }
+  .fc:focus { outline: none; border-color: var(--teal-800); }
+  .f-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .attest-box { display: flex; align-items: flex-start; gap: 9px; font-size: 0.78rem; color: var(--ink-700); margin: 12px 0 16px 0; background: var(--teal-50); padding: 10px 12px; border-radius: 4px; border: 1px solid var(--line); }
+  .attest-box input { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+  .rec-row { border: 1px solid var(--line); border-radius: 4px; padding: 14px; margin-bottom: 10px; background: var(--bg-soft); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .rec-row h4 { font-family: var(--serif); font-size: 1.15rem; color: var(--teal-900); margin-bottom: 3px; }
+  .rec-row p { font-size: 0.82rem; color: var(--ink-700); }
+  .btn-del { background: #A51D24; color: var(--white); border: none; min-height: 36px; padding: 6px 12px; border-radius: 3px; font-size: 0.76rem; font-weight: 600; flex-shrink: 0; }
+  .thumb-prev { max-width: 120px; max-height: 90px; object-fit: cover; border-radius: 4px; margin-top: 8px; border: 1px solid var(--line); display: none; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--teal-900); color: var(--white); border-left: 4px solid var(--gold-500); padding: 12px 20px; border-radius: 4px; font-size: 0.86rem; z-index: 99995; display: none; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+
+  @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .f-two { grid-template-columns: 1fr; } }
 
 </style>
 </head>
 <body>
 
-  <section class="auth-screen" id="authScreen">
-    <div class="auth-card">
-      <span class="eyebrow">Restricted Access</span>
-      <h1>AS Law Firm Admin Portal</h1>
-      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 22px;">Enter your Partner Security Key to manage LinkedIn-style publications, Base64 gallery uploads, regional branches, and client briefs.</p>
+  <section class="auth-wrap" id="authScreen">
+    <div class="auth-box">
+      <span class="kicker">Partner Portal</span>
+      <h1>AS Law Firm Console</h1>
+      <p style="font-size: 0.88rem; color: var(--ink-500); margin-bottom: 20px;">Enter your Partner Security Key to manage publications, gallery uploads, regional branches, and client briefs.</p>
       <form id="loginForm">
         <div class="fg">
           <label for="adminPinInput">Security Key (PIN)</label>
           <input type="password" id="adminPinInput" class="fc" required placeholder="Enter Security PIN">
         </div>
-        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; margin-top: 8px;">Authenticate &amp; Open Console</button>
-        <div id="authErr" style="color: #A51D24; font-size: 0.84rem; margin-top: 12px; display: none;"></div>
+        <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; margin-top: 6px;">Authenticate</button>
+        <div id="authErr" style="color: #A51D24; font-size: 0.83rem; margin-top: 10px; display: none;"></div>
       </form>
     </div>
   </section>
 
-  <section class="container admin-shell" id="adminShell">
-    <div class="admin-topbar">
+  <section class="container console-wrap" id="adminShell">
+    <div class="console-head">
       <div>
-        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light);">AS Law Firm &amp; Associates</div>
-        <h1 style="font-size: 1.65rem; color: var(--white);">Chambers Database &amp; Content Console</h1>
+        <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-300);">AS Law Firm &amp; Associates</div>
+        <h1 style="font-size: 1.55rem; color: var(--white);">Chambers Database Console</h1>
       </div>
-      <div style="display: flex; gap: 10px;">
-        <button class="btn btn-outline-light btn-sm" onclick="refreshAllAdminData()">Sync Database</button>
-        <button class="btn btn-gold btn-sm" onclick="logoutAdmin()">Lock Console</button>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-ghost-light" style="min-height: 38px; padding: 7px 14px; font-size: 0.8rem;" onclick="refreshAllAdminData()">Sync</button>
+        <button type="button" class="btn btn-gold" style="min-height: 38px; padding: 7px 14px; font-size: 0.8rem;" onclick="logoutAdmin()">Lock</button>
       </div>
     </div>
 
-    <div class="admin-tabs">
-      <button class="tab-btn active" data-tab="tabBlogs">Blogs &amp; Legal Posts</button>
-      <button class="tab-btn" data-tab="tabGallery">Gallery (Base64 Upload)</button>
-      <button class="tab-btn" data-tab="tabBranches">Branches &amp; Lawyers</button>
-      <button class="tab-btn" data-tab="tabConsults">Client Briefs</button>
-      <button class="tab-btn" data-tab="tabSettings">Firm Settings &amp; Social URLs</button>
+    <div class="tab-bar">
+      <button type="button" class="c-tab active" data-tab="tabBlogs">Publications</button>
+      <button type="button" class="c-tab" data-tab="tabGallery">Gallery (Base64)</button>
+      <button type="button" class="c-tab" data-tab="tabBranches">Branches &amp; Lawyers</button>
+      <button type="button" class="c-tab" data-tab="tabConsults">Client Briefs</button>
+      <button type="button" class="c-tab" data-tab="tabSettings">Settings &amp; Bar Details</button>
     </div>
 
-    <div class="panel active" id="tabBlogs">
-      <div class="admin-grid">
-        <form class="card-box" id="blogForm">
-          <h2>Publish LinkedIn-Style Legal Post</h2>
-          <div class="fg">
-            <label>Headline *</label>
-            <input type="text" id="bHeadline" class="fc" required placeholder="e.g., Constitutional Scope of Article 226 in Statutory Adjudications">
+    <div class="c-panel active" id="tabBlogs">
+      <div class="c-grid">
+        <form class="c-card" id="blogForm">
+          <h2>Publish Legal Briefing</h2>
+          <div class="fg"><label>Headline *</label><input type="text" id="bHeadline" class="fc" required></div>
+          <div class="fg"><label>Category *</label><input type="text" id="bCategory" class="fc" required value="Constitutional Law"></div>
+          <div class="f-two">
+            <div class="fg"><label>Author Name</label><input type="text" id="bAuthor" class="fc" value="Adv. Satyapal Yadav"></div>
+            <div class="fg"><label>Author Role &amp; Qualification</label><input type="text" id="bRole" class="fc" value="Founding Principal | LL.B. | Bar Council of Delhi"></div>
+          </div>
+          <div class="fg"><label>Summary *</label><textarea id="bSummary" class="fc" rows="2" required></textarea></div>
+          <div class="fg"><label>Full Article Body *</label><textarea id="bContent" class="fc" rows="5" required></textarea></div>
+          <div class="f-two">
+            <div class="fg"><label>Read Time</label><input type="text" id="bReadTime" class="fc" value="5 min read"></div>
+            <div class="fg"><label>Feature in Footer?</label><select id="bFooter" class="fc"><option value="Yes">Yes</option><option value="No">No</option></select></div>
           </div>
           <div class="fg">
-            <label>Practice Category *</label>
-            <input type="text" id="bCategory" class="fc" required value="Constitutional Law" placeholder="Category">
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div class="fg">
-              <label>Author Name</label>
-              <input type="text" id="bAuthor" class="fc" value="Adv. Satyapal Yadav">
-            </div>
-            <div class="fg">
-              <label>Author Designation</label>
-              <input type="text" id="bRole" class="fc" value="Founding Principal | AS Law Firm & Associates">
-            </div>
-          </div>
-          <div class="fg">
-            <label>Executive Summary *</label>
-            <textarea id="bSummary" class="fc" rows="2" required placeholder="Concise overview displayed in post feed..."></textarea>
-          </div>
-          <div class="fg">
-            <label>Full Article Body *</label>
-            <textarea id="bContent" class="fc" rows="6" required placeholder="Write detailed legal commentary, constitutional articles, and takeaways..."></textarea>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div class="fg">
-              <label>Read Time</label>
-              <input type="text" id="bReadTime" class="fc" value="6 min read">
-            </div>
-            <div class="fg">
-              <label>Feature in Dark Footer?</label>
-              <select id="bFooter" class="fc">
-                <option value="Yes">Yes</option>
-                <option value="No">No</option>
-              </select>
-            </div>
-          </div>
-          <div class="fg">
-            <label>Cover Image (Optional - Auto Converts to Drive URL)</label>
+            <label>Cover Image (Optional)</label>
             <input type="file" id="bImageFile" class="fc" accept="image/*" onchange="previewFile(this, 'bPreview')">
-            <img id="bPreview" class="preview-thumb" alt="">
+            <img id="bPreview" class="thumb-prev" alt="">
           </div>
-          <label class="policy-attest">
-            <input type="checkbox" required>
-            <span>I attest that this publication complies with Bar Council of India Rule 36, IT Rules 2021, and contains authentic legal commentary without synthetic or infringing media.</span>
-          </label>
-          <button type="submit" class="btn btn-primary" id="bSaveBtn" style="width:100%;">Publish Article to Live Site</button>
+          <label class="attest-box"><input type="checkbox" required><span>I confirm compliance with Bar Council Rule 36 and IT Rules 2021 (authentic content, no synthetic media).</span></label>
+          <button type="submit" class="btn btn-primary" id="bSaveBtn" style="width:100%;">Publish Article</button>
         </form>
-
-        <div class="card-box">
-          <h2>Published Articles (<span id="blogCount">0</span>)</h2>
-          <div id="adminBlogsList"></div>
-        </div>
+        <div class="c-card"><h2>Published Articles (<span id="blogCount">0</span>)</h2><div id="adminBlogsList"></div></div>
       </div>
     </div>
 
-    <div class="panel" id="tabGallery">
-      <div class="admin-grid">
-        <form class="card-box" id="galleryForm">
-          <h2>Upload Photograph (Base64 &rarr; Drive URL)</h2>
-          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 16px;">Select an authentic photograph from your device. It will be converted to Base64, uploaded to Google Drive, and stored as a fast public URL in your Google Sheet.</p>
+    <div class="c-panel" id="tabGallery">
+      <div class="c-grid">
+        <form class="c-card" id="galleryForm">
+          <h2>Upload Photo (Base64 &rarr; Drive URL)</h2>
+          <div class="fg"><label>Title *</label><input type="text" id="gTitle" class="fc" required></div>
+          <div class="fg"><label>Category</label><input type="text" id="gCategory" class="fc" value="Chambers & Seminars"></div>
+          <div class="fg"><label>Caption</label><textarea id="gCaption" class="fc" rows="2"></textarea></div>
           <div class="fg">
-            <label>Photo Title *</label>
-            <input type="text" id="gTitle" class="fc" required placeholder="e.g., New Delhi Headquarters Chambers">
-          </div>
-          <div class="fg">
-            <label>Category</label>
-            <input type="text" id="gCategory" class="fc" value="Chambers & Seminars" placeholder="e.g., Chambers, Seminars, Bar Events">
-          </div>
-          <div class="fg">
-            <label>Caption / Description</label>
-            <textarea id="gCaption" class="fc" rows="2" placeholder="Optional caption for gallery lightbox..."></textarea>
-          </div>
-          <div class="fg">
-            <label>Select Image File *</label>
+            <label>Select Image *</label>
             <input type="file" id="gFile" class="fc" accept="image/*" required onchange="previewFile(this, 'gPreview')">
-            <img id="gPreview" class="preview-thumb" alt="">
+            <img id="gPreview" class="thumb-prev" alt="">
           </div>
-          <label class="policy-attest">
-            <input type="checkbox" required>
-            <span>I confirm this image is authentic, lawfully owned, and complies with Indian IT Rules 2021 and Google Acceptable Use Policies (no synthetic/deepfake media).</span>
-          </label>
-          <button type="submit" class="btn btn-primary" id="gSaveBtn" style="width:100%;">Upload &amp; Save to Gallery</button>
+          <label class="attest-box"><input type="checkbox" required><span>I confirm this photograph is authentic and complies with IT Rules 2021 &amp; Google Hosting Policies.</span></label>
+          <button type="submit" class="btn btn-primary" id="gSaveBtn" style="width:100%;">Upload &amp; Save</button>
         </form>
-
-        <div class="card-box">
-          <h2>Live Gallery Archive (<span id="galCount">0</span>)</h2>
-          <div id="adminGalleryList"></div>
-        </div>
+        <div class="c-card"><h2>Gallery Archive (<span id="galCount">0</span>)</h2><div id="adminGalleryList"></div></div>
       </div>
     </div>
 
-    <div class="panel" id="tabBranches">
-      <div class="admin-grid">
-        <form class="card-box" id="branchForm">
-          <h2>Add Regional Branch &amp; Resident Counsel</h2>
+    <div class="c-panel" id="tabBranches">
+      <div class="c-grid">
+        <form class="c-card" id="branchForm">
+          <h2>Add Branch &amp; Resident Counsel</h2>
+          <div class="fg"><label>Branch Name *</label><input type="text" id="brName" class="fc" required></div>
+          <div class="f-two">
+            <div class="fg"><label>City &amp; State *</label><input type="text" id="brCity" class="fc" required></div>
+            <div class="fg"><label>Type</label><select id="brHq" class="fc"><option value="No">Branch Office</option><option value="Yes">Headquarters (HQ)</option></select></div>
+          </div>
+          <div class="fg"><label>Full Address *</label><textarea id="brAddress" class="fc" rows="2" required></textarea></div>
+          <div class="f-two">
+            <div class="fg"><label>Phone</label><input type="text" id="brPhone" class="fc"></div>
+            <div class="fg"><label>Email</label><input type="email" id="brEmail" class="fc"></div>
+          </div>
+          <div class="f-two">
+            <div class="fg"><label>Resident Counsel (Optional)</label><input type="text" id="brLawyerName" class="fc"></div>
+            <div class="fg"><label>Qualification / Role</label><input type="text" id="brLawyerDesig" class="fc"></div>
+          </div>
+          <div class="fg"><label>Counsel Note (Optional)</label><textarea id="brLawyerBio" class="fc" rows="2"></textarea></div>
           <div class="fg">
-            <label>Branch Name *</label>
-            <input type="text" id="brName" class="fc" required placeholder="e.g., Mumbai Regional Chambers">
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div class="fg">
-              <label>City &amp; State *</label>
-              <input type="text" id="brCity" class="fc" required placeholder="e.g., Mumbai, Maharashtra">
-            </div>
-            <div class="fg">
-              <label>Headquarters?</label>
-              <select id="brHq" class="fc">
-                <option value="No">Branch Office</option>
-                <option value="Yes">Headquarters (HQ)</option>
-              </select>
-            </div>
-          </div>
-          <div class="fg">
-            <label>Full Street Address *</label>
-            <textarea id="brAddress" class="fc" rows="2" required placeholder="Complete office address..."></textarea>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div class="fg">
-              <label>Branch Phone</label>
-              <input type="text" id="brPhone" class="fc" placeholder="+91 ...">
-            </div>
-            <div class="fg">
-              <label>Branch Email</label>
-              <input type="email" id="brEmail" class="fc" placeholder="branch@aslawfirm.in">
-            </div>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border-subtle); margin: 16px 0;">
-          <div style="font-size: 0.78rem; font-weight: 700; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;">Resident Lawyer Profile (Optional)</div>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div class="fg">
-              <label>Advocate / Partner Name</label>
-              <input type="text" id="brLawyerName" class="fc" placeholder="Optional">
-            </div>
-            <div class="fg">
-              <label>Designation / Practice</label>
-              <input type="text" id="brLawyerDesig" class="fc" placeholder="Optional">
-            </div>
-          </div>
-          <div class="fg">
-            <label>Advocate Profile Note</label>
-            <textarea id="brLawyerBio" class="fc" rows="2" placeholder="Optional brief profile..."></textarea>
-          </div>
-          <div class="fg">
-            <label>Advocate Photo (Optional)</label>
+            <label>Counsel Photo (Optional)</label>
             <input type="file" id="brLawyerFile" class="fc" accept="image/*" onchange="previewFile(this, 'brPreview')">
-            <img id="brPreview" class="preview-thumb" alt="">
+            <img id="brPreview" class="thumb-prev" alt="">
           </div>
-          <button type="submit" class="btn btn-primary" id="brSaveBtn" style="width:100%;">Save Branch to Directory</button>
+          <button type="submit" class="btn btn-primary" id="brSaveBtn" style="width:100%;">Save Branch</button>
         </form>
-
-        <div class="card-box">
-          <h2>Active Chambers &amp; Branches (<span id="branchCount">0</span>)</h2>
-          <div id="adminBranchesList"></div>
-        </div>
+        <div class="c-card"><h2>Chambers &amp; Branches (<span id="branchCount">0</span>)</h2><div id="adminBranchesList"></div></div>
       </div>
     </div>
 
-    <div class="panel" id="tabConsults">
-      <div class="card-box">
-        <h2>Client Brief Submissions (<span id="consultCount">0</span>)</h2>
-        <div id="adminConsultsList"></div>
-      </div>
+    <div class="c-panel" id="tabConsults">
+      <div class="c-card"><h2>Client Brief Submissions (<span id="consultCount">0</span>)</h2><div id="adminConsultsList"></div></div>
     </div>
 
-    <div class="panel" id="tabSettings">
-      <form class="card-box" id="settingsForm" style="max-width: 760px;">
-        <h2>Firm Settings &amp; Social Media Links</h2>
-        <div class="fg">
-          <label>Headquarters Address</label>
-          <input type="text" id="setAddress" class="fc">
+    <div class="c-panel" id="tabSettings">
+      <form class="c-card" id="settingsForm" style="max-width: 720px;">
+        <h2>Chambers Settings, Bar Details &amp; Social URLs</h2>
+        <div class="fg"><label>Bar Council Enrollment &amp; Qualifications (BCI Rule 36)</label><input type="text" id="setBar" class="fc" placeholder="e.g., Enrollment No. D/XXXX/20XX | Bar Council of Delhi | LL.B."></div>
+        <div class="fg"><label>Headquarters Address</label><input type="text" id="setAddress" class="fc"></div>
+        <div class="f-two">
+          <div class="fg"><label>Contact Numbers</label><input type="text" id="setPhones" class="fc"></div>
+          <div class="fg"><label>Official Email</label><input type="email" id="setEmail" class="fc"></div>
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-          <div class="fg">
-            <label>Contact Numbers</label>
-            <input type="text" id="setPhones" class="fc">
-          </div>
-          <div class="fg">
-            <label>Official Email</label>
-            <input type="email" id="setEmail" class="fc">
-          </div>
+        <div class="fg"><label>Hero Portrait Image URL</label><input type="url" id="setFounderImg" class="fc"></div>
+        <div class="f-two">
+          <div class="fg"><label>LinkedIn URL</label><input type="url" id="setLinkedin" class="fc"></div>
+          <div class="fg"><label>Facebook URL</label><input type="url" id="setFacebook" class="fc"></div>
+          <div class="fg"><label>Instagram URL</label><input type="url" id="setInstagram" class="fc"></div>
+          <div class="fg"><label>YouTube URL</label><input type="url" id="setYoutube" class="fc"></div>
         </div>
-        <div class="fg">
-          <label>Hero Portrait Image URL</label>
-          <input type="url" id="setFounderImg" class="fc">
-        </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-          <div class="fg">
-            <label>LinkedIn URL</label>
-            <input type="url" id="setLinkedin" class="fc">
-          </div>
-          <div class="fg">
-            <label>Facebook URL</label>
-            <input type="url" id="setFacebook" class="fc">
-          </div>
-          <div class="fg">
-            <label>Instagram URL</label>
-            <input type="url" id="setInstagram" class="fc">
-          </div>
-          <div class="fg">
-            <label>YouTube URL</label>
-            <input type="url" id="setYoutube" class="fc">
-          </div>
-        </div>
-        <div class="fg">
-          <label>Update Admin Security PIN (Leave blank to keep current PIN)</label>
-          <input type="text" id="setNewPin" class="fc" placeholder="Enter new PIN only if changing">
-        </div>
-        <button type="submit" class="btn btn-primary" id="setSaveBtn">Save All Settings</button>
+        <div class="fg"><label>Update Admin Security PIN (Optional)</label><input type="text" id="setNewPin" class="fc" placeholder="Leave blank to keep current PIN"></div>
+        <button type="submit" class="btn btn-primary" id="setSaveBtn">Save Settings</button>
       </form>
     </div>
   </section>
 
   <div class="toast" id="toast"></div>
 
-  <!-- INTEGRATED DARK FOOTER (Included directly in every page) -->
   <footer class="as-footer">
     <div class="container">
       <div class="footer-grid" data-anim="fade-up">
-        <!-- Column 1: Small Side Emblem Logo + Firm Summary + Social Icons -->
         <div>
           <div class="footer-brand-row">
             <div class="footer-side-logo" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M12 3V21M5 7H19M7 7L4 13H10L7 7ZM17 7L14 13H20L17 7ZM8 21H16" stroke="#DFC38D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
@@ -730,7 +632,6 @@
           </div>
         </div>
 
-        <!-- Column 2: Editable Site Page URLs (Replace placeholder URLs with your Google Sites page URLs) -->
         <div class="footer-col">
           <h4>Chambers Index</h4>
           <ul class="footer-links">
@@ -742,26 +643,24 @@
           </ul>
         </div>
 
-        <!-- Column 3: Live Recent Legal Briefings -->
         <div class="footer-col">
           <h4>Recent Publications</h4>
           <div class="footer-blog-list" id="footerBlogs">
             <div class="footer-blog-item">
               <div class="footer-blog-cat">Constitutional Law</div>
-              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Architecture of Writ Remedies</a>
+              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">National Green Tribunal</div>
-              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Jurisprudence</a>
+              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
             </div>
             <div class="footer-blog-item">
-              <div class="footer-blog-cat">White-Collar Crime &amp; BNSS</div>
-              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Economic Inquiries</a>
+              <div class="footer-blog-cat">White-Collar &amp; BNSS</div>
+              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
             </div>
           </div>
         </div>
 
-        <!-- Column 4: Headquarters Contact & Grievance Officer -->
         <div class="footer-col">
           <h4>Headquarters Chambers</h4>
           <div class="footer-contact-item">
@@ -781,13 +680,12 @@
         </div>
       </div>
 
-      <!-- Statutory & Platform Policy Compliance Strip (BCI Rule 36, IT Rules 2021, DPDP Act 2023 & Google AUP) -->
       <div class="compliance-bar">
-        <strong>Statutory &amp; Regulatory Compliance Disclosure:</strong> In strict compliance with <strong>Rule 36 of the Bar Council of India Rules</strong>, the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and Google Sites Acceptable Use Policies, this web portal provides authentic, verified educational and institutional information only. No fabricated media, synthetic impersonations, or unlawful content are hosted or permitted.
+        <strong>Statutory &amp; Platform Compliance:</strong> Operated in compliance with <strong>Rule 36 of the Bar Council of India Rules</strong>, the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and Google Hosting Policies. Informational reference only; synthetic or deceptive media are strictly prohibited.
         <div class="compliance-actions">
-          <button type="button" class="compliance-link" onclick="openPolicyModal('bci')">Bar Council Rule 36 Disclaimer</button>
-          <button type="button" class="compliance-link" onclick="openPolicyModal('it')">IT Rules 2021 &amp; Platform Content Policy</button>
-          <button type="button" class="compliance-link" onclick="openPolicyModal('dpdp')">DPDP Act 2023 Privacy &amp; Grievance Notice</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('bci')">BCI Rule 36 Disclaimer</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('it')">IT Rules 2021 &amp; Content Policy</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('dpdp')">DPDP Act 2023 &amp; Grievance Officer</button>
         </div>
       </div>
 
@@ -798,9 +696,8 @@
     </div>
   </footer>
 
-  <!-- STATUTORY POLICY MODAL -->
   <div class="modal-backdrop" id="policyModal">
-    <div class="modal-box" style="max-width: 680px;">
+    <div class="modal-box" style="max-width: 640px;">
       <button class="modal-close" onclick="document.getElementById('policyModal').classList.remove('open')" aria-label="Close">&times;</button>
       <div id="policyModalBody"></div>
     </div>
@@ -820,7 +717,6 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
     const FOOTER_BLOGS_PAGE_URL = "https://blogs.com";
 
-    // Hybrid Pen-Cursor Controller
     (function initPenCursor() {
       const nib = document.getElementById('as-nib-cursor');
       const trail = document.getElementById('as-nib-trail');
@@ -836,14 +732,13 @@
       function animateTrail() {
         tx += (mx - tx) * 0.18;
         ty += (my - ty) * 0.18;
-        trail.style.transform = `translate3d(${tx - 17}px, ${ty - 17}px, 0)`;
+        trail.style.transform = `translate3d(${tx - 16}px, ${ty - 16}px, 0)`;
         requestAnimationFrame(animateTrail);
       }
       requestAnimationFrame(animateTrail);
 
       document.addEventListener('mousedown', () => nib.classList.add('is-down'));
       document.addEventListener('mouseup', () => nib.classList.remove('is-down'));
-
       document.addEventListener('mouseover', (e) => {
         if (e.target.closest('a, button, input, select, textarea, [role="button"], .interactive-card')) {
           nib.classList.add('is-hover');
@@ -855,50 +750,41 @@
       });
     })();
 
-    // Reading Progress Bar
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
-      const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const scrolled = max > 0 ? (doc.scrollTop / max) * 100 : 0;
       const bar = document.getElementById('scroll-progress');
       if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
     }, { passive: true });
 
-    // Strict Scroll-Triggered Reveal Observer
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const delay = entry.target.getAttribute('data-delay') || 0;
-          setTimeout(() => {
-            entry.target.classList.add('in-view');
-          }, Number(delay));
+          setTimeout(() => entry.target.classList.add('in-view'), Number(delay));
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     function observeAnimations(scope = document) {
       scope.querySelectorAll('[data-anim]').forEach(el => revealObserver.observe(el));
     }
     document.addEventListener('DOMContentLoaded', () => observeAnimations());
 
-    // Fast Cached + Live Apps Script Fetcher
     async function fetchFirmData(action = 'all') {
       const cacheKey = 'aslaw_cache_' + action;
       try {
         const cached = sessionStorage.getItem(cacheKey);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (Date.now() - parsed._ts < 45000) {
-            return parsed.data;
-          }
+          if (Date.now() - parsed._ts < 45000) return parsed.data;
         }
       } catch (e) {}
-
       const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
       const data = await res.json();
-      try {
-        sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data }));
-      } catch (e) {}
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data })); } catch (e) {}
       return data;
     }
 
@@ -912,46 +798,43 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Statutory Policy Modal Content
     function openPolicyModal(type) {
       const body = document.getElementById('policyModalBody');
       if (type === 'bci') {
         body.innerHTML = `
-          <span class="eyebrow">Bar Council of India Compliance</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Rule 36 Informational Disclosure</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising. By accessing this web portal, the user acknowledges that:</p>
-          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
-            <li>Information regarding AS Law Firm &amp; Associates, its founding principals (Adv. Satyapal Yadav &amp; Vivek Nainwal), constitutional reference articles, and practice verticals is provided solely at the user's voluntary request for educational and informational purposes.</li>
-            <li>Transmission of a factual brief or reading constitutional commentary on this portal does not create an advocate-client relationship unless confirmed through a formal engagement letter.</li>
+          <span class="kicker">Bar Council of India Compliance</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Rule 36 Informational Disclosure</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising. By accessing this portal, the visitor acknowledges that:</p>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--ink-900); line-height: 1.7;">
+            <li>All details regarding AS Law Firm &amp; Associates, its founding principals (Adv. Satyapal Yadav &amp; Vivek Nainwal), constitutional reference articles, and practice verticals are provided solely at the user's voluntary request for informational purposes.</li>
+            <li>Submitting a factual brief or reading constitutional commentary does not constitute legal advice or establish an advocate-client relationship unless confirmed via a formal engagement letter.</li>
           </ul>
         `;
       } else if (type === 'it') {
         body.innerHTML = `
-          <span class="eyebrow">IT Rules 2021 &amp; Platform Integrity</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Information Technology Rules &amp; Content Governance</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">In adherence to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Bharatiya Nyaya Sanhita (BNS), 2023, and Google Hosting Policies:</p>
-          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
+          <span class="kicker">IT Rules 2021 &amp; Content Governance</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Information Technology Rules &amp; Platform Integrity</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">In compliance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Bharatiya Nyaya Sanhita (BNS), 2023, and Google Hosting Policies:</p>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--ink-900); line-height: 1.7;">
             <li>All publications, photographs, and chamber records uploaded to this portal undergo partner authentication and verification.</li>
-            <li>Creation, upload, or dissemination of synthetic deepfakes, deceptive media, defamatory content, copyright-infringing materials, or content violative of Indian law is strictly prohibited and subject to immediate removal.</li>
+            <li>Creation, upload, or dissemination of synthetic deepfakes, deceptive media, defamatory statements, or content violative of Indian law is strictly prohibited.</li>
           </ul>
         `;
       } else {
         body.innerHTML = `
-          <span class="eyebrow">DPDP Act 2023 &amp; Privacy</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Data Protection &amp; Grievance Redressal Notice</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Personal details submitted voluntarily through the case briefing form are processed solely for preliminary legal evaluation under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023) and the Digital Personal Data Protection Act, 2023.</p>
-          <p style="font-size: 0.92rem; color: var(--ink-dark);"><strong>Designated Grievance &amp; Compliance Desk:</strong><br>AS Law Firm &amp; Associates, B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, New Delhi - 110024<br>Email: advocatesatyapal95@gmail.com | Tel: +91 73988 83532</p>
+          <span class="kicker">DPDP Act 2023 &amp; Privacy</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Data Protection &amp; Grievance Officer Notice</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">Personal details submitted voluntarily through the case briefing form are processed solely for preliminary legal evaluation under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023) and the Digital Personal Data Protection Act, 2023.</p>
+          <p style="font-size: 0.9rem; color: var(--ink-900);"><strong>Grievance &amp; Compliance Officer:</strong><br>AS Law Firm &amp; Associates, B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, New Delhi - 110024<br>Email: advocatesatyapal95@gmail.com &bull; Tel: +91 73988 83532</p>
         `;
       }
       document.getElementById('policyModal').classList.add('open');
     }
 
-    // Hydrate Footer Social Links, Address & Live Blog Previews on Every Page
     (async function hydrateIntegratedFooter() {
       try {
         const data = await fetchFirmData('all');
         if (!data) return;
-
         if (data.settings) {
           const s = data.settings;
           if (s.linkedin_url) document.getElementById('socLinkedin').href = s.linkedin_url;
@@ -965,7 +848,6 @@
             em.href = 'mailto:' + s.email;
           }
         }
-
         if (Array.isArray(data.blogs) && data.blogs.length > 0) {
           const featured = data.blogs.filter(b => String(b.Featured_In_Footer || 'Yes').toLowerCase() === 'yes').slice(0, 3);
           const list = featured.length > 0 ? featured : data.blogs.slice(0, 3);
@@ -988,17 +870,14 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3500);
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
     function previewFile(input, imgId) {
       const img = document.getElementById(imgId);
       if (input.files && input.files[0]) {
         const reader = new FileReader();
-        reader.onload = (e) => {
-          img.src = e.target.result;
-          img.style.display = 'block';
-        };
+        reader.onload = (e) => { img.src = e.target.result; img.style.display = 'block'; };
         reader.readAsDataURL(input.files[0]);
       }
     }
@@ -1020,10 +899,10 @@
       return await res.json();
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.c-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.c-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.c-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById(btn.getAttribute('data-tab')).classList.add('active');
       });
@@ -1034,10 +913,10 @@
       const btn = document.getElementById('loginBtn');
       const err = document.getElementById('authErr');
       btn.disabled = true;
-      btn.textContent = 'Verifying Security Key...';
+      btn.textContent = 'Verifying...';
       err.style.display = 'none';
-
       ADMIN_PIN = document.getElementById('adminPinInput').value.trim();
+
       try {
         const resp = await apiPost({ action: 'verifyPin' });
         if (resp.status === 'success') {
@@ -1051,22 +930,18 @@
           err.style.display = 'block';
         }
       } catch (ex) {
-        err.textContent = 'Connection error. Verify Apps Script deployment access.';
+        err.textContent = 'Connection error.';
         err.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Authenticate & Open Console';
+        btn.textContent = 'Authenticate';
       }
     });
 
-    function logoutAdmin() {
-      sessionStorage.removeItem('aslaw_admin_pin');
-      ADMIN_PIN = '';
-      location.reload();
-    }
+    function logoutAdmin() { sessionStorage.removeItem('aslaw_admin_pin'); ADMIN_PIN = ''; location.reload(); }
 
     async function refreshAllAdminData() {
-      showToast('Synchronizing with Google Sheets...');
+      showToast('Synchronizing...');
       const resp = await apiPost({ action: 'verifyPin' });
       if (resp.status === 'success') {
         ADMIN_DATA = resp.data;
@@ -1081,58 +956,49 @@
       const blogs = ADMIN_DATA.blogs || [];
       document.getElementById('blogCount').textContent = blogs.length;
       document.getElementById('adminBlogsList').innerHTML = blogs.map(b => `
-        <div class="record-item">
-          <div>
-            <h4>${escapeHTML(b.Headline)}</h4>
-            <p><strong>${escapeHTML(b.Category)}</strong> &bull; By ${escapeHTML(b.Author_Name)}</p>
-          </div>
-          <button class="btn-danger" onclick="deleteItem('Blogs', '${escapeHTML(b.ID)}')">Delete</button>
+        <div class="rec-row">
+          <div><h4>${escapeHTML(b.Headline)}</h4><p><strong>${escapeHTML(b.Category)}</strong> &bull; ${escapeHTML(b.Author_Name)}</p></div>
+          <button type="button" class="btn-del" onclick="deleteItem('Blogs', '${escapeHTML(b.ID)}')">Delete</button>
         </div>
-      `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No articles found.</p>';
+      `).join('') || '<p style="color:var(--ink-500); font-size:0.86rem;">No articles yet.</p>';
 
       const gal = ADMIN_DATA.gallery || [];
       document.getElementById('galCount').textContent = gal.length;
       document.getElementById('adminGalleryList').innerHTML = gal.map(g => `
-        <div class="record-item">
-          <div style="display:flex; gap:12px; align-items:center;">
-            <img src="${escapeHTML(g.Image_URL)}" style="width:62px; height:62px; object-fit:cover; border-radius:4px;" alt="">
-            <div>
-              <h4>${escapeHTML(g.Title)}</h4>
-              <p>${escapeHTML(g.Category)}</p>
-            </div>
+        <div class="rec-row">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <img src="${escapeHTML(g.Image_URL)}" style="width:54px; height:54px; object-fit:cover; border-radius:4px;" alt="">
+            <div><h4>${escapeHTML(g.Title)}</h4><p>${escapeHTML(g.Category)}</p></div>
           </div>
-          <button class="btn-danger" onclick="deleteItem('Gallery', '${escapeHTML(g.ID)}')">Delete</button>
+          <button type="button" class="btn-del" onclick="deleteItem('Gallery', '${escapeHTML(g.ID)}')">Delete</button>
         </div>
-      `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No gallery photos uploaded yet.</p>';
+      `).join('') || '<p style="color:var(--ink-500); font-size:0.86rem;">No photos yet.</p>';
 
       const branches = ADMIN_DATA.branches || [];
       document.getElementById('branchCount').textContent = branches.length;
       document.getElementById('adminBranchesList').innerHTML = branches.map(br => `
-        <div class="record-item">
-          <div>
-            <h4>${escapeHTML(br.Branch_Name)} ${String(br.Is_HQ).toLowerCase() === 'yes' ? '(HQ)' : ''}</h4>
-            <p>${escapeHTML(br.Full_Address)}</p>
-            ${br.Lawyer_Name ? `<p style="color:var(--teal-primary); font-weight:600; margin-top:4px;">Counsel: ${escapeHTML(br.Lawyer_Name)}</p>` : ''}
-          </div>
-          <button class="btn-danger" onclick="deleteItem('Branches', '${escapeHTML(br.ID)}')">Delete</button>
+        <div class="rec-row">
+          <div><h4>${escapeHTML(br.Branch_Name)}</h4><p>${escapeHTML(br.Full_Address)}</p></div>
+          <button type="button" class="btn-del" onclick="deleteItem('Branches', '${escapeHTML(br.ID)}')">Delete</button>
         </div>
       `).join('');
 
       const consults = ADMIN_DATA.consultations || [];
       document.getElementById('consultCount').textContent = consults.length;
       document.getElementById('adminConsultsList').innerHTML = consults.map(c => `
-        <div class="record-item">
+        <div class="rec-row">
           <div>
-            <h4>${escapeHTML(c.Client_Name)} &mdash; <span style="font-family:var(--font-sans); font-size:0.85rem; color:var(--teal-primary);">${escapeHTML(c.Phone)}</span></h4>
-            <p><strong>${escapeHTML(c.Practice_Area)}</strong> | Forum: ${escapeHTML(c.Forum_Location || 'Not specified')}</p>
-            <p style="margin-top:6px; color:var(--ink-dark);">${escapeHTML(c.Case_Summary)}</p>
+            <h4>${escapeHTML(c.Client_Name)} &mdash; ${escapeHTML(c.Phone)}</h4>
+            <p><strong>${escapeHTML(c.Practice_Area)}</strong> | ${escapeHTML(c.Forum_Location || '')}</p>
+            <p style="margin-top:4px; color:var(--ink-900);">${escapeHTML(c.Case_Summary)}</p>
           </div>
-          <button class="btn-danger" onclick="deleteItem('Consultations', '${escapeHTML(c.ID)}')">Remove</button>
+          <button type="button" class="btn-del" onclick="deleteItem('Consultations', '${escapeHTML(c.ID)}')">Remove</button>
         </div>
-      `).join('') || '<p style="color:var(--ink-muted); font-size:0.88rem;">No client briefs logged yet.</p>';
+      `).join('') || '<p style="color:var(--ink-500); font-size:0.86rem;">No client briefs yet.</p>';
 
       const sMap = {};
       (ADMIN_DATA.settings || []).forEach(r => { sMap[r.Key] = r.Value; });
+      document.getElementById('setBar').value = sMap.bar_details || '';
       document.getElementById('setAddress').value = sMap.hq_address || '';
       document.getElementById('setPhones').value = sMap.phones || '';
       document.getElementById('setEmail').value = sMap.email || '';
@@ -1144,18 +1010,15 @@
     }
 
     async function deleteItem(sheetName, id) {
-      if (!confirm('Remove this record permanently from Google Sheets?')) return;
-      showToast('Deleting record...');
+      if (!confirm('Delete this record permanently?')) return;
       const res = await apiPost({ action: 'deleteRecord', sheetName, id });
       if (res.status === 'success') await refreshAllAdminData();
-      else showToast(res.message || 'Delete failed.');
     }
 
     document.getElementById('blogForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('bSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Publishing to Database...';
+      btn.disabled = true; btn.textContent = 'Publishing...';
       const fileData = await readFileAsBase64(document.getElementById('bImageFile'));
       const res = await apiPost({
         action: 'saveBlog',
@@ -1170,27 +1033,16 @@
         cover_image_base64: fileData ? fileData.base64 : '',
         mime_type: fileData ? fileData.mime : ''
       });
-      btn.disabled = false;
-      btn.textContent = 'Publish Article to Live Site';
-      if (res.status === 'success') {
-        e.target.reset();
-        document.getElementById('bPreview').style.display = 'none';
-        await refreshAllAdminData();
-        showToast('Article published successfully.');
-      } else showToast(res.message || 'Error saving blog.');
+      btn.disabled = false; btn.textContent = 'Publish Article';
+      if (res.status === 'success') { e.target.reset(); document.getElementById('bPreview').style.display = 'none'; await refreshAllAdminData(); showToast('Published.'); }
     });
 
     document.getElementById('galleryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('gSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Encoding Base64 & Uploading to Drive...';
+      btn.disabled = true; btn.textContent = 'Uploading...';
       const fileData = await readFileAsBase64(document.getElementById('gFile'));
-      if (!fileData) {
-        btn.disabled = false;
-        btn.textContent = 'Upload & Save to Gallery';
-        return showToast('Please select an image file.');
-      }
+      if (!fileData) { btn.disabled = false; btn.textContent = 'Upload & Save'; return; }
       const res = await apiPost({
         action: 'addGallery',
         title: document.getElementById('gTitle').value.trim(),
@@ -1199,21 +1051,14 @@
         image_base64: fileData.base64,
         mime_type: fileData.mime
       });
-      btn.disabled = false;
-      btn.textContent = 'Upload & Save to Gallery';
-      if (res.status === 'success') {
-        e.target.reset();
-        document.getElementById('gPreview').style.display = 'none';
-        await refreshAllAdminData();
-        showToast('Photo uploaded and saved as public URL.');
-      } else showToast(res.message || 'Upload failed.');
+      btn.disabled = false; btn.textContent = 'Upload & Save';
+      if (res.status === 'success') { e.target.reset(); document.getElementById('gPreview').style.display = 'none'; await refreshAllAdminData(); showToast('Photo saved.'); }
     });
 
     document.getElementById('branchForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('brSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving Branch & Counsel...';
+      btn.disabled = true; btn.textContent = 'Saving...';
       const fileData = await readFileAsBase64(document.getElementById('brLawyerFile'));
       const res = await apiPost({
         action: 'saveBranch',
@@ -1229,22 +1074,16 @@
         lawyer_photo_base64: fileData ? fileData.base64 : '',
         mime_type: fileData ? fileData.mime : ''
       });
-      btn.disabled = false;
-      btn.textContent = 'Save Branch to Directory';
-      if (res.status === 'success') {
-        e.target.reset();
-        document.getElementById('brPreview').style.display = 'none';
-        await refreshAllAdminData();
-        showToast('Branch & counsel saved.');
-      } else showToast(res.message || 'Error saving branch.');
+      btn.disabled = false; btn.textContent = 'Save Branch';
+      if (res.status === 'success') { e.target.reset(); document.getElementById('brPreview').style.display = 'none'; await refreshAllAdminData(); showToast('Branch saved.'); }
     });
 
     document.getElementById('settingsForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('setSaveBtn');
-      btn.disabled = true;
-      btn.textContent = 'Updating Settings...';
+      btn.disabled = true; btn.textContent = 'Saving...';
       const updates = {
+        bar_details: document.getElementById('setBar').value.trim(),
         hq_address: document.getElementById('setAddress').value.trim(),
         phones: document.getElementById('setPhones').value.trim(),
         email: document.getElementById('setEmail').value.trim(),
@@ -1256,18 +1095,13 @@
       };
       const newPin = document.getElementById('setNewPin').value.trim();
       if (newPin) updates.admin_pin = newPin;
-
       const res = await apiPost({ action: 'updateSettings', settings: updates });
-      btn.disabled = false;
-      btn.textContent = 'Save All Settings';
+      btn.disabled = false; btn.textContent = 'Save Settings';
       if (res.status === 'success') {
-        if (newPin) {
-          ADMIN_PIN = newPin;
-          sessionStorage.setItem('aslaw_admin_pin', newPin);
-        }
+        if (newPin) { ADMIN_PIN = newPin; sessionStorage.setItem('aslaw_admin_pin', newPin); }
         await refreshAllAdminData();
-        showToast('Settings updated across website.');
-      } else showToast(res.message || 'Settings update failed.');
+        showToast('Settings updated.');
+      }
     });
 
     if (ADMIN_PIN) {
