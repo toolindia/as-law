@@ -139,7 +139,7 @@
     padding: 0 24px;
   }
 
-  /* Strict Scroll-Triggered Reveal System */
+  /* Strict Scroll-Triggered Reveal System (Animates strictly upon scrolling into viewport) */
   [data-anim] {
     opacity: 0;
     will-change: transform, opacity;
@@ -253,7 +253,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(7, 34, 32, 0.76);
+    background: rgba(7, 34, 32, 0.78);
     backdrop-filter: blur(6px);
     display: none;
     align-items: center;
@@ -295,181 +295,161 @@
     justify-content: center;
   }
 
-  .page-banner {
-    background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-primary) 100%);
-    color: var(--white);
-    padding: 72px 0 64px 0;
+  /* INTEGRATED DARK ARCHITECTURAL FOOTER (Embedded at the bottom of every page) */
+  .as-footer {
+    background: #061C1B;
+    color: rgba(255, 255, 255, 0.84);
+    border-top: 3px solid var(--gold-accent);
+    padding: 68px 0 32px 0;
+    font-family: var(--font-sans);
+    margin-top: 0;
   }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.75fr 1.1fr 1fr;
+    gap: 40px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .footer-side-logo {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 4px;
+    background: rgba(13, 59, 56, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .footer-brand-title { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 700; color: var(--white); line-height: 1.15; }
+  .footer-brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light); }
+  .footer-desc { font-size: 0.88rem; color: rgba(255, 255, 255, 0.72); margin-bottom: 20px; line-height: 1.65; }
+  .social-row { display: flex; gap: 10px; }
+  .social-link {
+    width: 38px;
+    height: 38px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+  .social-link:hover { background: var(--gold-accent); border-color: var(--gold-accent); transform: translateY(-2px); }
+  .footer-col h4 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--white); margin-bottom: 18px; letter-spacing: 0.02em; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a, .footer-links button {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    color: rgba(255, 255, 255, 0.76);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+    display: inline-block;
+    text-align: left;
+    padding: 0;
+  }
+  .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); padding-left: 5px; }
+  .footer-blog-list { display: flex; flex-direction: column; gap: 14px; }
+  .footer-blog-item { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .footer-blog-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .footer-blog-cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); font-weight: 600; margin-bottom: 3px; }
+  .footer-blog-item a { color: var(--white); text-decoration: none; font-size: 0.87rem; font-weight: 500; line-height: 1.45; display: block; }
+  .footer-blog-item a:hover { color: var(--gold-light); }
+  .footer-contact-item { font-size: 0.86rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 12px; }
+  .footer-contact-item strong { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-light); margin-bottom: 2px; }
+  .footer-contact-item a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+
+  /* Statutory & Google Sites Compliance Notice Strip */
+  .compliance-bar {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.68);
+    line-height: 1.65;
+  }
+  .compliance-bar strong { color: var(--gold-light); }
+  .compliance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .compliance-link {
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 0;
+  }
+
+  .footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.56);
+  }
+  @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  
+  .page-banner { background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-primary) 100%); color: var(--white); padding: 72px 0 64px 0; }
   .page-banner h1 { font-size: clamp(2.3rem, 4vw, 3.5rem); margin-bottom: 16px; }
   .page-banner p { color: rgba(255, 255, 255, 0.84); max-width: 780px; font-size: 1.06rem; font-weight: 300; }
   .section-pad { padding: 84px 0; }
   .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 52px; align-items: start; }
   .about-story h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); color: var(--teal-deep); margin-bottom: 20px; }
   .about-story p { color: var(--ink-muted); margin-bottom: 18px; font-size: 1.01rem; }
-  .principals-card {
-    background: var(--teal-tint);
-    border: 1px solid var(--border-subtle);
-    border-top: 4px solid var(--gold-accent);
-    border-radius: 6px;
-    padding: 32px;
-    box-shadow: var(--shadow-md);
-  }
-  .principals-card img {
-    width: 100%;
-    height: 370px;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 4px;
-    margin-bottom: 22px;
-  }
+  .principals-card { background: var(--teal-tint); border: 1px solid var(--border-subtle); border-top: 4px solid var(--gold-accent); border-radius: 6px; padding: 32px; box-shadow: var(--shadow-md); }
+  .principals-card img { width: 100%; height: 370px; object-fit: cover; object-position: top center; border-radius: 4px; margin-bottom: 22px; }
   .principals-card h3 { font-size: 1.55rem; color: var(--teal-deep); margin-bottom: 6px; }
-  .principals-card .role {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--gold-accent);
-    font-weight: 700;
-    margin-bottom: 14px;
-  }
+  .principals-card .role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-accent); font-weight: 700; margin-bottom: 14px; }
 
-  /* INDIAN JUDICIAL HIERARCHY & CONSTITUTIONAL COURTS COMPENDIUM */
-  .hierarchy-section {
-    background: var(--parchment);
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .hierarchy-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 26px;
-    margin-top: 38px;
-  }
-  .court-folio {
-    background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-left: 4px solid var(--teal-primary);
-    border-radius: 6px;
-    padding: 30px 32px;
-    box-shadow: var(--shadow-sm);
-  }
-  .court-folio .art-ref {
-    font-size: 0.74rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--gold-accent);
-    margin-bottom: 6px;
-  }
+  .hierarchy-section { background: var(--parchment); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+  .hierarchy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 38px; }
+  .court-folio { background: var(--white); border: 1px solid var(--border-subtle); border-left: 4px solid var(--teal-primary); border-radius: 6px; padding: 30px 32px; box-shadow: var(--shadow-sm); }
+  .court-folio .art-ref { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-accent); margin-bottom: 6px; }
   .court-folio h3 { font-size: 1.48rem; color: var(--teal-deep); margin-bottom: 12px; }
   .court-folio p { font-size: 0.92rem; color: var(--ink-muted); margin-bottom: 14px; }
   .court-folio ul { list-style: none; display: grid; gap: 8px; }
-  .court-folio li {
-    font-size: 0.87rem;
-    color: var(--ink-dark);
-    padding-left: 16px;
-    position: relative;
-  }
-  .court-folio li::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    background: var(--teal-primary);
-    border-radius: 50%;
-    position: absolute;
-    left: 0;
-    top: 8px;
-  }
+  .court-folio li { font-size: 0.87rem; color: var(--ink-dark); padding-left: 16px; position: relative; }
+  .court-folio li::before { content: ""; width: 6px; height: 6px; background: var(--teal-primary); border-radius: 50%; position: absolute; left: 0; top: 8px; }
 
-  /* ADVOCATES ACT 1961 & PROFESSIONAL ETHICS COMPENDIUM */
-  .ethics-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    margin-top: 38px;
-  }
-  .ethics-card {
-    background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-top: 3px solid var(--teal-primary);
-    padding: 28px;
-    border-radius: 6px;
-    box-shadow: var(--shadow-sm);
-  }
+  .ethics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 38px; }
+  .ethics-card { background: var(--white); border: 1px solid var(--border-subtle); border-top: 3px solid var(--teal-primary); padding: 28px; border-radius: 6px; box-shadow: var(--shadow-sm); }
   .ethics-card h3 { font-size: 1.38rem; color: var(--teal-deep); margin-bottom: 10px; }
   .ethics-card p { font-size: 0.9rem; color: var(--ink-muted); }
 
-  /* DYNAMIC BRANCHES & RESIDENT COUNSEL DIRECTORY */
-  .branches-section {
-    background: var(--off-white);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .branches-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
-    margin-top: 40px;
-  }
-  .branch-card {
-    background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    display: flex;
-    flex-direction: column;
-  }
+  .branches-section { background: var(--off-white); border-top: 1px solid var(--border-subtle); }
+  .branches-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 40px; }
+  .branch-card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column; }
   .branch-card.is-hq { border-top: 4px solid var(--gold-accent); }
-  .branch-head {
-    background: var(--teal-primary);
-    color: var(--white);
-    padding: 24px 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
+  .branch-head { background: var(--teal-primary); color: var(--white); padding: 24px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .branch-head h3 { font-size: 1.45rem; color: var(--white); margin-bottom: 4px; }
   .branch-city { font-size: 0.8rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
-  .hq-badge {
-    background: var(--gold-accent);
-    color: var(--white);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    white-space: nowrap;
-  }
+  .hq-badge { background: var(--gold-accent); color: var(--white); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; white-space: nowrap; }
   .branch-body { padding: 28px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .branch-detail { font-size: 0.92rem; color: var(--ink-dark); margin-bottom: 12px; }
   .branch-detail strong { color: var(--teal-deep); display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
-  .counsel-box {
-    margin-top: 20px;
-    display: flex;
-    gap: 18px;
-    align-items: center;
-    background: var(--teal-tint);
-    padding: 18px;
-    border-radius: 6px;
-    border: 1px solid var(--border-subtle);
-  }
-  .counsel-box img {
-    width: 80px;
-    height: 80px;
-    border-radius: 6px;
-    object-fit: cover;
-    object-position: top center;
-    border: 2px solid var(--teal-primary);
-    flex-shrink: 0;
-  }
+  .counsel-box { margin-top: 20px; display: flex; gap: 18px; align-items: center; background: var(--teal-tint); padding: 18px; border-radius: 6px; border: 1px solid var(--border-subtle); }
+  .counsel-box img { width: 80px; height: 80px; border-radius: 6px; object-fit: cover; object-position: top center; border: 2px solid var(--teal-primary); flex-shrink: 0; }
   .counsel-info h4 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--teal-deep); margin-bottom: 2px; }
   .counsel-info .desig { font-size: 0.75rem; font-weight: 700; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
   .counsel-info p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.55; }
 
-  @media (max-width: 960px) {
-    .about-grid, .hierarchy-grid, .ethics-grid, .branches-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 960px) { .about-grid, .hierarchy-grid, .ethics-grid, .branches-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -511,7 +491,6 @@
     </div>
   </section>
 
-  <!-- INDIAN JUDICIAL HIERARCHY & CONSTITUTIONAL COURTS COMPENDIUM -->
   <section class="section-pad hierarchy-section">
     <div class="container">
       <div data-anim="text-unfold">
@@ -568,7 +547,6 @@
     </div>
   </section>
 
-  <!-- STATUTORY GOVERNANCE OF THE LEGAL PROFESSION -->
   <section class="section-pad">
     <div class="container">
       <div data-anim="text-unfold">
@@ -592,7 +570,6 @@
     </div>
   </section>
 
-  <!-- LIVE BRANCHES & RESIDENT COUNSEL DIRECTORY -->
   <section class="section-pad branches-section" id="branches">
     <div class="container">
       <div data-anim="text-unfold">
@@ -604,189 +581,372 @@
     </div>
   </section>
 
+  <!-- INTEGRATED DARK FOOTER (Included directly in every page) -->
+  <footer class="as-footer">
+    <div class="container">
+      <div class="footer-grid" data-anim="fade-up">
+        <!-- Column 1: Small Side Emblem Logo + Firm Summary + Social Icons -->
+        <div>
+          <div class="footer-brand-row">
+            <div class="footer-side-logo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3V21M5 7H19M7 7L4 13H10L7 7ZM17 7L14 13H20L17 7ZM8 21H16" stroke="#DFC38D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="footer-brand-title">AS Law Firm &amp; Associates</div>
+              <div class="footer-brand-sub">Est. 14 July 2026 &bull; New Delhi</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Founding Principals: Adv. Satyapal Yadav &amp; Vivek Nainwal. Constitutional reference, statutory commentary, Intellectual Property Rights, White-Collar Defence, and National Green Tribunal jurisprudence.
+          </p>
+          <div class="social-row">
+            <a id="socLinkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+            </a>
+            <a id="socFacebook" href="https://www.facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" title="Facebook">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg>
+            </a>
+            <a id="socInstagram" href="https://www.instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram" title="Instagram">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2H16.2C19.4 2 22 4.6 22 7.8V16.2A5.8 5.8 0 0 1 16.2 22H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2M7.6 4A3.6 3.6 0 0 0 4 7.6V16.4C4 18.39 5.61 20 7.6 20H16.4A3.6 3.6 0 0 0 20 16.4V7.6C20 5.61 18.39 4 16.4 4H7.6M17.25 5.5A1.25 1.25 0 0 1 18.5 6.75A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75A1.25 1.25 0 0 1 17.25 5.5M12 7A5 5 0 0 1 17 12A5 5 0 0 1 12 17A5 5 0 0 1 7 12A5 5 0 0 1 12 7M12 9A3 3 0 0 0 9 12A3 3 0 0 0 12 15A3 3 0 0 0 15 12A3 3 0 0 0 12 9Z"/></svg>
+            </a>
+            <a id="socYoutube" href="https://www.youtube.com" target="_blank" rel="noopener" class="social-link" aria-label="YouTube" title="YouTube">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+        </div>
 
-<div id="scroll-progress"></div>
-<div id="as-nib-trail"></div>
-<div id="as-nib-cursor" aria-hidden="true">
-  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M3.5 3.5L13.8 27.5L17.4 18.2L26.8 14.5L3.5 3.5Z" fill="#0D3B38" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M3.5 3.5L15.6 16.4" stroke="#DFC38D" stroke-width="1.4" stroke-linecap="round"/>
-    <circle cx="16.4" cy="17.2" r="1.7" fill="#B89352"/>
-  </svg>
-</div>
+        <!-- Column 2: Editable Site Page URLs (Replace placeholder URLs with your Google Sites page URLs) -->
+        <div class="footer-col">
+          <h4>Chambers Index</h4>
+          <ul class="footer-links">
+            <li><a href="https://home.com" target="_top">Constitution &amp; Practice Areas</a></li>
+            <li><a href="https://about.com" target="_top">About Chambers &amp; Branches</a></li>
+            <li><a href="https://blogs.com" target="_top">Law Review &amp; Publications</a></li>
+            <li><a href="https://gallery.com" target="_top">Chambers Gallery</a></li>
+            <li><a href="https://admin.com" target="_top">Partner Admin Portal</a></li>
+          </ul>
+        </div>
 
-<script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
+        <!-- Column 3: Live Recent Legal Briefings -->
+        <div class="footer-col">
+          <h4>Recent Publications</h4>
+          <div class="footer-blog-list" id="footerBlogs">
+            <div class="footer-blog-item">
+              <div class="footer-blog-cat">Constitutional Law</div>
+              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Architecture of Writ Remedies</a>
+            </div>
+            <div class="footer-blog-item">
+              <div class="footer-blog-cat">National Green Tribunal</div>
+              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Jurisprudence</a>
+            </div>
+            <div class="footer-blog-item">
+              <div class="footer-blog-cat">White-Collar Crime &amp; BNSS</div>
+              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Economic Inquiries</a>
+            </div>
+          </div>
+        </div>
 
-  (function initPenCursor() {
-    const nib = document.getElementById('as-nib-cursor');
-    const trail = document.getElementById('as-nib-trail');
-    if (!nib || !trail || window.matchMedia('(pointer: coarse)').matches) return;
+        <!-- Column 4: Headquarters Contact & Grievance Officer -->
+        <div class="footer-col">
+          <h4>Headquarters Chambers</h4>
+          <div class="footer-contact-item">
+            <strong>Address</strong>
+            <span id="ftAddress">B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, Near Gurudwara, New Delhi - 110024</span>
+          </div>
+          <div class="footer-contact-item">
+            <strong>Telephone</strong>
+            <a href="tel:+917398883532">+91 73988 83532</a> &bull;
+            <a href="tel:+919625583532">+91 96255 83532</a> &bull;
+            <a href="tel:+918800000142">+91 88000 00142</a>
+          </div>
+          <div class="footer-contact-item">
+            <strong>Official &amp; Grievance Email</strong>
+            <a id="ftEmail" href="mailto:advocatesatyapal95@gmail.com">advocatesatyapal95@gmail.com</a>
+          </div>
+        </div>
+      </div>
 
-    let mx = -100, my = -100, tx = -100, ty = -100;
-    document.addEventListener('mousemove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      nib.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
+      <!-- Statutory & Platform Policy Compliance Strip (BCI Rule 36, IT Rules 2021, DPDP Act 2023 & Google AUP) -->
+      <div class="compliance-bar">
+        <strong>Statutory &amp; Regulatory Compliance Disclosure:</strong> In strict compliance with <strong>Rule 36 of the Bar Council of India Rules</strong>, the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and Google Sites Acceptable Use Policies, this web portal provides authentic, verified educational and institutional information only. No fabricated media, synthetic impersonations, or unlawful content are hosted or permitted.
+        <div class="compliance-actions">
+          <button type="button" class="compliance-link" onclick="openPolicyModal('bci')">Bar Council Rule 36 Disclaimer</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('it')">IT Rules 2021 &amp; Platform Content Policy</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('dpdp')">DPDP Act 2023 Privacy &amp; Grievance Notice</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 AS Law Firm &amp; Associates. All Rights Reserved.</div>
+        <div>Governed by Indian Law &bull; Jurisdiction: Courts at New Delhi</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STATUTORY POLICY MODAL -->
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal-box" style="max-width: 680px;">
+      <button class="modal-close" onclick="document.getElementById('policyModal').classList.remove('open')" aria-label="Close">&times;</button>
+      <div id="policyModalBody"></div>
+    </div>
+  </div>
+
+  <div id="scroll-progress"></div>
+  <div id="as-nib-trail"></div>
+  <div id="as-nib-cursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.5 3.5L13.8 27.5L17.4 18.2L26.8 14.5L3.5 3.5Z" fill="#0D3B38" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M3.5 3.5L15.6 16.4" stroke="#DFC38D" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="16.4" cy="17.2" r="1.7" fill="#B89352"/>
+    </svg>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
+    const FOOTER_BLOGS_PAGE_URL = "https://blogs.com";
+
+    // Hybrid Pen-Cursor Controller
+    (function initPenCursor() {
+      const nib = document.getElementById('as-nib-cursor');
+      const trail = document.getElementById('as-nib-trail');
+      if (!nib || !trail || window.matchMedia('(pointer: coarse)').matches) return;
+
+      let mx = -100, my = -100, tx = -100, ty = -100;
+      document.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        nib.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
+      }, { passive: true });
+
+      function animateTrail() {
+        tx += (mx - tx) * 0.18;
+        ty += (my - ty) * 0.18;
+        trail.style.transform = `translate3d(${tx - 17}px, ${ty - 17}px, 0)`;
+        requestAnimationFrame(animateTrail);
+      }
+      requestAnimationFrame(animateTrail);
+
+      document.addEventListener('mousedown', () => nib.classList.add('is-down'));
+      document.addEventListener('mouseup', () => nib.classList.remove('is-down'));
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, input, select, textarea, [role="button"], .interactive-card')) {
+          nib.classList.add('is-hover');
+          trail.classList.add('is-hover');
+        } else {
+          nib.classList.remove('is-hover');
+          trail.classList.remove('is-hover');
+        }
+      });
+    })();
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
     }, { passive: true });
 
-    function animateTrail() {
-      tx += (mx - tx) * 0.18;
-      ty += (my - ty) * 0.18;
-      trail.style.transform = `translate3d(${tx - 17}px, ${ty - 17}px, 0)`;
-      requestAnimationFrame(animateTrail);
+    // Strict Scroll-Triggered Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.getAttribute('data-delay') || 0;
+          setTimeout(() => {
+            entry.target.classList.add('in-view');
+          }, Number(delay));
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+
+    function observeAnimations(scope = document) {
+      scope.querySelectorAll('[data-anim]').forEach(el => revealObserver.observe(el));
     }
-    requestAnimationFrame(animateTrail);
+    document.addEventListener('DOMContentLoaded', () => observeAnimations());
 
-    document.addEventListener('mousedown', () => nib.classList.add('is-down'));
-    document.addEventListener('mouseup', () => nib.classList.remove('is-down'));
+    // Fast Cached + Live Apps Script Fetcher
+    async function fetchFirmData(action = 'all') {
+      const cacheKey = 'aslaw_cache_' + action;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Date.now() - parsed._ts < 45000) {
+            return parsed.data;
+          }
+        }
+      } catch (e) {}
 
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, input, select, textarea, [role="button"], .interactive-card')) {
-        nib.classList.add('is-hover');
-        trail.classList.add('is-hover');
+      const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
+      const data = await res.json();
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data }));
+      } catch (e) {}
+      return data;
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Statutory Policy Modal Content
+    function openPolicyModal(type) {
+      const body = document.getElementById('policyModalBody');
+      if (type === 'bci') {
+        body.innerHTML = `
+          <span class="eyebrow">Bar Council of India Compliance</span>
+          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Rule 36 Informational Disclosure</h2>
+          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising. By accessing this web portal, the user acknowledges that:</p>
+          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
+            <li>Information regarding AS Law Firm &amp; Associates, its founding principals (Adv. Satyapal Yadav &amp; Vivek Nainwal), constitutional reference articles, and practice verticals is provided solely at the user's voluntary request for educational and informational purposes.</li>
+            <li>Transmission of a factual brief or reading constitutional commentary on this portal does not create an advocate-client relationship unless confirmed through a formal engagement letter.</li>
+          </ul>
+        `;
+      } else if (type === 'it') {
+        body.innerHTML = `
+          <span class="eyebrow">IT Rules 2021 &amp; Platform Integrity</span>
+          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Information Technology Rules &amp; Content Governance</h2>
+          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">In adherence to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Bharatiya Nyaya Sanhita (BNS), 2023, and Google Hosting Policies:</p>
+          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
+            <li>All publications, photographs, and chamber records uploaded to this portal undergo partner authentication and verification.</li>
+            <li>Creation, upload, or dissemination of synthetic deepfakes, deceptive media, defamatory content, copyright-infringing materials, or content violative of Indian law is strictly prohibited and subject to immediate removal.</li>
+          </ul>
+        `;
       } else {
-        nib.classList.remove('is-hover');
-        trail.classList.remove('is-hover');
+        body.innerHTML = `
+          <span class="eyebrow">DPDP Act 2023 &amp; Privacy</span>
+          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Data Protection &amp; Grievance Redressal Notice</h2>
+          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Personal details submitted voluntarily through the case briefing form are processed solely for preliminary legal evaluation under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023) and the Digital Personal Data Protection Act, 2023.</p>
+          <p style="font-size: 0.92rem; color: var(--ink-dark);"><strong>Designated Grievance &amp; Compliance Desk:</strong><br>AS Law Firm &amp; Associates, B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, New Delhi - 110024<br>Email: advocatesatyapal95@gmail.com | Tel: +91 73988 83532</p>
+        `;
       }
-    });
-  })();
-
-  window.addEventListener('scroll', () => {
-    const doc = document.documentElement;
-    const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
-    const bar = document.getElementById('scroll-progress');
-    if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
-  }, { passive: true });
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const delay = entry.target.getAttribute('data-delay') || 0;
-        setTimeout(() => {
-          entry.target.classList.add('in-view');
-        }, Number(delay));
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
-
-  function observeAnimations(scope = document) {
-    scope.querySelectorAll('[data-anim]').forEach(el => revealObserver.observe(el));
-  }
-  document.addEventListener('DOMContentLoaded', () => observeAnimations());
-
-  async function fetchFirmData(action = 'all') {
-    const cacheKey = 'aslaw_cache_' + action;
-    try {
-      const cached = sessionStorage.getItem(cacheKey);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Date.now() - parsed._ts < 45000) {
-          return parsed.data;
-        }
-      }
-    } catch (e) {}
-
-    const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
-    const data = await res.json();
-    try {
-      sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data }));
-    } catch (e) {}
-    return data;
-  }
-
-  function escapeHTML(str) {
-    if (str === null || str === undefined) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-</script>
-
-<script>
-  const DEFAULT_BRANCHES = [
-    {
-      ID: "BR-HQ-001",
-      Branch_Name: "New Delhi Headquarters (Lajpat Nagar IV)",
-      City_State: "New Delhi, Delhi NCR",
-      Full_Address: "B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, Near Gurudwara, New Delhi - 110024",
-      Contact_Phone: "+91 73988 83532, +91 96255 83532, +91 88000 00142",
-      Branch_Email: "advocatesatyapal95@gmail.com",
-      Is_HQ: "Yes",
-      Lawyer_Name: "Adv. Satyapal Yadav & Vivek Nainwal",
-      Lawyer_Designation: "Founding Principals | Litigation, IPR, White-Collar & NGT",
-      Lawyer_Bio: "Directing multi-forum litigation and statutory advisory across Delhi High Court, District Courts, NCLT, NGT, and coordinated Supreme Court representation.",
-      Lawyer_Photo_URL: "https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg",
-      Map_Query: "B-151 Dayanand Colony Lajpat Nagar IV New Delhi 110024"
+      document.getElementById('policyModal').classList.add('open');
     }
-  ];
 
-  function renderBranches(list) {
-    const container = document.getElementById('branchesContainer');
-    const branches = (list && list.length > 0) ? list : DEFAULT_BRANCHES;
+    // Hydrate Footer Social Links, Address & Live Blog Previews on Every Page
+    (async function hydrateIntegratedFooter() {
+      try {
+        const data = await fetchFirmData('all');
+        if (!data) return;
 
-    container.innerHTML = branches.map((b, idx) => {
-      const isHq = String(b.Is_HQ || '').toLowerCase() === 'yes';
-      const hasLawyer = (b.Lawyer_Name && String(b.Lawyer_Name).trim() !== '') || (b.Lawyer_Photo_URL && String(b.Lawyer_Photo_URL).trim() !== '');
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.Map_Query || b.Full_Address || '')}`;
-
-      return `
-        <article class="branch-card ${isHq ? 'is-hq' : ''}" data-anim="book-open" data-delay="${(idx % 2) * 110}">
-          <div class="branch-head">
-            <div>
-              <div class="branch-city">${escapeHTML(b.City_State || 'India')}</div>
-              <h3>${escapeHTML(b.Branch_Name || 'Regional Chambers')}</h3>
-            </div>
-            ${isHq ? '<span class="hq-badge">Headquarters</span>' : '<span class="hq-badge" style="background: rgba(255,255,255,0.16);">Branch Office</span>'}
-          </div>
-          <div class="branch-body">
-            <div>
-              <div class="branch-detail">
-                <strong>Chamber Address</strong>
-                ${escapeHTML(b.Full_Address || '')}
-              </div>
-              ${b.Contact_Phone ? `<div class="branch-detail"><strong>Direct Telephone</strong>${escapeHTML(b.Contact_Phone)}</div>` : ''}
-              ${b.Branch_Email ? `<div class="branch-detail"><strong>Correspondence Email</strong><a href="mailto:${escapeHTML(b.Branch_Email)}" style="color: var(--teal-primary); text-decoration: none;">${escapeHTML(b.Branch_Email)}</a></div>` : ''}
-              <div style="margin-top: 14px;">
-                <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem;">View Location on Map &rarr;</a>
-              </div>
-            </div>
-
-            ${hasLawyer ? `
-            <div class="counsel-box">
-              ${b.Lawyer_Photo_URL ? `<img src="${escapeHTML(b.Lawyer_Photo_URL)}" alt="${escapeHTML(b.Lawyer_Name || 'Resident Counsel')}">` : ''}
-              <div class="counsel-info">
-                ${b.Lawyer_Name ? `<h4>${escapeHTML(b.Lawyer_Name)}</h4>` : ''}
-                ${b.Lawyer_Designation ? `<div class="desig">${escapeHTML(b.Lawyer_Designation)}</div>` : ''}
-                ${b.Lawyer_Bio ? `<p>${escapeHTML(b.Lawyer_Bio)}</p>` : ''}
-              </div>
-            </div>` : ''}
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    observeAnimations(container);
-  }
-
-  (async function initAbout() {
-    renderBranches(DEFAULT_BRANCHES);
-    try {
-      const data = await fetchFirmData('all');
-      if (data) {
-        if (data.settings && data.settings.founder_image) {
-          document.getElementById('aboutFounderImg').src = data.settings.founder_image;
+        if (data.settings) {
+          const s = data.settings;
+          if (s.linkedin_url) document.getElementById('socLinkedin').href = s.linkedin_url;
+          if (s.facebook_url) document.getElementById('socFacebook').href = s.facebook_url;
+          if (s.instagram_url) document.getElementById('socInstagram').href = s.instagram_url;
+          if (s.youtube_url) document.getElementById('socYoutube').href = s.youtube_url;
+          if (s.hq_address) document.getElementById('ftAddress').textContent = s.hq_address;
+          if (s.email) {
+            const em = document.getElementById('ftEmail');
+            em.textContent = s.email;
+            em.href = 'mailto:' + s.email;
+          }
         }
-        if (data.branches && data.branches.length > 0) {
-          renderBranches(data.branches);
+
+        if (Array.isArray(data.blogs) && data.blogs.length > 0) {
+          const featured = data.blogs.filter(b => String(b.Featured_In_Footer || 'Yes').toLowerCase() === 'yes').slice(0, 3);
+          const list = featured.length > 0 ? featured : data.blogs.slice(0, 3);
+          document.getElementById('footerBlogs').innerHTML = list.map(b => `
+            <div class="footer-blog-item">
+              <div class="footer-blog-cat">${escapeHTML(b.Category || 'Legal Publication')}</div>
+              <a href="${FOOTER_BLOGS_PAGE_URL}" target="_top">${escapeHTML(b.Headline || '')}</a>
+            </div>
+          `).join('');
         }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    const DEFAULT_BRANCHES = [
+      {
+        ID: "BR-HQ-001",
+        Branch_Name: "New Delhi Headquarters (Lajpat Nagar IV)",
+        City_State: "New Delhi, Delhi NCR",
+        Full_Address: "B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, Near Gurudwara, New Delhi - 110024",
+        Contact_Phone: "+91 73988 83532, +91 96255 83532, +91 88000 00142",
+        Branch_Email: "advocatesatyapal95@gmail.com",
+        Is_HQ: "Yes",
+        Lawyer_Name: "Adv. Satyapal Yadav & Vivek Nainwal",
+        Lawyer_Designation: "Founding Principals | Litigation, IPR, White-Collar & NGT",
+        Lawyer_Bio: "Directing multi-forum litigation and statutory advisory across Delhi High Court, District Courts, NCLT, NGT, and coordinated Supreme Court representation.",
+        Lawyer_Photo_URL: "https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg",
+        Map_Query: "B-151 Dayanand Colony Lajpat Nagar IV New Delhi 110024"
       }
-    } catch (e) {}
-  })();
-</script>
+    ];
+
+    function renderBranches(list) {
+      const container = document.getElementById('branchesContainer');
+      const branches = (list && list.length > 0) ? list : DEFAULT_BRANCHES;
+
+      container.innerHTML = branches.map((b, idx) => {
+        const isHq = String(b.Is_HQ || '').toLowerCase() === 'yes';
+        const hasLawyer = (b.Lawyer_Name && String(b.Lawyer_Name).trim() !== '') || (b.Lawyer_Photo_URL && String(b.Lawyer_Photo_URL).trim() !== '');
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.Map_Query || b.Full_Address || '')}`;
+
+        return `
+          <article class="branch-card ${isHq ? 'is-hq' : ''}" data-anim="book-open" data-delay="${(idx % 2) * 110}">
+            <div class="branch-head">
+              <div>
+                <div class="branch-city">${escapeHTML(b.City_State || 'India')}</div>
+                <h3>${escapeHTML(b.Branch_Name || 'Regional Chambers')}</h3>
+              </div>
+              ${isHq ? '<span class="hq-badge">Headquarters</span>' : '<span class="hq-badge" style="background: rgba(255,255,255,0.16);">Branch Office</span>'}
+            </div>
+            <div class="branch-body">
+              <div>
+                <div class="branch-detail">
+                  <strong>Chamber Address</strong>
+                  ${escapeHTML(b.Full_Address || '')}
+                </div>
+                ${b.Contact_Phone ? `<div class="branch-detail"><strong>Direct Telephone</strong>${escapeHTML(b.Contact_Phone)}</div>` : ''}
+                ${b.Branch_Email ? `<div class="branch-detail"><strong>Correspondence Email</strong><a href="mailto:${escapeHTML(b.Branch_Email)}" style="color: var(--teal-primary); text-decoration: none;">${escapeHTML(b.Branch_Email)}</a></div>` : ''}
+                <div style="margin-top: 14px;">
+                  <a href="${mapUrl}" target="_blank" rel="noopener" class="btn btn-outline" style="padding: 9px 16px; font-size: 0.8rem;">View Location on Map &rarr;</a>
+                </div>
+              </div>
+
+              ${hasLawyer ? `
+              <div class="counsel-box">
+                ${b.Lawyer_Photo_URL ? `<img src="${escapeHTML(b.Lawyer_Photo_URL)}" alt="${escapeHTML(b.Lawyer_Name || 'Resident Counsel')}">` : ''}
+                <div class="counsel-info">
+                  ${b.Lawyer_Name ? `<h4>${escapeHTML(b.Lawyer_Name)}</h4>` : ''}
+                  ${b.Lawyer_Designation ? `<div class="desig">${escapeHTML(b.Lawyer_Designation)}</div>` : ''}
+                  ${b.Lawyer_Bio ? `<p>${escapeHTML(b.Lawyer_Bio)}</p>` : ''}
+                </div>
+              </div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      observeAnimations(container);
+    }
+
+    (async function initAbout() {
+      renderBranches(DEFAULT_BRANCHES);
+      try {
+        const data = await fetchFirmData('all');
+        if (data) {
+          if (data.settings && data.settings.founder_image) {
+            document.getElementById('aboutFounderImg').src = data.settings.founder_image;
+          }
+          if (data.branches && data.branches.length > 0) {
+            renderBranches(data.branches);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
