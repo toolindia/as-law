@@ -2,49 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Constitutional & Statutory Chambers Reference | AS Law Firm & Associates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --teal-deep: #072220;
-    --teal-primary: #0D3B38;
-    --teal-mid: #14524E;
-    --teal-soft: #E8F1F0;
-    --teal-tint: #F4F8F7;
-    --ink-dark: #101C1B;
-    --ink-muted: #425654;
-    --ink-light: #6B807E;
-    --gold-accent: #B89352;
-    --gold-light: #DFC38D;
-    --parchment: #FCFBF7;
-    --white: #FFFFFF;
-    --off-white: #F9FBFB;
-    --border-subtle: #D8E4E3;
-    --shadow-sm: 0 4px 18px rgba(7, 34, 32, 0.05);
-    --shadow-md: 0 16px 40px rgba(7, 34, 32, 0.09);
-    --shadow-lg: 0 28px 64px rgba(7, 34, 32, 0.14);
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --teal-950: #061D1B;
+    --teal-900: #0A2E2B;
+    --teal-800: #0D3B38;
+    --teal-700: #15524E;
+    --teal-100: #E8F0EF;
+    --teal-50:  #F5F9F8;
+    --gold-600: #9E7B3E;
+    --gold-500: #B89352;
+    --gold-300: #DFC38D;
+    --ink-900:  #111B1A;
+    --ink-700:  #384A48;
+    --ink-500:  #5F7371;
+    --line:     #DCE5E4;
+    --bg-soft:  #F9FAFA;
+    --white:    #FFFFFF;
+    --serif:    'Cormorant Garamond', Georgia, serif;
+    --sans:     'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --ease:     cubic-bezier(0.22, 1, 0.36, 1);
+    --radius:   6px;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   html {
     scroll-behavior: smooth;
+    font-size: 16px;
     background: var(--white);
-    color: var(--ink-dark);
-    font-family: var(--font-sans);
-    line-height: 1.72;
+    color: var(--ink-900);
+    font-family: var(--sans);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 
   body { overflow-x: hidden; background: var(--white); }
 
-  /* Hybrid Calligraphic Nib + Cursor Pointer (Desktop Pointer Devices) */
+  img { max-width: 100%; display: block; }
+
+  /* Hybrid Calligraphic Nib + Cursor Pointer (Desktop Pointer Devices Only) */
   @media (hover: hover) and (pointer: fine) {
     body, a, button, input, select, textarea, [role="button"], .interactive-card {
       cursor: none !important;
@@ -53,8 +56,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       pointer-events: none;
       z-index: 999999;
       transform: translate3d(-100px, -100px, 0);
@@ -63,281 +66,242 @@
     #as-nib-cursor svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 3px 8px rgba(7, 34, 32, 0.28));
-      transition: transform 0.22s var(--ease-luxury);
+      filter: drop-shadow(0 2px 6px rgba(6, 29, 27, 0.25));
+      transition: transform 0.2s var(--ease);
     }
-    #as-nib-cursor.is-hover svg { transform: scale(1.22) rotate(-9deg); }
-    #as-nib-cursor.is-down svg { transform: scale(0.92) rotate(5deg); }
+    #as-nib-cursor.is-hover svg { transform: scale(1.2) rotate(-8deg); }
+    #as-nib-cursor.is-down svg { transform: scale(0.92) rotate(4deg); }
 
     #as-nib-trail {
       position: fixed;
       top: 0;
       left: 0;
-      width: 34px;
-      height: 34px;
-      border: 1px solid rgba(13, 59, 56, 0.28);
+      width: 32px;
+      height: 32px;
+      border: 1px solid rgba(13, 59, 56, 0.24);
       border-radius: 50%;
       pointer-events: none;
       z-index: 999998;
       transform: translate3d(-100px, -100px, 0);
-      transition: width 0.3s var(--ease-luxury), height 0.3s var(--ease-luxury), border-color 0.3s ease, background 0.3s ease;
+      transition: width 0.28s var(--ease), height 0.28s var(--ease), border-color 0.28s ease, background 0.28s ease;
       will-change: transform;
     }
     #as-nib-trail.is-hover {
-      width: 48px;
-      height: 48px;
-      border-color: var(--gold-accent);
-      background: rgba(184, 147, 82, 0.07);
+      width: 44px;
+      height: 44px;
+      border-color: var(--gold-500);
+      background: rgba(184, 147, 82, 0.06);
     }
   }
   @media (hover: none), (pointer: coarse) {
     #as-nib-cursor, #as-nib-trail { display: none !important; }
   }
 
-  /* Top Scroll Progress Indicator */
+  /* Reading Progress Bar */
   #scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
     height: 3px;
     width: 0%;
-    background: linear-gradient(90deg, var(--teal-primary), var(--gold-accent));
+    background: linear-gradient(90deg, var(--teal-800), var(--gold-500));
     z-index: 99990;
-    transition: width 0.08s linear;
   }
 
-  h1, h2, h3, h4, .serif {
-    font-family: var(--font-serif);
+  /* Container & Rhythm */
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4vw, 32px);
+  }
+
+  .section {
+    padding: clamp(56px, 8vw, 96px) 0;
+  }
+
+  /* Typography Hierarchy */
+  h1, h2, h3, .serif {
+    font-family: var(--serif);
     font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.18;
+    letter-spacing: -0.015em;
+    line-height: 1.16;
   }
 
-  .eyebrow {
+  .kicker {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--teal-mid);
-    margin-bottom: 14px;
+    color: var(--teal-700);
+    margin-bottom: 12px;
   }
-  .eyebrow::before {
+  .kicker::before {
     content: "";
-    width: 26px;
+    width: 22px;
     height: 1.5px;
-    background: var(--gold-accent);
-    display: inline-block;
+    background: var(--gold-500);
   }
 
-  .container {
-    width: 100%;
-    max-width: 1260px;
-    margin: 0 auto;
-    padding: 0 24px;
+  .section-header {
+    max-width: 68ch;
+    margin-bottom: clamp(32px, 5vw, 48px);
+  }
+  .section-header h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    color: var(--teal-900);
+    margin-bottom: 12px;
+  }
+  .section-header p {
+    font-size: clamp(0.96rem, 1.3vw, 1.04rem);
+    color: var(--ink-700);
   }
 
-  /* Strict Scroll-Triggered Reveal System (Animates strictly upon scrolling into viewport) */
-  [data-anim] {
-    opacity: 0;
-    will-change: transform, opacity;
-  }
-  [data-anim="fade-up"] {
-    transform: translateY(36px);
-    transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
-  }
-  [data-anim="fade-up"].in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .book-stage { perspective: 1800px; }
-  [data-anim="book-open"] {
-    transform-origin: left center;
-    transform: rotateY(-32deg) translateX(-22px) scale(0.96);
-    opacity: 0;
-    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury), box-shadow 1.1s var(--ease-luxury);
-  }
-  [data-anim="book-open"].in-view {
-    transform: rotateY(0deg) translateX(0) scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="book-right"] {
-    transform-origin: right center;
-    transform: rotateY(32deg) translateX(22px) scale(0.96);
-    opacity: 0;
-    transition: transform 1.1s var(--ease-luxury), opacity 0.85s var(--ease-luxury);
-  }
-  [data-anim="book-right"].in-view {
-    transform: rotateY(0deg) translateX(0) scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="photo-reveal"] {
-    clip-path: inset(14% 0 14% 0 round 6px);
-    transform: scale(1.07);
-    opacity: 0;
-    transition: clip-path 1.15s var(--ease-luxury), transform 1.2s var(--ease-luxury), opacity 0.85s ease;
-  }
-  [data-anim="photo-reveal"].in-view {
-    clip-path: inset(0% 0 0% 0 round 6px);
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  [data-anim="text-unfold"] {
-    transform: translateY(24px) skewY(1.1deg);
-    opacity: 0;
-    transition: transform 0.9s var(--ease-luxury), opacity 0.85s ease;
-  }
-  [data-anim="text-unfold"].in-view {
-    transform: translateY(0) skewY(0deg);
-    opacity: 1;
-  }
-
-  /* Buttons */
+  /* Touch-Friendly Buttons (>= 44px height) */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 13px 26px;
-    font-size: 0.89rem;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 24px;
+    font-size: 0.88rem;
     font-weight: 600;
-    border-radius: 4px;
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: all 0.3s var(--ease-luxury);
     border: 1px solid transparent;
+    transition: transform 0.25s var(--ease), background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   }
-  .btn-primary {
-    background: var(--teal-primary);
-    color: var(--white);
-    border-color: var(--teal-primary);
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--teal-800); color: var(--white); border-color: var(--teal-800); }
+  .btn-primary:hover { background: var(--teal-900); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10, 46, 43, 0.16); }
+  .btn-gold { background: var(--gold-500); color: var(--white); }
+  .btn-gold:hover { background: var(--gold-600); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--teal-800); border-color: var(--teal-800); }
+  .btn-outline:hover { background: var(--teal-800); color: var(--white); }
+  .btn-ghost-light { background: rgba(255,255,255,0.08); color: var(--white); border-color: rgba(255,255,255,0.28); }
+  .btn-ghost-light:hover { background: var(--white); color: var(--teal-900); }
+
+  /* Strict Scroll-Triggered Reveal & 3D Book-Opening Animations */
+  [data-anim] { opacity: 0; will-change: transform, opacity; }
+  [data-anim="fade-up"] { transform: translateY(28px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
+  [data-anim="fade-up"].in-view { opacity: 1; transform: translateY(0); }
+
+  .book-stage { perspective: 1600px; }
+  [data-anim="book-open"] {
+    transform-origin: left center;
+    transform: rotateY(-24deg) translateX(-14px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.95s var(--ease), opacity 0.75s var(--ease);
   }
-  .btn-primary:hover {
-    background: var(--teal-deep);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+  [data-anim="book-open"].in-view { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+
+  [data-anim="book-right"] {
+    transform-origin: right center;
+    transform: rotateY(24deg) translateX(14px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.95s var(--ease), opacity 0.75s var(--ease);
   }
-  .btn-gold {
-    background: var(--gold-accent);
-    color: var(--white);
+  [data-anim="book-right"].in-view { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+
+  [data-anim="photo-reveal"] {
+    clip-path: inset(10% 0 10% 0 round 6px);
+    transform: scale(1.04);
+    opacity: 0;
+    transition: clip-path 1s var(--ease), transform 1.05s var(--ease), opacity 0.75s ease;
   }
-  .btn-gold:hover {
-    background: #A37F42;
-    transform: translateY(-2px);
+  [data-anim="photo-reveal"].in-view { clip-path: inset(0 0 0 0 round 6px); transform: scale(1); opacity: 1; }
+
+  [data-anim="text-unfold"] {
+    transform: translateY(18px);
+    opacity: 0;
+    transition: transform 0.8s var(--ease), opacity 0.75s ease;
   }
-  .btn-outline {
-    background: transparent;
-    color: var(--teal-primary);
-    border-color: var(--teal-primary);
-  }
-  .btn-outline:hover {
-    background: var(--teal-primary);
-    color: var(--white);
-  }
-  .btn-outline-light {
-    background: rgba(255,255,255,0.06);
-    color: var(--white);
-    border-color: rgba(255,255,255,0.34);
-  }
-  .btn-outline-light:hover {
-    background: var(--white);
-    color: var(--teal-deep);
+  [data-anim="text-unfold"].in-view { transform: translateY(0); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   }
 
   /* Modal System */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(7, 34, 32, 0.82);
-    backdrop-filter: blur(7px);
+    background: rgba(6, 29, 27, 0.8);
+    backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 99900;
-    padding: 20px;
+    padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
     background: var(--white);
-    border-radius: 6px;
+    border-radius: var(--radius);
     width: 100%;
-    max-width: 820px;
-    max-height: 90vh;
+    max-width: 760px;
+    max-height: 88vh;
     overflow-y: auto;
-    padding: 38px;
+    padding: clamp(24px, 4vw, 38px);
     position: relative;
-    box-shadow: var(--shadow-lg);
-    border-top: 4px solid var(--teal-primary);
-    animation: modalRise 0.38s var(--ease-luxury);
-  }
-  @keyframes modalRise {
-    from { opacity: 0; transform: translateY(20px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    box-shadow: 0 24px 60px rgba(6, 29, 27, 0.25);
+    border-top: 4px solid var(--teal-800);
   }
   .modal-close {
     position: absolute;
-    top: 18px;
-    right: 20px;
-    background: var(--teal-tint);
-    border: none;
-    width: 36px;
-    height: 36px;
+    top: 14px;
+    right: 16px;
+    background: var(--teal-50);
+    border: 1px solid var(--line);
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     font-size: 1.25rem;
-    color: var(--teal-primary);
+    color: var(--teal-800);
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* MANDATORY BCI RULE 36 FIRST-LOAD DISCLAIMER GATE */
+  /* Mandatory BCI Rule 36 First-Load Disclaimer Gate */
   #bciGateOverlay {
     position: fixed;
     inset: 0;
-    background: rgba(6, 28, 27, 0.9);
-    backdrop-filter: blur(9px);
+    background: rgba(6, 29, 27, 0.88);
+    backdrop-filter: blur(8px);
     z-index: 99980;
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 16px;
   }
   #bciGateOverlay.active { display: flex; }
   .bci-gate-card {
     background: var(--white);
-    border-top: 5px solid var(--gold-accent);
-    border-radius: 6px;
-    max-width: 720px;
+    border-top: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    max-width: 660px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 38px 42px;
-    box-shadow: var(--shadow-lg);
+    padding: clamp(24px, 4vw, 38px);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
   }
-  .bci-gate-card h2 {
-    font-size: 1.9rem;
-    color: var(--teal-deep);
-    margin-bottom: 14px;
-  }
-  .bci-gate-card p {
-    font-size: 0.93rem;
-    color: var(--ink-muted);
-    margin-bottom: 14px;
-  }
+  .bci-gate-card h2 { font-size: clamp(1.55rem, 3vw, 2rem); color: var(--teal-900); margin-bottom: 12px; }
+  .bci-gate-card p { font-size: 0.92rem; color: var(--ink-700); margin-bottom: 14px; }
   .bci-gate-list {
-    background: var(--teal-tint);
-    border-left: 3px solid var(--teal-primary);
-    padding: 16px 20px 16px 34px;
+    background: var(--teal-50);
+    border-left: 3px solid var(--teal-800);
+    padding: 14px 18px 14px 32px;
     border-radius: 0 4px 4px 0;
-    margin-bottom: 22px;
-    font-size: 0.9rem;
-    color: var(--ink-dark);
-    line-height: 1.72;
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    color: var(--ink-900);
+    line-height: 1.65;
   }
   .bci-gate-list li { margin-bottom: 8px; }
   .bci-gate-list li:last-child { margin-bottom: 0; }
@@ -346,31 +310,30 @@
     flex-wrap: wrap;
     gap: 12px;
     justify-content: flex-end;
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
   }
 
-  /* INTEGRATED DARK ARCHITECTURAL FOOTER (Embedded at the bottom of every page) */
+  /* Integrated Dark Architectural Footer */
   .as-footer {
-    background: #061C1B;
-    color: rgba(255, 255, 255, 0.84);
-    border-top: 3px solid var(--gold-accent);
-    padding: 68px 0 32px 0;
-    font-family: var(--font-sans);
-    margin-top: 0;
+    background: var(--teal-950);
+    color: rgba(255, 255, 255, 0.82);
+    border-top: 3px solid var(--gold-500);
+    padding: clamp(48px, 7vw, 72px) 0 28px 0;
+    font-family: var(--sans);
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.75fr 1.1fr 1fr;
-    gap: 40px;
-    padding-bottom: 44px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    grid-template-columns: 1.2fr 0.75fr 1.1fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .footer-brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .footer-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .footer-side-logo {
-    width: 44px;
-    height: 44px;
-    border: 1.5px solid var(--gold-accent);
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--gold-500);
     border-radius: 4px;
     background: rgba(13, 59, 56, 0.85);
     display: flex;
@@ -378,94 +341,89 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .footer-brand-title { font-family: var(--font-serif); font-size: 1.38rem; font-weight: 700; color: var(--white); line-height: 1.15; }
-  .footer-brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-light); }
-  .footer-desc { font-size: 0.88rem; color: rgba(255, 255, 255, 0.72); margin-bottom: 20px; line-height: 1.65; }
+  .footer-brand-title { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; color: var(--white); line-height: 1.15; }
+  .footer-brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-300); }
+  .footer-desc { font-size: 0.86rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 18px; line-height: 1.62; }
   .social-row { display: flex; gap: 10px; }
   .social-link {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--white);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
   }
-  .social-link:hover { background: var(--gold-accent); border-color: var(--gold-accent); transform: translateY(-2px); }
-  .footer-col h4 { font-family: var(--font-serif); font-size: 1.25rem; color: var(--white); margin-bottom: 18px; letter-spacing: 0.02em; }
+  .social-link:hover { background: var(--gold-500); border-color: var(--gold-500); transform: translateY(-2px); }
+  .footer-col h4 { font-family: var(--serif); font-size: 1.2rem; color: var(--white); margin-bottom: 16px; }
   .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .footer-links a, .footer-links button {
-    background: none;
-    border: none;
-    font-family: var(--font-sans);
-    color: rgba(255, 255, 255, 0.76);
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     transition: color 0.2s ease, padding-left 0.2s ease;
     display: inline-block;
-    text-align: left;
-    padding: 0;
+    padding: 2px 0;
   }
-  .footer-links a:hover, .footer-links button:hover { color: var(--gold-light); padding-left: 5px; }
-  .footer-blog-list { display: flex; flex-direction: column; gap: 14px; }
-  .footer-blog-item { padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .footer-links a:hover { color: var(--gold-300); padding-left: 4px; }
+  .footer-blog-list { display: flex; flex-direction: column; gap: 12px; }
+  .footer-blog-item { padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
   .footer-blog-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .footer-blog-cat { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-light); font-weight: 600; margin-bottom: 3px; }
-  .footer-blog-item a { color: var(--white); text-decoration: none; font-size: 0.87rem; font-weight: 500; line-height: 1.45; display: block; }
-  .footer-blog-item a:hover { color: var(--gold-light); }
-  .footer-contact-item { font-size: 0.86rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 12px; }
-  .footer-contact-item strong { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-light); margin-bottom: 2px; }
-  .footer-contact-item a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+  .footer-blog-cat { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-300); font-weight: 600; margin-bottom: 2px; }
+  .footer-blog-item a { color: var(--white); text-decoration: none; font-size: 0.85rem; font-weight: 500; line-height: 1.42; display: block; }
+  .footer-blog-item a:hover { color: var(--gold-300); }
+  .footer-contact-item { font-size: 0.85rem; color: rgba(255, 255, 255, 0.76); margin-bottom: 12px; }
+  .footer-contact-item strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-300); margin-bottom: 2px; }
+  .footer-contact-item a { color: rgba(255, 255, 255, 0.88); text-decoration: none; }
 
-  /* Statutory & Google Sites Compliance Notice Strip */
   .compliance-bar {
-    padding: 20px 0;
+    padding: 18px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.68);
-    line-height: 1.65;
+    font-size: 0.77rem;
+    color: rgba(255, 255, 255, 0.66);
+    line-height: 1.6;
   }
-  .compliance-bar strong { color: var(--gold-light); }
-  .compliance-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 10px;
-  }
+  .compliance-bar strong { color: var(--gold-300); }
+  .compliance-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
   .compliance-link {
     background: none;
     border: none;
-    color: var(--gold-light);
-    font-size: 0.78rem;
+    color: var(--gold-300);
+    font-size: 0.77rem;
     font-weight: 600;
     text-decoration: underline;
-    padding: 0;
+    padding: 4px 0;
   }
 
   .footer-bottom {
-    padding-top: 22px;
+    padding-top: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.56);
+    gap: 12px;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.54);
   }
-  @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) {
-    .footer-grid { grid-template-columns: 1fr; }}
-    .bci-gate-card { padding: 26px 22px; }
+
+  @media (max-width: 960px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .bci-gate-actions { flex-direction: column; }
+    .bci-gate-actions .btn { width: 100%; }
   }
 
   
+  /* HERO */
   .hero {
-    background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-primary) 65%, #124844 100%);
+    background: linear-gradient(140deg, var(--teal-950) 0%, var(--teal-800) 68%, var(--teal-700) 100%);
     color: var(--white);
-    padding: 72px 0 0 0;
+    padding: clamp(48px, 7vw, 76px) 0 0 0;
     position: relative;
     overflow: hidden;
   }
@@ -473,185 +431,344 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(223, 195, 141, 0.08) 1px, transparent 1px);
-    background-size: 30px 30px;
+    background-image: radial-gradient(rgba(223, 195, 141, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
     pointer-events: none;
   }
   .hero-grid {
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
-    gap: 48px;
+    gap: clamp(28px, 5vw, 52px);
     align-items: end;
     position: relative;
     z-index: 2;
   }
-  .hero-copy { padding-bottom: 64px; }
-  .hero-badge {
+  .hero-copy { padding-bottom: clamp(44px, 6vw, 68px); }
+  .hero-pill {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(223, 195, 141, 0.35);
-    color: var(--gold-light);
-    padding: 7px 16px;
+    color: var(--gold-300);
+    padding: 6px 14px;
     border-radius: 3px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
-  .hero h1 { font-size: clamp(2.4rem, 4.3vw, 3.8rem); color: var(--white); margin-bottom: 20px; }
-  .hero h1 span { color: var(--gold-light); font-style: italic; }
-  .hero-lead { font-size: 1.06rem; color: rgba(255, 255, 255, 0.88); max-width: 650px; margin-bottom: 18px; font-weight: 300; }
-  .hero-subnote { font-size: 0.91rem; color: rgba(255, 255, 255, 0.74); max-width: 630px; margin-bottom: 32px; border-left: 2px solid var(--gold-accent); padding-left: 16px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero h1 {
+    font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+    color: var(--white);
+    margin-bottom: 18px;
+    max-width: 18ch;
+  }
+  .hero h1 span { color: var(--gold-300); font-style: italic; }
+  .hero-lead {
+    font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    margin-bottom: 16px;
+  }
+  .hero-note {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 56ch;
+    margin-bottom: 28px;
+    border-left: 2px solid var(--gold-500);
+    padding-left: 14px;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
   .hero-portrait-wrap { display: flex; justify-content: center; align-items: flex-end; }
   .hero-portrait-frame {
     width: 100%;
-    max-width: 390px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 370px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-bottom: none;
-    border-radius: 10px 10px 0 0;
-    padding: 14px 14px 0 14px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    border-radius: 8px 8px 0 0;
+    padding: 12px 12px 0 12px;
     position: relative;
   }
-  .hero-portrait-frame img { width: 100%; height: 455px; object-fit: cover; object-position: top center; display: block; border-radius: 6px 6px 0 0; }
-  .hero-caption-tag {
+  .hero-portrait-frame img {
+    width: 100%;
+    height: clamp(320px, 42vw, 435px);
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 5px 5px 0 0;
+  }
+  .hero-nameplate {
     position: absolute;
-    bottom: 18px;
-    left: 26px;
-    right: 26px;
-    background: rgba(7, 34, 32, 0.92);
+    bottom: 14px;
+    left: 22px;
+    right: 22px;
+    background: rgba(6, 29, 27, 0.92);
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(223, 195, 141, 0.4);
-    padding: 12px 16px;
+    border: 1px solid rgba(223, 195, 141, 0.38);
+    padding: 10px 14px;
     border-radius: 4px;
   }
-  .hero-caption-tag strong { display: block; font-family: var(--font-serif); font-size: 1.16rem; color: var(--white); }
-  .hero-caption-tag span { font-size: 0.74rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; }
+  .hero-nameplate strong { display: block; font-family: var(--serif); font-size: 1.12rem; color: var(--white); }
+  .hero-nameplate span { font-size: 0.7rem; color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.1em; }
 
-  .metrics-strip { background: var(--white); border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm); position: relative; z-index: 5; }
+  /* KEY METRICS BAR */
+  .metrics-bar { background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 4px 16px rgba(6, 29, 27, 0.04); }
   .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .metric-cell { padding: 26px 24px; border-right: 1px solid var(--border-subtle); }
-  .metric-cell:last-child { border-right: none; }
-  .metric-num { font-family: var(--font-serif); font-size: 1.95rem; font-weight: 700; color: var(--teal-primary); line-height: 1.1; margin-bottom: 4px; }
-  .metric-label { font-size: 0.82rem; color: var(--ink-muted); font-weight: 500; }
+  .metric-box { padding: 22px 20px; border-right: 1px solid var(--line); }
+  .metric-box:last-child { border-right: none; }
+  .metric-val { font-family: var(--serif); font-size: clamp(1.55rem, 2.5vw, 1.95rem); font-weight: 700; color: var(--teal-800); line-height: 1.1; margin-bottom: 4px; }
+  .metric-lbl { font-size: 0.8rem; color: var(--ink-500); font-weight: 500; }
 
-  .section-pad { padding: 88px 0; }
-  .section-head { max-width: 820px; margin-bottom: 44px; }
-  .section-head h2 { font-size: clamp(2.1rem, 3.4vw, 2.95rem); color: var(--teal-deep); margin-bottom: 14px; }
-  .section-head p { color: var(--ink-muted); font-size: 1.03rem; }
-
-  .const-book-section { background: var(--parchment); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-  .preamble-folio {
+  /* CONSTITUTION OF INDIA COMPENDIUM */
+  .const-section { background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .preamble-card {
     background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-left: 5px solid var(--gold-accent);
-    border-right: 5px solid var(--teal-primary);
-    border-radius: 6px;
-    padding: 44px 48px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 52px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    padding: clamp(24px, 4vw, 42px);
+    box-shadow: 0 12px 32px rgba(6, 29, 27, 0.06);
+    margin-bottom: 36px;
   }
-  .preamble-folio h3 { font-size: 1.85rem; color: var(--teal-deep); text-align: center; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
-  .preamble-text { font-family: var(--font-serif); font-size: 1.35rem; color: var(--ink-dark); line-height: 1.75; text-align: center; max-width: 900px; margin: 0 auto 24px auto; }
-  .preamble-text strong { color: var(--teal-primary); font-weight: 700; }
-  .preamble-note { border-top: 1px solid var(--border-subtle); padding-top: 18px; font-size: 0.9rem; color: var(--ink-muted); text-align: center; max-width: 860px; margin: 0 auto; }
+  .preamble-card h3 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); color: var(--teal-900); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; text-align: center; }
+  .preamble-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    color: var(--ink-900);
+    line-height: 1.72;
+    max-width: 72ch;
+    margin: 0 auto 18px auto;
+    text-align: center;
+  }
+  .preamble-quote strong { color: var(--teal-800); }
+  .preamble-foot {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    font-size: 0.86rem;
+    color: var(--ink-500);
+    max-width: 72ch;
+    margin: 0 auto;
+    text-align: center;
+  }
 
-  .const-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-  .const-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .const-tab {
+  /* MOBILE-FRIENDLY HORIZONTAL SCROLL TABS + SEARCH */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .pill-scroller {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+  .pill-scroller::-webkit-scrollbar { display: none; }
+  .tab-pill {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 16px;
     background: var(--white);
-    border: 1px solid var(--border-subtle);
-    color: var(--ink-muted);
-    padding: 9px 16px;
+    border: 1px solid var(--line);
     border-radius: 4px;
     font-size: 0.81rem;
     font-weight: 600;
-    transition: all 0.22s ease;
+    color: var(--ink-700);
+    white-space: nowrap;
+    transition: all 0.2s ease;
   }
-  .const-tab.active, .const-tab:hover { background: var(--teal-primary); color: var(--white); border-color: var(--teal-primary); }
-  .const-search { min-width: 290px; padding: 10px 15px; border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-sans); font-size: 0.88rem; background: var(--white); }
-
-  .const-parts-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
-  .const-part-book { background: var(--white); border: 1px solid var(--border-subtle); border-top: 4px solid var(--teal-primary); border-radius: 6px; box-shadow: var(--shadow-md); overflow: hidden; }
-  .part-header { background: var(--teal-tint); padding: 24px 32px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .part-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-accent); }
-  .part-header h3 { font-size: 1.7rem; color: var(--teal-deep); }
-  .part-range { background: var(--teal-primary); color: var(--gold-light); font-size: 0.78rem; font-weight: 600; padding: 6px 14px; border-radius: 3px; }
-  .part-summary { padding: 22px 32px; font-size: 0.96rem; color: var(--ink-muted); border-bottom: 1px solid var(--border-subtle); background: #FCFDFD; }
-  .articles-list { padding: 28px 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .article-leaf {
-    border: 1px solid var(--border-subtle);
-    border-left: 3px solid var(--teal-mid);
+  .tab-pill.active, .tab-pill:hover { background: var(--teal-800); color: var(--white); border-color: var(--teal-800); }
+  .search-box {
+    width: 100%;
+    max-width: 310px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
     border-radius: 4px;
-    padding: 20px 22px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
     background: var(--white);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
-  .article-leaf:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); border-left-color: var(--gold-accent); }
-  .art-num { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--teal-primary); margin-bottom: 4px; }
-  .art-title { font-weight: 700; font-size: 0.95rem; color: var(--ink-dark); margin-bottom: 8px; }
-  .art-desc { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.65; }
+  .search-box:focus { outline: none; border-color: var(--teal-800); }
 
-  .schedules-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
-  .sched-card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 22px 24px; box-shadow: var(--shadow-sm); }
-  .sched-card strong { display: block; font-family: var(--font-serif); font-size: 1.25rem; color: var(--teal-deep); margin-bottom: 6px; }
-  .sched-card span { font-size: 0.86rem; color: var(--ink-muted); display: block; }
-
-  .practice-section { background: var(--off-white); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-  .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .practice-card {
+  /* ACCORDION BOOK FOLIOS FOR CONSTITUTIONAL PARTS */
+  .const-stack { display: flex; flex-direction: column; gap: 16px; }
+  .part-folio {
     background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(6, 29, 27, 0.04);
+  }
+  .part-toggle {
+    width: 100%;
+    background: var(--white);
+    border: none;
+    padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 28px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    transition: background 0.2s ease;
+  }
+  .part-toggle:hover { background: var(--teal-50); }
+  .part-meta { display: flex; flex-direction: column; gap: 4px; }
+  .part-kicker { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-600); }
+  .part-toggle h3 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); color: var(--teal-900); }
+  .part-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .range-tag {
+    background: var(--teal-100);
+    color: var(--teal-800);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .chev {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--teal-50);
+    color: var(--teal-800);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: transform 0.28s var(--ease);
+  }
+  .part-folio.is-open .chev { transform: rotate(180deg); background: var(--teal-800); color: var(--white); }
+  .part-body { display: none; border-top: 1px solid var(--line); }
+  .part-folio.is-open .part-body { display: block; }
+  .part-intro { padding: 18px clamp(18px, 3vw, 28px); background: var(--teal-50); font-size: 0.92rem; color: var(--ink-700); border-bottom: 1px solid var(--line); }
+  .art-grid {
+    padding: clamp(18px, 3vw, 28px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .art-card {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--teal-700);
+    border-radius: 4px;
+    padding: 16px 18px;
+    background: var(--white);
+  }
+  .art-code { font-family: var(--serif); font-size: 1.08rem; font-weight: 700; color: var(--teal-800); margin-bottom: 2px; }
+  .art-name { font-size: 0.91rem; font-weight: 700; color: var(--ink-900); margin-bottom: 6px; }
+  .art-text { font-size: 0.85rem; color: var(--ink-700); line-height: 1.6; }
+
+  /* TWELVE SCHEDULES COMPACT GRID */
+  .sched-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .sched-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .sched-item strong { display: block; font-family: var(--serif); font-size: 1.15rem; color: var(--teal-900); margin-bottom: 4px; }
+  .sched-item span { font-size: 0.83rem; color: var(--ink-700); display: block; line-height: 1.55; }
+
+  /* 19 PRACTICE VERTICALS */
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .prac-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury);
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s ease;
   }
-  .practice-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-  .practice-card.is-special { border-top: 3px solid var(--gold-accent); }
-  .practice-num { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; color: var(--gold-accent); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-  .special-tag { font-family: var(--font-sans); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; background: var(--teal-primary); color: var(--gold-light); padding: 3px 8px; border-radius: 2px; }
-  .practice-card h3 { font-size: 1.38rem; color: var(--teal-deep); margin-bottom: 10px; }
-  .practice-card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px; }
-  .practice-statutes { font-size: 0.78rem; color: var(--teal-mid); font-weight: 600; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+  .prac-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(6, 29, 27, 0.08); border-color: var(--teal-700); }
+  .prac-card.flagship { border-top: 3px solid var(--gold-500); background: linear-gradient(180deg, var(--white) 0%, var(--teal-50) 100%); }
+  .prac-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .prac-no { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--gold-600); }
+  .flagship-badge { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--teal-800); color: var(--gold-300); padding: 3px 8px; border-radius: 2px; }
+  .prac-card h3 { font-size: 1.3rem; color: var(--teal-900); margin-bottom: 8px; }
+  .prac-card p { font-size: 0.87rem; color: var(--ink-700); margin-bottom: 14px; line-height: 1.6; }
+  .prac-act { font-size: 0.76rem; color: var(--teal-700); font-weight: 600; padding-top: 10px; border-top: 1px solid var(--line); }
 
-  .profile-split { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 48px; align-items: start; }
-  .glance-card { background: var(--white); border: 1px solid var(--border-subtle); border-top: 4px solid var(--teal-primary); border-radius: 6px; padding: 32px; box-shadow: var(--shadow-md); }
-  .glance-card h3 { font-size: 1.5rem; color: var(--teal-deep); padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 20px; }
-  .glance-item { margin-bottom: 16px; }
-  .glance-key { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-accent); font-weight: 700; margin-bottom: 3px; }
-  .glance-val { font-size: 0.92rem; color: var(--ink-dark); font-weight: 500; }
-  .glance-val a { color: var(--teal-primary); text-decoration: none; }
+  /* CHAMBERS DIRECTORY & CASE BRIEFING */
+  .desk-section { background: var(--bg-soft); border-top: 1px solid var(--line); }
+  .desk-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: start; }
+  .directory-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal-800);
+    border-radius: var(--radius);
+    padding: clamp(22px, 3.5vw, 32px);
+    box-shadow: 0 12px 32px rgba(6, 29, 27, 0.06);
+  }
+  .directory-card h3 { font-size: 1.45rem; color: var(--teal-900); padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .dir-row { margin-bottom: 14px; }
+  .dir-row:last-child { margin-bottom: 0; }
+  .dir-k { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold-600); margin-bottom: 2px; }
+  .dir-v { font-size: 0.9rem; color: var(--ink-900); font-weight: 500; }
+  .dir-v a { color: var(--teal-800); text-decoration: none; }
 
-  .consult-form { background: var(--white); border: 1px solid var(--border-subtle); border-top: 4px solid var(--teal-primary); border-radius: 6px; padding: 34px; box-shadow: var(--shadow-md); }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-  .form-control { width: 100%; padding: 11px 14px; border: 1px solid var(--border-subtle); border-radius: 4px; font-family: var(--font-sans); font-size: 0.92rem; background: var(--off-white); }
-  .form-control:focus { outline: none; border-color: var(--teal-primary); background: var(--white); }
-  .consent-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 16px; }
-  .consent-check input { margin-top: 4px; }
-  .status-banner { margin-top: 14px; padding: 12px 16px; border-radius: 4px; font-size: 0.88rem; display: none; }
-  .status-banner.ok { display: block; background: #E6F4EA; color: #135E29; border: 1px solid #B7DFC1; }
-  .status-banner.err { display: block; background: #FCE8E6; color: #A51D24; border: 1px solid #F5C2C0; }
+  .brief-form {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold-500);
+    border-radius: var(--radius);
+    padding: clamp(22px, 3.5vw, 34px);
+    box-shadow: 0 12px 32px rgba(6, 29, 27, 0.06);
+  }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .f-group { margin-bottom: 14px; }
+  .f-group label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-900); margin-bottom: 5px; }
+  .f-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    color: var(--ink-900);
+    background: var(--bg-soft);
+  }
+  .f-input:focus { outline: none; border-color: var(--teal-800); background: var(--white); }
+  .f-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 0.79rem; color: var(--ink-700); margin-bottom: 16px; line-height: 1.5; }
+  .f-consent input { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+  .f-alert { margin-top: 12px; padding: 12px 14px; border-radius: 4px; font-size: 0.86rem; display: none; }
+  .f-alert.ok { display: block; background: #E6F4EA; color: #135E29; border: 1px solid #B7DFC1; }
+  .f-alert.err { display: block; background: #FCE8E6; color: #A51D24; border: 1px solid #F5C2C0; }
 
-  @media (max-width: 1024px) {
-    .hero-grid, .profile-split { grid-template-columns: 1fr; }
-    .articles-list, .practice-grid, .schedules-grid { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .hero-grid, .desk-grid { grid-template-columns: 1fr; }
+    .practice-grid, .sched-grid { grid-template-columns: repeat(2, 1fr); }
     .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .metric-box:nth-child(2) { border-right: none; }
   }
-  @media (max-width: 680px) {
-    .metrics-grid, .form-row { grid-template-columns: 1fr; }
-    .preamble-folio { padding: 28px 22px; }
-    .part-header, .part-summary, .articles-list { padding: 20px; }
+  @media (max-width: 640px) {
+    .art-grid, .practice-grid, .sched-grid, .f-row, .metrics-grid { grid-template-columns: 1fr; }
+    .metric-box { border-right: none; border-bottom: 1px solid var(--line); }
+    .metric-box:last-child { border-bottom: none; }
+    .search-box { max-width: 100%; }
+    .hero-cta .btn { width: 100%; }
+    .range-tag { display: none; }
   }
 
 </style>
@@ -661,24 +778,24 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy" data-anim="text-unfold">
-        <div class="hero-badge">AS Law Firm &amp; Associates &bull; Est. 14 July 2026</div>
-        <h1>The <span>Constitution of India</span>, Statutory Jurisprudence &amp; Chambers Reference</h1>
+        <div class="hero-pill">AS Law Firm &amp; Associates &bull; Est. 14 July 2026</div>
+        <h1>Constitutional Law, <span>Statutory Reference</span> &amp; Chambers Portal</h1>
         <p class="hero-lead">
-          An institutional legal compendium and chambers portal led by <strong>Adv. Satyapal Yadav</strong> and <strong>Vivek Nainwal</strong>—examining India's Constitutional architecture, Fundamental Rights, Writ Remedies, Criminal &amp; Commercial Codes, Intellectual Property Rights (IPR), White-Collar Investigations, and National Green Tribunal (NGT) jurisprudence.
+          Led by Founding Principals <strong>Adv. Satyapal Yadav</strong> and <strong>Vivek Nainwal</strong>, AS Law Firm &amp; Associates maintains an institutional reference across the Constitution of India, Intellectual Property Rights (IPR), White-Collar Crime &amp; Investigations, National Green Tribunal (NGT) jurisprudence, and 19 practice verticals.
         </p>
-        <p class="hero-subnote">
-          Structured as an in-depth reference treatise across all 25 Parts and 12 Schedules of the Constitution of India alongside our 19 specialized practice verticals across the Supreme Court (coordinated counsel), High Court of Delhi, and statutory tribunals.
+        <p class="hero-note">
+          Coordinated representation before the Supreme Court of India through senior standing counsel, alongside regular appearances before the High Court of Delhi, NGT, NCLT, and District Courts.
         </p>
-        <div class="hero-actions">
-          <a href="#constitution-compendium" class="btn btn-gold">Read Constitutional Compendium</a>
-          <a href="#practice-areas" class="btn btn-outline-light">Explore 19 Practice Verticals</a>
+        <div class="hero-cta">
+          <a href="#constitution-compendium" class="btn btn-gold">Constitution of India</a>
+          <a href="#practice-areas" class="btn btn-ghost-light">19 Practice Verticals</a>
         </div>
       </div>
 
-      <div class="hero-portrait-wrap" data-anim="photo-reveal" data-delay="120">
+      <div class="hero-portrait-wrap" data-anim="photo-reveal" data-delay="100">
         <div class="hero-portrait-frame">
           <img id="heroFounderImg" src="https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg" alt="Adv. Satyapal Yadav - AS Law Firm & Associates">
-          <div class="hero-caption-tag">
+          <div class="hero-nameplate">
             <strong>Adv. Satyapal Yadav &amp; Vivek Nainwal</strong>
             <span>Founding Principals &bull; New Delhi Chambers</span>
           </div>
@@ -687,118 +804,109 @@
     </div>
   </section>
 
-  <section class="metrics-strip">
+  <section class="metrics-bar">
     <div class="container metrics-grid">
-      <div class="metric-cell" data-anim="fade-up" data-delay="0">
-        <div class="metric-num">25 Parts</div>
-        <div class="metric-label">Complete Constitutional Structure from Union Territory to Amendments</div>
+      <div class="metric-box" data-anim="fade-up" data-delay="0">
+        <div class="metric-val">25 Parts</div>
+        <div class="metric-lbl">Complete Structure of the Constitution of India</div>
       </div>
-      <div class="metric-cell" data-anim="fade-up" data-delay="80">
-        <div class="metric-num">12 Schedules</div>
-        <div class="metric-label">Legislative Lists, Oaths, Rajya Sabha Allocation &amp; Panchayati Raj</div>
+      <div class="metric-box" data-anim="fade-up" data-delay="60">
+        <div class="metric-val">12 Schedules</div>
+        <div class="metric-lbl">Territories, Oaths, Legislative Lists &amp; Local Bodies</div>
       </div>
-      <div class="metric-cell" data-anim="fade-up" data-delay="160">
-        <div class="metric-num">19 Verticals</div>
-        <div class="metric-label">IPR, White-Collar Crime, NGT, Corporate, Insolvency &amp; Taxation</div>
+      <div class="metric-box" data-anim="fade-up" data-delay="120">
+        <div class="metric-val">19 Verticals</div>
+        <div class="metric-lbl">IPR, White-Collar Crime, NGT, Corporate &amp; Tax Law</div>
       </div>
-      <div class="metric-cell" data-anim="fade-up" data-delay="240">
-        <div class="metric-num">SC &amp; HC</div>
-        <div class="metric-label">Constitutional Writs, SLPs &amp; Tribunal Adjudication</div>
+      <div class="metric-box" data-anim="fade-up" data-delay="180">
+        <div class="metric-val">SC &amp; HC</div>
+        <div class="metric-lbl">Constitutional Writs, SLPs &amp; Tribunal Forums</div>
       </div>
     </div>
   </section>
 
-  <section class="section-pad const-book-section" id="constitution-compendium">
+  <section class="section const-section" id="constitution-compendium">
     <div class="container">
-      <div class="section-head" data-anim="text-unfold">
-        <span class="eyebrow">Treatise Volume I &bull; Supreme Law of the Land</span>
-        <h2>The Constitution of India: Complete Structural &amp; Article-by-Article Compendium</h2>
-        <p>Adopted by the Constituent Assembly on 26 November 1949 and brought into force on 26 January 1950, the Constitution of India is the foundational charter establishing the Sovereign, Socialist, Secular, Democratic Republic, defining the separation of powers across the Legislature, Executive, and Judiciary, and guaranteeing enforceable Fundamental Rights.</p>
+      <div class="section-header" data-anim="text-unfold">
+        <span class="kicker">Volume I &bull; Supreme Law of India</span>
+        <h2>The Constitution of India: Structural &amp; Article Reference</h2>
+        <p>Adopted on 26 November 1949 and enforced on 26 January 1950, the Constitution defines India's democratic institutions, Fundamental Rights, federal distribution of powers, and judicial review.</p>
       </div>
 
       <div class="book-stage">
-        <article class="preamble-folio" data-anim="book-open">
-          <h3>The Preamble to the Constitution of India</h3>
-          <p class="preamble-text">
-            &ldquo;<strong>WE, THE PEOPLE OF INDIA</strong>, having solemnly resolved to constitute India into a <strong>SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC</strong> and to secure to all its citizens:<br>
-            <strong>JUSTICE</strong>, social, economic and political;<br>
-            <strong>LIBERTY</strong> of thought, expression, belief, faith and worship;<br>
-            <strong>EQUALITY</strong> of status and of opportunity; and to promote among them all<br>
-            <strong>FRATERNITY</strong> assuring the dignity of the individual and the unity and integrity of the Nation;<br>
-            IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.&rdquo;
+        <article class="preamble-card" data-anim="book-open">
+          <h3>The Preamble</h3>
+          <p class="preamble-quote">
+            &ldquo;<strong>WE, THE PEOPLE OF INDIA</strong>, having solemnly resolved to constitute India into a <strong>SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC</strong> and to secure to all its citizens: <strong>JUSTICE</strong>, social, economic and political; <strong>LIBERTY</strong> of thought, expression, belief, faith and worship; <strong>EQUALITY</strong> of status and of opportunity; and to promote among them all <strong>FRATERNITY</strong> assuring the dignity of the individual and the unity and integrity of the Nation; in our Constituent Assembly this twenty-sixth day of November, 1949, do hereby adopt, enact and give to ourselves this Constitution.&rdquo;
           </p>
-          <p class="preamble-note">
-            <strong>Jurisprudential Significance:</strong> In <em>Kesavananda Bharati v. State of Kerala (1973)</em>, a 13-judge Constitution Bench of the Supreme Court of India held that the Preamble forms an integral part of the Constitution and embodies its <strong>Basic Structure</strong>—an inviolable constitutional core that preserves democratic governance, judicial review, federalism, and secularism.
+          <p class="preamble-foot">
+            <strong>Basic Structure Doctrine:</strong> In <em>Kesavananda Bharati v. State of Kerala (1973)</em>, a 13-judge Constitution Bench of the Supreme Court affirmed that the Preamble is an integral part of the Constitution embodying its inviolable Basic Structure.
           </p>
         </article>
       </div>
 
-      <div class="const-controls" data-anim="fade-up">
-        <div class="const-tabs" id="constTabs">
-          <button class="const-tab active" data-group="all">All Constitutional Parts (I &ndash; XXII)</button>
-          <button class="const-tab" data-group="rights">Parts I &ndash; IVA (Citizenship, Rights, DPSP &amp; Duties)</button>
-          <button class="const-tab" data-group="union-states">Parts V &ndash; XI (Union, States, Judiciary &amp; Federalism)</button>
-          <button class="const-tab" data-group="governance">Parts XII &ndash; XXII (Finance, Trade, Services, Elections &amp; Amendments)</button>
+      <div class="toolbar" data-anim="fade-up">
+        <div class="pill-scroller" id="constTabs">
+          <button class="tab-pill active" data-group="all">All Parts (I &ndash; XXII)</button>
+          <button class="tab-pill" data-group="rights">Rights, DPSP &amp; Duties (I &ndash; IVA)</button>
+          <button class="tab-pill" data-group="union-states">Union, States &amp; Courts (V &ndash; XI)</button>
+          <button class="tab-pill" data-group="governance">Finance, Services &amp; Elections (XII &ndash; XXII)</button>
         </div>
-        <input type="text" id="constSearch" class="const-search" placeholder="Search Article number, right, writ, or topic...">
+        <input type="search" id="constSearch" class="search-box" placeholder="Search Article, right, or writ...">
       </div>
 
-      <div class="const-parts-grid book-stage" id="constPartsContainer"></div>
+      <div class="const-stack book-stage" id="constPartsContainer"></div>
 
-      <div style="margin-top: 64px;" data-anim="text-unfold">
-        <span class="eyebrow">Constitutional Annexures</span>
-        <h3 style="font-size: 2.15rem; color: var(--teal-deep); margin-bottom: 10px;">The Twelve Schedules of the Constitution of India</h3>
-        <p style="color: var(--ink-muted); max-width: 780px;">The Schedules categorize territorial boundaries, constitutional oaths, legislative competence between Union and States, official languages, and local self-governance.</p>
+      <div style="margin-top: 48px;" data-anim="text-unfold">
+        <span class="kicker">Constitutional Annexures</span>
+        <h3 style="font-size: clamp(1.65rem, 2.8vw, 2.15rem); color: var(--teal-900); margin-bottom: 8px;">The Twelve Schedules</h3>
+        <p style="font-size: 0.95rem; color: var(--ink-700); max-width: 66ch;">Constitutional tables governing territorial boundaries, oaths of office, Seventh Schedule legislative lists, official languages, and local self-government.</p>
       </div>
-      <div class="schedules-grid book-stage" id="schedulesGrid"></div>
+      <div class="sched-grid book-stage" id="schedulesGrid"></div>
     </div>
   </section>
 
-  <section class="section-pad practice-section" id="practice-areas">
+  <section class="section" id="practice-areas">
     <div class="container">
-      <div class="section-head" data-anim="text-unfold">
-        <span class="eyebrow">Treatise Volume II &bull; Statutory Practice Verticals</span>
-        <h2>19 Specialized Domains of Indian Law &amp; Regulatory Jurisprudence</h2>
-        <p>Detailed statutory overview across our flagship practice groups—Intellectual Property Rights (IPR), White-Collar Crime &amp; Investigations, National Green Tribunal (NGT)—and 16 specialized corporate, financial, and dispute verticals.</p>
+      <div class="section-header" data-anim="text-unfold">
+        <span class="kicker">Volume II &bull; Statutory Practice Areas</span>
+        <h2>19 Specialized Domains of Indian Law</h2>
+        <p>Core practice verticals across Intellectual Property Rights, White-Collar Crime &amp; Investigations, National Green Tribunal litigation, and corporate regulatory law.</p>
       </div>
-
       <div class="practice-grid book-stage" id="practiceGrid"></div>
     </div>
   </section>
 
-  <section class="section-pad" id="chambers-desk">
-    <div class="container profile-split">
+  <section class="section desk-section" id="chambers-desk">
+    <div class="container desk-grid">
       <div data-anim="fade-up">
-        <span class="eyebrow">Institutional Chambers &amp; Governance</span>
-        <h2 style="font-size: clamp(2rem, 3.2vw, 2.75rem); color: var(--teal-deep); margin-bottom: 18px;">AS Law Firm &amp; Associates</h2>
-        <p style="color: var(--ink-muted); margin-bottom: 16px;">
-          Established on <strong>14 July 2026</strong> and headquartered at Lajpat Nagar IV, New Delhi, <strong>AS Law Firm &amp; Associates</strong> is led by Founding Principals <strong>Adv. Satyapal Yadav</strong> and <strong>Vivek Nainwal</strong>. The practice is dedicated to constitutional advocacy, commercial litigation, intellectual property enforcement, economic offence defence, and environmental law before the National Green Tribunal.
-        </p>
-        <p style="color: var(--ink-muted); margin-bottom: 24px;">
-          Through coordinated appearances with senior standing counsel before the <strong>Supreme Court of India</strong> and regular representation before the High Court of Delhi, District Courts, NCLT, NCLAT, and statutory commissions, the chambers provide structured legal research, pleading drafting, and courtroom advocacy.
+        <span class="kicker">Chambers &amp; Statutory Disclosures</span>
+        <h2 style="font-size: clamp(1.85rem, 3vw, 2.55rem); color: var(--teal-900); margin-bottom: 14px;">AS Law Firm &amp; Associates</h2>
+        <p style="font-size: 0.96rem; color: var(--ink-700); margin-bottom: 22px; max-width: 62ch;">
+          Established on <strong>14 July 2026</strong> and headquartered in Lajpat Nagar IV, New Delhi, the chambers handle constitutional writs, commercial disputes, IPR enforcement, economic offence defence, and environmental compliance across tribunals and appellate courts.
         </p>
 
-        <div class="glance-card" data-anim="book-open" data-delay="120">
-          <h3>Chambers Directory (BCI Rule 36 Disclosure)</h3>
-          <div class="glance-item">
-            <div class="glance-key">Founding Principals</div>
-            <div class="glance-val">Adv. Satyapal Yadav &amp; Vivek Nainwal</div>
+        <div class="directory-card" data-anim="book-open" data-delay="100">
+          <h3>Chambers Directory (BCI Rule 36)</h3>
+          <div class="dir-row">
+            <div class="dir-k">Founding Principals</div>
+            <div class="dir-v">Adv. Satyapal Yadav &amp; Vivek Nainwal</div>
           </div>
-          <div class="glance-item">
-            <div class="glance-key">Bar Council Enrollment &amp; Qualifications</div>
-            <div class="glance-val" id="glanceBarDetails">Enrolled Advocate (Bar Council of Delhi) &bull; LL.B. &bull; Delhi High Court Bar Association Member</div>
+          <div class="dir-row">
+            <div class="dir-k">Bar Council Enrollment &amp; Qualification</div>
+            <div class="dir-v" id="glanceBarDetails">Enrolled Advocate (Bar Council of Delhi) &bull; LL.B. &bull; Delhi High Court Bar Association</div>
           </div>
-          <div class="glance-item">
-            <div class="glance-key">Flagship Practice Areas</div>
-            <div class="glance-val">Intellectual Property Rights (IPR), White-Collar Crime &amp; Investigations, National Green Tribunal (NGT)</div>
+          <div class="dir-row">
+            <div class="dir-k">Flagship Practice Verticals</div>
+            <div class="dir-v">Intellectual Property Rights (IPR), White-Collar Crime &amp; Investigations, National Green Tribunal (NGT)</div>
           </div>
-          <div class="glance-item">
-            <div class="glance-key">New Delhi Headquarters</div>
-            <div class="glance-val" id="glanceAddress">B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, Near Gurudwara, New Delhi - 110024</div>
+          <div class="dir-row">
+            <div class="dir-k">New Delhi Headquarters</div>
+            <div class="dir-v" id="glanceAddress">B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, Near Gurudwara, New Delhi - 110024</div>
           </div>
-          <div class="glance-item">
-            <div class="glance-key">Telephone &amp; Email</div>
-            <div class="glance-val">
+          <div class="dir-row">
+            <div class="dir-k">Direct Telephone &amp; Email</div>
+            <div class="dir-v">
               <a href="tel:+917398883532">+91 73988 83532</a> &bull;
               <a href="tel:+919625583532">+91 96255 83532</a> &bull;
               <a href="tel:+918800000142">+91 88000 00142</a><br>
@@ -808,28 +916,28 @@
         </div>
       </div>
 
-      <form class="consult-form" id="consultForm" data-anim="book-right" data-delay="140">
-        <span class="eyebrow">Client-Initiated Inquiry</span>
-        <h3 style="font-size: 1.7rem; color: var(--teal-deep); margin-bottom: 8px;">Confidential Case Briefing</h3>
-        <p style="font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 20px;">Submit factual details for preliminary legal review by our chambers. All communications are governed by statutory advocate-client confidentiality under the Bharatiya Sakshya Adhiniyam, 2023.</p>
-        <div class="form-row">
-          <div class="form-group">
+      <form class="brief-form" id="consultForm" data-anim="book-right" data-delay="120">
+        <span class="kicker">Client-Initiated Inquiry</span>
+        <h3 style="font-size: 1.55rem; color: var(--teal-900); margin-bottom: 6px;">Confidential Case Briefing</h3>
+        <p style="font-size: 0.85rem; color: var(--ink-500); margin-bottom: 18px;">Submit factual particulars for preliminary legal review under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023).</p>
+        <div class="f-row">
+          <div class="f-group">
             <label for="cName">Full Name / Entity *</label>
-            <input type="text" id="cName" class="form-control" required placeholder="Full name">
+            <input type="text" id="cName" class="f-input" required placeholder="Full name">
           </div>
-          <div class="form-group">
+          <div class="f-group">
             <label for="cPhone">Contact Number *</label>
-            <input type="tel" id="cPhone" class="form-control" required placeholder="+91 98XXXXXXXX">
+            <input type="tel" id="cPhone" class="f-input" required placeholder="+91 98XXXXXXXX">
           </div>
         </div>
-        <div class="form-row">
-          <div class="form-group">
+        <div class="f-row">
+          <div class="f-group">
             <label for="cEmail">Email Address</label>
-            <input type="email" id="cEmail" class="form-control" placeholder="name@domain.com">
+            <input type="email" id="cEmail" class="f-input" placeholder="name@domain.com">
           </div>
-          <div class="form-group">
-            <label for="cPractice">Subject Vertical *</label>
-            <select id="cPractice" class="form-control" required>
+          <div class="f-group">
+            <label for="cPractice">Practice Vertical *</label>
+            <select id="cPractice" class="f-input" required>
               <option value="Constitutional & Writ Jurisdiction">Constitutional &amp; Writ Jurisdiction</option>
               <option value="Intellectual Property Rights (IPR)">Intellectual Property Rights (IPR)</option>
               <option value="White-Collar Crime & Investigations">White-Collar Crime &amp; Investigations</option>
@@ -842,51 +950,48 @@
             </select>
           </div>
         </div>
-        <div class="form-group">
-          <label for="cForum">Court / Tribunal / Jurisdiction</label>
-          <input type="text" id="cForum" class="form-control" placeholder="e.g., Supreme Court, Delhi High Court, NGT, NCLT, District Court">
+        <div class="f-group">
+          <label for="cForum">Court / Tribunal / City</label>
+          <input type="text" id="cForum" class="f-input" placeholder="e.g., Supreme Court, Delhi High Court, NGT, NCLT">
         </div>
-        <div class="form-group">
+        <div class="f-group">
           <label for="cSummary">Factual Summary *</label>
-          <textarea id="cSummary" class="form-control" rows="4" required placeholder="Describe the relevant statutory provisions, notice, or procedural stage..."></textarea>
+          <textarea id="cSummary" class="f-input" rows="3" required placeholder="Summarize relevant statutory provisions or procedural stage..."></textarea>
         </div>
-        <label class="consent-check">
+        <label class="f-consent">
           <input type="checkbox" id="cConsent" required>
-          <span>I confirm this inquiry is voluntarily initiated by me for informational legal evaluation in compliance with Bar Council of India Rule 36 and the DPDP Act, 2023.</span>
+          <span>I confirm this inquiry is voluntarily initiated by me for informational evaluation under Bar Council of India Rule 36 and the DPDP Act, 2023.</span>
         </label>
-        <button type="submit" class="btn btn-primary" id="cSubmitBtn" style="width: 100%;">Transmit Confidential Brief</button>
-        <div id="cStatus" class="status-banner"></div>
+        <button type="submit" class="btn btn-primary" id="cSubmitBtn" style="width: 100%;">Submit Confidential Brief</button>
+        <div id="cStatus" class="f-alert"></div>
       </form>
     </div>
   </section>
 
-  <!-- MANDATORY BAR COUNCIL OF INDIA RULE 36 FIRST-LOAD DISCLAIMER GATE -->
   <div id="bciGateOverlay" role="dialog" aria-modal="true" aria-labelledby="bciGateTitle">
     <div class="bci-gate-card">
-      <span class="eyebrow">Bar Council of India Rules &bull; Rule 36 Notice</span>
+      <span class="kicker">Bar Council of India &bull; Rule 36 Notice</span>
       <h2 id="bciGateTitle">Statutory Informational Disclaimer</h2>
-      <p>Under the rules of the <strong>Bar Council of India</strong> (Rule 36, Chapter II, Part VI), advocates and law firms in India are prohibited from soliciting work or advertising. By clicking <strong>&ldquo;I Agree &amp; Enter Portal&rdquo;</strong> below, you acknowledge and confirm that:</p>
+      <p>In accordance with <strong>Rule 36, Chapter II, Part VI of the Bar Council of India Rules</strong>, advocates and law firms in India are prohibited from soliciting work or advertising. By selecting <strong>&ldquo;I Agree &amp; Enter&rdquo;</strong>, you confirm that:</p>
       <ul class="bci-gate-list">
-        <li>You are accessing the informational portal of <strong>AS Law Firm &amp; Associates</strong> (New Delhi) voluntarily at your own request for educational, constitutional reference, and informational purposes.</li>
-        <li>There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from the firm or any of its principals or associates to solicit work through this portal.</li>
-        <li>The constitutional summaries, statutory notes, and publications provided herein are for general informational understanding only and do not constitute formal legal advice, nor does accessing this portal create an advocate-client relationship.</li>
+        <li>You are accessing the informational portal of <strong>AS Law Firm &amp; Associates</strong> (New Delhi) voluntarily at your own request for constitutional reference and informational purposes.</li>
+        <li>There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort from the firm or its members to solicit work through this portal.</li>
+        <li>The constitutional summaries, statutory notes, and publications herein are for general informational understanding only and do not constitute formal legal advice or create an advocate-client relationship.</li>
       </ul>
       <div class="bci-gate-actions">
-        <a href="https://www.google.com" class="btn btn-outline">Decline &amp; Exit</a>
-        <button type="button" id="bciAgreeBtn" class="btn btn-primary">I Agree &amp; Enter Portal</button>
+        <a href="https://www.google.com" class="btn btn-outline">Decline</a>
+        <button type="button" id="bciAgreeBtn" class="btn btn-primary">I Agree &amp; Enter</button>
       </div>
     </div>
   </div>
 
-  <!-- INTEGRATED DARK FOOTER (Included directly in every page) -->
   <footer class="as-footer">
     <div class="container">
       <div class="footer-grid" data-anim="fade-up">
-        <!-- Column 1: Small Side Emblem Logo + Firm Summary + Social Icons -->
         <div>
           <div class="footer-brand-row">
             <div class="footer-side-logo" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 <path d="M12 3V21M5 7H19M7 7L4 13H10L7 7ZM17 7L14 13H20L17 7ZM8 21H16" stroke="#DFC38D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
@@ -914,7 +1019,6 @@
           </div>
         </div>
 
-        <!-- Column 2: Editable Site Page URLs (Replace placeholder URLs with your Google Sites page URLs) -->
         <div class="footer-col">
           <h4>Chambers Index</h4>
           <ul class="footer-links">
@@ -926,26 +1030,24 @@
           </ul>
         </div>
 
-        <!-- Column 3: Live Recent Legal Briefings -->
         <div class="footer-col">
           <h4>Recent Publications</h4>
           <div class="footer-blog-list" id="footerBlogs">
             <div class="footer-blog-item">
               <div class="footer-blog-cat">Constitutional Law</div>
-              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Architecture of Writ Remedies</a>
+              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">National Green Tribunal</div>
-              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Jurisprudence</a>
+              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
             </div>
             <div class="footer-blog-item">
-              <div class="footer-blog-cat">White-Collar Crime &amp; BNSS</div>
-              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Economic Inquiries</a>
+              <div class="footer-blog-cat">White-Collar &amp; BNSS</div>
+              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
             </div>
           </div>
         </div>
 
-        <!-- Column 4: Headquarters Contact & Grievance Officer -->
         <div class="footer-col">
           <h4>Headquarters Chambers</h4>
           <div class="footer-contact-item">
@@ -965,13 +1067,12 @@
         </div>
       </div>
 
-      <!-- Statutory & Platform Policy Compliance Strip (BCI Rule 36, IT Rules 2021, DPDP Act 2023 & Google AUP) -->
       <div class="compliance-bar">
-        <strong>Statutory &amp; Regulatory Compliance Disclosure:</strong> In strict compliance with <strong>Rule 36 of the Bar Council of India Rules</strong>, the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and Google Sites Acceptable Use Policies, this web portal provides authentic, verified educational and institutional information only. No fabricated media, synthetic impersonations, or unlawful content are hosted or permitted.
+        <strong>Statutory &amp; Platform Compliance:</strong> Operated in compliance with <strong>Rule 36 of the Bar Council of India Rules</strong>, the <strong>Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong>, the <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, and Google Hosting Policies. Informational reference only; synthetic or deceptive media are strictly prohibited.
         <div class="compliance-actions">
-          <button type="button" class="compliance-link" onclick="openPolicyModal('bci')">Bar Council Rule 36 Disclaimer</button>
-          <button type="button" class="compliance-link" onclick="openPolicyModal('it')">IT Rules 2021 &amp; Platform Content Policy</button>
-          <button type="button" class="compliance-link" onclick="openPolicyModal('dpdp')">DPDP Act 2023 Privacy &amp; Grievance Notice</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('bci')">BCI Rule 36 Disclaimer</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('it')">IT Rules 2021 &amp; Content Policy</button>
+          <button type="button" class="compliance-link" onclick="openPolicyModal('dpdp')">DPDP Act 2023 &amp; Grievance Officer</button>
         </div>
       </div>
 
@@ -982,9 +1083,8 @@
     </div>
   </footer>
 
-  <!-- STATUTORY POLICY MODAL -->
   <div class="modal-backdrop" id="policyModal">
-    <div class="modal-box" style="max-width: 680px;">
+    <div class="modal-box" style="max-width: 640px;">
       <button class="modal-close" onclick="document.getElementById('policyModal').classList.remove('open')" aria-label="Close">&times;</button>
       <div id="policyModalBody"></div>
     </div>
@@ -1004,7 +1104,6 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
     const FOOTER_BLOGS_PAGE_URL = "https://blogs.com";
 
-    // Mandatory BCI Rule 36 Entry Gate (Shown automatically on first visit per session)
     (function initBciGate() {
       const gate = document.getElementById('bciGateOverlay');
       const agreeBtn = document.getElementById('bciAgreeBtn');
@@ -1014,9 +1113,7 @@
           gate.classList.add('active');
           document.body.style.overflow = 'hidden';
         }
-      } catch (e) {
-        gate.classList.add('active');
-      }
+      } catch (e) { gate.classList.add('active'); }
       agreeBtn.addEventListener('click', () => {
         try { sessionStorage.setItem('aslaw_bci_agreed', '1'); } catch (e) {}
         gate.classList.remove('active');
@@ -1024,7 +1121,6 @@
       });
     })();
 
-    // Hybrid Pen-Cursor Controller
     (function initPenCursor() {
       const nib = document.getElementById('as-nib-cursor');
       const trail = document.getElementById('as-nib-trail');
@@ -1040,14 +1136,13 @@
       function animateTrail() {
         tx += (mx - tx) * 0.18;
         ty += (my - ty) * 0.18;
-        trail.style.transform = `translate3d(${tx - 17}px, ${ty - 17}px, 0)`;
+        trail.style.transform = `translate3d(${tx - 16}px, ${ty - 16}px, 0)`;
         requestAnimationFrame(animateTrail);
       }
       requestAnimationFrame(animateTrail);
 
       document.addEventListener('mousedown', () => nib.classList.add('is-down'));
       document.addEventListener('mouseup', () => nib.classList.remove('is-down'));
-
       document.addEventListener('mouseover', (e) => {
         if (e.target.closest('a, button, input, select, textarea, [role="button"], .interactive-card')) {
           nib.classList.add('is-hover');
@@ -1059,50 +1154,41 @@
       });
     })();
 
-    // Reading Progress Bar
     window.addEventListener('scroll', () => {
       const doc = document.documentElement;
-      const scrolled = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const scrolled = max > 0 ? (doc.scrollTop / max) * 100 : 0;
       const bar = document.getElementById('scroll-progress');
       if (bar) bar.style.width = Math.min(100, Math.max(0, scrolled)) + '%';
     }, { passive: true });
 
-    // Strict Scroll-Triggered Reveal Observer
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const delay = entry.target.getAttribute('data-delay') || 0;
-          setTimeout(() => {
-            entry.target.classList.add('in-view');
-          }, Number(delay));
+          setTimeout(() => entry.target.classList.add('in-view'), Number(delay));
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
     function observeAnimations(scope = document) {
       scope.querySelectorAll('[data-anim]').forEach(el => revealObserver.observe(el));
     }
     document.addEventListener('DOMContentLoaded', () => observeAnimations());
 
-    // Fast Cached + Live Apps Script Fetcher
     async function fetchFirmData(action = 'all') {
       const cacheKey = 'aslaw_cache_' + action;
       try {
         const cached = sessionStorage.getItem(cacheKey);
         if (cached) {
           const parsed = JSON.parse(cached);
-          if (Date.now() - parsed._ts < 45000) {
-            return parsed.data;
-          }
+          if (Date.now() - parsed._ts < 45000) return parsed.data;
         }
       } catch (e) {}
-
       const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
       const data = await res.json();
-      try {
-        sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data }));
-      } catch (e) {}
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ _ts: Date.now(), data })); } catch (e) {}
       return data;
     }
 
@@ -1116,46 +1202,43 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Statutory Policy Modal Content
     function openPolicyModal(type) {
       const body = document.getElementById('policyModalBody');
       if (type === 'bci') {
         body.innerHTML = `
-          <span class="eyebrow">Bar Council of India Compliance</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Rule 36 Informational Disclosure</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising. By accessing this web portal, the user acknowledges that:</p>
-          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
-            <li>Information regarding AS Law Firm &amp; Associates, its founding principals (Adv. Satyapal Yadav &amp; Vivek Nainwal), constitutional reference articles, and practice verticals is provided solely at the user's voluntary request for educational and informational purposes.</li>
-            <li>Transmission of a factual brief or reading constitutional commentary on this portal does not create an advocate-client relationship unless confirmed through a formal engagement letter.</li>
+          <span class="kicker">Bar Council of India Compliance</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Rule 36 Informational Disclosure</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">Under the rules of the Bar Council of India, advocates and law firms are prohibited from soliciting work or advertising. By accessing this portal, the visitor acknowledges that:</p>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--ink-900); line-height: 1.7;">
+            <li>All details regarding AS Law Firm &amp; Associates, its founding principals (Adv. Satyapal Yadav &amp; Vivek Nainwal), constitutional reference articles, and practice verticals are provided solely at the user's voluntary request for informational purposes.</li>
+            <li>Submitting a factual brief or reading constitutional commentary does not constitute legal advice or establish an advocate-client relationship unless confirmed via a formal engagement letter.</li>
           </ul>
         `;
       } else if (type === 'it') {
         body.innerHTML = `
-          <span class="eyebrow">IT Rules 2021 &amp; Platform Integrity</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Information Technology Rules &amp; Content Governance</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">In adherence to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Bharatiya Nyaya Sanhita (BNS), 2023, and Google Hosting Policies:</p>
-          <ul style="padding-left: 20px; font-size: 0.92rem; color: var(--ink-dark); line-height: 1.75;">
+          <span class="kicker">IT Rules 2021 &amp; Content Governance</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Information Technology Rules &amp; Platform Integrity</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">In compliance with the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, the Bharatiya Nyaya Sanhita (BNS), 2023, and Google Hosting Policies:</p>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--ink-900); line-height: 1.7;">
             <li>All publications, photographs, and chamber records uploaded to this portal undergo partner authentication and verification.</li>
-            <li>Creation, upload, or dissemination of synthetic deepfakes, deceptive media, defamatory content, copyright-infringing materials, or content violative of Indian law is strictly prohibited and subject to immediate removal.</li>
+            <li>Creation, upload, or dissemination of synthetic deepfakes, deceptive media, defamatory statements, or content violative of Indian law is strictly prohibited.</li>
           </ul>
         `;
       } else {
         body.innerHTML = `
-          <span class="eyebrow">DPDP Act 2023 &amp; Privacy</span>
-          <h2 style="font-size: 1.75rem; color: var(--teal-deep); margin-bottom: 12px;">Data Protection &amp; Grievance Redressal Notice</h2>
-          <p style="font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 12px;">Personal details submitted voluntarily through the case briefing form are processed solely for preliminary legal evaluation under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023) and the Digital Personal Data Protection Act, 2023.</p>
-          <p style="font-size: 0.92rem; color: var(--ink-dark);"><strong>Designated Grievance &amp; Compliance Desk:</strong><br>AS Law Firm &amp; Associates, B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, New Delhi - 110024<br>Email: advocatesatyapal95@gmail.com | Tel: +91 73988 83532</p>
+          <span class="kicker">DPDP Act 2023 &amp; Privacy</span>
+          <h2 style="font-size: 1.65rem; color: var(--teal-900); margin-bottom: 12px;">Data Protection &amp; Grievance Officer Notice</h2>
+          <p style="font-size: 0.92rem; color: var(--ink-700); margin-bottom: 12px;">Personal details submitted voluntarily through the case briefing form are processed solely for preliminary legal evaluation under statutory advocate-client privilege (Bharatiya Sakshya Adhiniyam, 2023) and the Digital Personal Data Protection Act, 2023.</p>
+          <p style="font-size: 0.9rem; color: var(--ink-900);"><strong>Grievance &amp; Compliance Officer:</strong><br>AS Law Firm &amp; Associates, B-151, Lower Ground, Dayanand Colony, Lajpat Nagar IV, New Delhi - 110024<br>Email: advocatesatyapal95@gmail.com &bull; Tel: +91 73988 83532</p>
         `;
       }
       document.getElementById('policyModal').classList.add('open');
     }
 
-    // Hydrate Footer Social Links, Address & Live Blog Previews on Every Page
     (async function hydrateIntegratedFooter() {
       try {
         const data = await fetchFirmData('all');
         if (!data) return;
-
         if (data.settings) {
           const s = data.settings;
           if (s.linkedin_url) document.getElementById('socLinkedin').href = s.linkedin_url;
@@ -1169,7 +1252,6 @@
             em.href = 'mailto:' + s.email;
           }
         }
-
         if (Array.isArray(data.blogs) && data.blogs.length > 0) {
           const featured = data.blogs.filter(b => String(b.Featured_In_Footer || 'Yes').toLowerCase() === 'yes').slice(0, 3);
           const list = featured.length > 0 ? featured : data.blogs.slice(0, 3);
@@ -1189,167 +1271,177 @@
       {
         part: "Part I & Part II",
         group: "rights",
-        title: "The Union and its Territory & Citizenship",
-        range: "Articles 1 to 11",
-        summary: "Defines India, that is Bharat, as a Union of States, establishes Parliament's constitutional authority to reorganize states and alter boundaries, and lays down the foundational rules of Indian citizenship at the commencement of the Constitution.",
+        title: "The Union, Territory & Citizenship",
+        range: "Articles 1–11",
+        summary: "Defines India, that is Bharat, as a Union of States, governs state reorganization, and establishes constitutional rules of citizenship.",
         articles: [
-          { num: "Article 1", title: "Name and Territory of the Union", desc: "Declares India, that is Bharat, to be a Union of States comprising the territories of the States, the Union territories specified in the First Schedule, and such other territories as may be acquired." },
-          { num: "Articles 2 & 3", title: "Admission, Establishment & Formation of New States", desc: "Empowers Parliament by law to admit new States into the Union, form new States by separation or merger of territory, and alter the area, boundaries, or name of any existing State." },
-          { num: "Articles 5 to 8", title: "Citizenship at Commencement & Overseas Persons", desc: "Confers citizenship upon persons domiciled in India at the commencement of the Constitution, persons who migrated from Pakistan, and persons of Indian origin residing outside India." },
-          { num: "Articles 9 to 11", title: "Continuance & Parliamentary Regulation of Citizenship", desc: "Provides for voluntary termination upon acquiring foreign citizenship and vests plenary power in Parliament to regulate acquisition and termination of citizenship (enacted via the Citizenship Act, 1955)." }
+          { num: "Article 1", title: "Name and Territory of the Union", desc: "Declares India, that is Bharat, to be a Union of States comprising the States and Union Territories in the First Schedule." },
+          { num: "Articles 2 & 3", title: "Formation & Alteration of States", desc: "Empowers Parliament by law to admit new States, form new States, and alter boundaries or names of existing States." },
+          { num: "Articles 5 to 8", title: "Citizenship at Commencement", desc: "Confers citizenship upon persons domiciled in India at commencement and persons of Indian origin residing abroad." },
+          { num: "Articles 9 to 11", title: "Parliamentary Regulation of Citizenship", desc: "Terminates citizenship upon voluntary foreign acquisition and empowers Parliament to regulate citizenship (Citizenship Act, 1955)." }
         ]
       },
       {
         part: "Part III",
         group: "rights",
-        title: "Fundamental Rights & Constitutional Writ Remedies",
-        range: "Articles 12 to 35",
-        summary: "The cornerstone of Indian constitutional liberty. Part III guarantees six categories of enforceable Fundamental Rights against the State (Article 12), renders inconsistent laws void (Article 13), and empowers the Supreme Court (Article 32) and High Courts (Article 226) to issue prerogative writs.",
+        title: "Fundamental Rights & Constitutional Writs",
+        range: "Articles 12–35",
+        summary: "Guarantees enforceable Fundamental Rights against the State (Article 12), renders inconsistent laws void (Article 13), and provides direct Supreme Court writ remedies (Article 32).",
         articles: [
-          { num: "Articles 12 & 13", title: "Definition of State & Judicial Review of Laws", desc: "Defines 'the State' to include Government, Parliament, State Legislatures, and statutory authorities. Article 13 declares all pre-constitutional and post-constitutional laws void to the extent they abridge Fundamental Rights." },
-          { num: "Articles 14 to 18", title: "Right to Equality & Prohibition of Discrimination", desc: "Guarantees equality before law and equal protection of laws (Art. 14), prohibits discrimination on grounds of religion, race, caste, sex, or place of birth (Art. 15), ensures equality in public employment (Art. 16), abolishes untouchability (Art. 17), and abolishes titles (Art. 18)." },
-          { num: "Article 19", title: "Protection of Six Democratic Freedoms", desc: "Guarantees every citizen freedom of speech and expression, peaceful assembly, formation of associations/co-operative societies, free movement across India, residence in any part of India, and practice of any profession, occupation, trade, or business, subject to reasonable statutory restrictions." },
-          { num: "Articles 20 & 21", title: "Protection in Criminal Offences & Right to Life and Personal Liberty", desc: "Article 20 protects against ex-post-facto criminal laws, double jeopardy, and self-incrimination. Article 21 guarantees that no person shall be deprived of life or personal liberty except according to procedure established by law—encompassing privacy, fair trial, clean environment, and human dignity." },
-          { num: "Articles 21A & 22", title: "Right to Education & Safeguards Against Arbitrary Detention", desc: "Article 21A mandates free and compulsory education for children aged 6 to 14 years. Article 22 guarantees every arrested person the right to be informed of grounds of arrest, consult a legal practitioner of choice, and be produced before a Magistrate within 24 hours." },
-          { num: "Articles 23 & 24", title: "Right Against Exploitation", desc: "Prohibits human trafficking, begar, and forced labour (Art. 23), and forbids employment of children below 14 years in factories, mines, or hazardous occupations (Art. 24)." },
-          { num: "Articles 25 to 30", title: "Freedom of Religion & Cultural and Educational Rights", desc: "Guarantees freedom of conscience and free profession, practice, and propagation of religion (Arts. 25–28), while protecting the distinct language, script, and educational institutions of religious and linguistic minorities (Arts. 29–30)." },
-          { num: "Article 32", title: "Right to Constitutional Remedies (Heart & Soul of the Constitution)", desc: "Confers a guaranteed Fundamental Right to move the Supreme Court directly for enforcement of Part III rights through five prerogative writs: Habeas Corpus, Mandamus, Prohibition, Quo Warranto, and Certiorari." }
+          { num: "Articles 12 & 13", title: "Definition of State & Judicial Review", desc: "Defines 'the State' and declares laws inconsistent with Fundamental Rights void to the extent of contravention." },
+          { num: "Articles 14 to 18", title: "Right to Equality", desc: "Guarantees equality before law (Art. 14), non-discrimination (Art. 15), equal public employment opportunity (Art. 16), and abolition of untouchability and titles (Arts. 17–18)." },
+          { num: "Article 19", title: "Six Democratic Freedoms", desc: "Protects freedom of speech and expression, peaceful assembly, associations, movement, residence, and profession or business subject to reasonable restrictions." },
+          { num: "Articles 20 & 21", title: "Criminal Safeguards & Right to Life and Liberty", desc: "Protects against ex-post-facto laws, double jeopardy, and self-incrimination (Art. 20), and guarantees life and personal liberty per procedure established by law (Art. 21)." },
+          { num: "Articles 21A & 22", title: "Right to Education & Detention Safeguards", desc: "Mandates free education for ages 6–14 (Art. 21A) and guarantees grounds of arrest, legal counsel of choice, and Magistrate production within 24 hours (Art. 22)." },
+          { num: "Articles 23 & 24", title: "Right Against Exploitation", desc: "Prohibits human trafficking and forced labour (Art. 23) and forbids hazardous child labour below 14 years (Art. 24)." },
+          { num: "Articles 25 to 30", title: "Freedom of Religion & Minority Rights", desc: "Protects freedom of conscience and religion (Arts. 25–28) alongside cultural and educational rights of minorities (Arts. 29–30)." },
+          { num: "Article 32", title: "Right to Constitutional Remedies", desc: "Grants the Fundamental Right to move the Supreme Court for Habeas Corpus, Mandamus, Prohibition, Quo Warranto, and Certiorari." }
         ]
       },
       {
         part: "Part IV & Part IVA",
         group: "rights",
-        title: "Directive Principles of State Policy & Fundamental Duties",
-        range: "Articles 36 to 51A",
-        summary: "Sets out socio-economic governance principles guiding legislative policy toward a welfare state (Articles 36–51), complemented by the eleven Fundamental Duties of every citizen added by the 42nd and 86th Constitutional Amendments (Article 51A).",
+        title: "Directive Principles & Fundamental Duties",
+        range: "Articles 36–51A",
+        summary: "Establishes socio-economic governance directives for the State (Articles 36–51) and the eleven Fundamental Duties of citizens (Article 51A).",
         articles: [
-          { num: "Articles 38 & 39A", title: "Social Order & Equal Justice and Free Legal Aid", desc: "Directs the State to promote social welfare and minimize inequalities (Art. 38), and mandates free legal aid to ensure opportunities for securing justice are not denied by economic or other disabilities (Art. 39A)." },
-          { num: "Articles 40 to 44", title: "Village Panchayats, Living Wage & Uniform Civil Code", desc: "Provides for organization of Village Panchayats (Art. 40), right to work and humane conditions (Arts. 41–43), participation of workers in management (Art. 43A), and endeavour toward a Uniform Civil Code (Art. 44)." },
-          { num: "Articles 48A & 50", title: "Environmental Protection & Separation of Judiciary", desc: "Article 48A directs the State to protect and improve the environment, forests, and wildlife (forming the constitutional bedrock of NGT jurisprudence). Article 50 mandates separation of the Judiciary from the Executive." },
-          { num: "Article 51 & 51A", title: "International Peace & Eleven Fundamental Duties", desc: "Article 51 promotes international peace and respect for international law. Article 51A obligates citizens to abide by the Constitution, respect national institutions, protect the natural environment, develop scientific temper, and safeguard public property." }
+          { num: "Articles 38 & 39A", title: "Social Welfare & Free Legal Aid", desc: "Directs promotion of social justice (Art. 38) and equal justice with free legal aid (Art. 39A)." },
+          { num: "Articles 40 to 44", title: "Panchayats, Living Wage & Uniform Civil Code", desc: "Provides for Village Panchayats (Art. 40), humane work conditions (Arts. 41–43), and endeavour toward a Uniform Civil Code (Art. 44)." },
+          { num: "Articles 48A & 50", title: "Environment & Separation of Judiciary", desc: "Directs environmental and forest protection (Art. 48A) and separation of Judiciary from Executive (Art. 50)." },
+          { num: "Articles 51 & 51A", title: "International Peace & Fundamental Duties", desc: "Promotes international law respect (Art. 51) and enumerates citizens' duties toward the Constitution, environment, and public property (Art. 51A)." }
         ]
       },
       {
         part: "Part V",
         group: "union-states",
-        title: "The Union: Executive, Parliament & The Supreme Court of India",
-        range: "Articles 52 to 151",
-        summary: "Establishes the institutional structure of the Union Government—comprising the President, Vice-President, Council of Ministers, Bicameral Parliament (Lok Sabha & Rajya Sabha), the Supreme Court of India, and the Comptroller and Auditor General (CAG).",
+        title: "The Union: Executive, Parliament & Supreme Court",
+        range: "Articles 52–151",
+        summary: "Establishes the President, Vice-President, Union Council of Ministers, Bicameral Parliament, the Supreme Court of India, and the Comptroller and Auditor General.",
         articles: [
-          { num: "Articles 52 to 78", title: "The President, Vice-President & Union Council of Ministers", desc: "Vests executive power of the Union in the President acting on the aid and advice of the Council of Ministers headed by the Prime Minister (Art. 74), alongside the Attorney-General for India (Art. 76)." },
-          { num: "Articles 79 to 123", title: "Parliament of India & Legislative Procedure", desc: "Constitutes Parliament (President, Rajya Sabha, and Lok Sabha), defines Money Bills (Art. 110), Annual Financial Statement/Budget (Art. 112), and Presidential Ordinance-making power during parliamentary recess (Art. 123)." },
-          { num: "Articles 124 to 134", title: "Supreme Court of India: Original & Appellate Jurisdiction", desc: "Establishes the Supreme Court as a Court of Record (Art. 129) with exclusive Original Jurisdiction in federal disputes (Art. 131) and Appellate Jurisdiction in constitutional, civil, and criminal matters (Arts. 132–134)." },
-          { num: "Articles 136, 141 & 142", title: "Special Leave Petitions, Binding Precedent & Complete Justice", desc: "Article 136 empowers the Supreme Court to grant Special Leave to Appeal from any judgment or tribunal order in India. Article 141 makes Supreme Court law binding on all courts; Article 142 empowers decrees for doing complete justice." },
-          { num: "Articles 143 & 148", title: "Presidential Reference & Comptroller and Auditor-General", desc: "Article 143 enables the President to seek advisory opinions from the Supreme Court on questions of public importance. Articles 148–151 establish the independent constitutional office of the CAG." }
+          { num: "Articles 52 to 78", title: "Union Executive & Attorney-General", desc: "Vests executive power in the President acting on ministerial advice headed by the Prime Minister (Art. 74), with the Attorney-General (Art. 76)." },
+          { num: "Articles 79 to 123", title: "Parliament & Legislative Procedure", desc: "Constitutes Lok Sabha and Rajya Sabha, Money Bills (Art. 110), Annual Budget (Art. 112), and Presidential Ordinances (Art. 123)." },
+          { num: "Articles 124 to 134", title: "Supreme Court: Original & Appellate Jurisdiction", desc: "Establishes the Supreme Court as a Court of Record (Art. 129) with federal original jurisdiction (Art. 131) and constitutional/civil/criminal appeals (Arts. 132–134)." },
+          { num: "Articles 136, 141 & 142", title: "Special Leave Petitions & Binding Precedent", desc: "Empowers Special Leave to Appeal from any court or tribunal (Art. 136), makes Supreme Court law binding nationwide (Art. 141), and authorizes complete justice decrees (Art. 142)." }
         ]
       },
       {
         part: "Part VI to Part XI",
         group: "union-states",
-        title: "The States, High Courts, Union Territories, Local Bodies & Federal Relations",
-        range: "Articles 152 to 263",
-        summary: "Governs State Executives, State Legislatures, High Courts and Subordinate Judiciary, Union Territories, Panchayats (Part IX), Municipalities (Part IXA), Co-operative Societies (Part IXB), Scheduled & Tribal Areas (Part X), and Union-State Legislative & Administrative Relations (Part XI).",
+        title: "States, High Courts, Local Bodies & Federalism",
+        range: "Articles 152–263",
+        summary: "Governs State Executives and Legislatures, High Courts and District Judiciary, NCT of Delhi, Panchayats, Municipalities, and Union-State relations.",
         articles: [
-          { num: "Articles 153 to 213", title: "Governor, State Council of Ministers & State Legislatures", desc: "Defines the constitutional functions of the Governor, Advocate-General for the State (Art. 165), Legislative Assemblies/Councils, and Governor's Ordinance power (Art. 213)." },
-          { num: "Articles 214 to 237", title: "High Courts & Subordinate Judiciary", desc: "Establishes High Courts as Courts of Record (Art. 215), grants expansive Writ Jurisdiction under Article 226 for both Fundamental and legal rights, confers supervisory jurisdiction over all subordinate courts and tribunals (Art. 227), and governs District Judges (Arts. 233–235)." },
-          { num: "Articles 239 to 243ZG", title: "Union Territories, Panchayati Raj & Urban Municipalities", desc: "Provides special constitutional governance for NCT of Delhi (Art. 239AA), three-tier Panchayati Raj institutions (73rd Amendment), and Municipal Corporations/Councils (74th Amendment)." },
-          { num: "Articles 245 to 263", title: "Distribution of Legislative Powers & Inter-State Council", desc: "Allocates law-making competence across the Union List, State List, and Concurrent List under the Seventh Schedule (Art. 246), empowers GST legislation (Art. 246A), resolves repugnancy (Art. 254), and establishes the Inter-State Council (Art. 263)." }
+          { num: "Articles 153 to 213", title: "State Executive & Legislatures", desc: "Defines the Governor, Advocate-General (Art. 165), State Assemblies/Councils, and Governor's Ordinance powers (Art. 213)." },
+          { num: "Articles 214 to 237", title: "High Courts & Subordinate Judiciary", desc: "Confers High Court Writ Jurisdiction for Fundamental and legal rights (Art. 226), supervisory jurisdiction over tribunals/courts (Art. 227), and District Court governance (Arts. 233–235)." },
+          { num: "Articles 239 to 243ZG", title: "NCT of Delhi, Panchayats & Municipalities", desc: "Establishes special governance for Delhi (Art. 239AA), rural Panchayati Raj (Part IX), and urban Municipalities (Part IXA)." },
+          { num: "Articles 245 to 263", title: "Legislative Competence & Federal Relations", desc: "Allocates Union, State, and Concurrent Lists (Art. 246), GST powers (Art. 246A), and Inter-State Council coordination (Art. 263)." }
         ]
       },
       {
         part: "Part XII to Part XXII",
         group: "governance",
-        title: "Finance, GST Council, Trade, Public Services, Tribunals, Elections & Amendments",
-        range: "Articles 264 to 395",
-        summary: "Completes the constitutional framework covering taxation, the GST Council, property rights, freedom of inter-state commerce, Civil Services, Administrative & Specialized Tribunals, Election Commission, Official Languages, Emergency Provisions, and Constitutional Amendment procedures.",
+        title: "Finance, GST, Trade, Services, Elections & Amendments",
+        range: "Articles 264–395",
+        summary: "Covers taxation authority, the GST Council, Right to Property, inter-state trade, Civil Services, Tribunals, Election Commission, Official Language, and Amendments.",
         articles: [
-          { num: "Articles 265, 279A & 300A", title: "Authority of Tax, GST Council & Constitutional Right to Property", desc: "Article 265 mandates that no tax shall be levied or collected except by authority of law. Article 279A constitutes the Goods and Services Tax (GST) Council. Article 300A guarantees that no person shall be deprived of property save by authority of law." },
-          { num: "Articles 301 to 323B", title: "Freedom of Trade, Civil Services & Constitutional Tribunals", desc: "Protects freedom of trade and commerce across India (Art. 301), safeguards civil servants under Article 311, establishes UPSC/State PSCs (Art. 315), and authorizes Administrative and Specialized Tribunals (Arts. 323A & 323B)." },
-          { num: "Articles 324 to 351", title: "Election Commission, Commissions & Official Language", desc: "Vests superintendence of free and fair elections in the Election Commission of India (Art. 324), establishes National Commissions for SCs, STs, and Backward Classes (Arts. 338–338B), and governs Official Languages (Arts. 343–351)." },
-          { num: "Articles 352 to 368", title: "Emergency Provisions & Power to Amend the Constitution", desc: "Sets out strict constitutional safeguards for National, State, and Financial Emergencies (Arts. 352–360) and prescribes the procedure for Constitutional Amendments under Article 368 subject to the Basic Structure doctrine." }
+          { num: "Articles 265, 279A & 300A", title: "Taxation Authority, GST Council & Property", desc: "Requires statutory authority for taxation (Art. 265), establishes the GST Council (Art. 279A), and protects property against deprivation without authority of law (Art. 300A)." },
+          { num: "Articles 301 to 323B", title: "Freedom of Trade, Civil Services & Tribunals", desc: "Protects inter-state commerce (Art. 301), civil service safeguards (Art. 311), UPSC/PSCs (Art. 315), and specialized Tribunals (Arts. 323A–323B)." },
+          { num: "Articles 324 to 351", title: "Election Commission & Official Languages", desc: "Vests election superintendence in the Election Commission (Art. 324), establishes National Commissions (Arts. 338–338B), and governs Official Languages (Arts. 343–351)." },
+          { num: "Articles 352 to 368", title: "Emergency Safeguards & Amendments", desc: "Defines constitutional checks on Emergency provisions (Arts. 352–360) and Parliament's amending power under Article 368 subject to Basic Structure." }
         ]
       }
     ];
 
     const TWELVE_SCHEDULES = [
-      { name: "First Schedule (Articles 1 & 4)", desc: "Lists the 28 States and 8 Union Territories of India along with their respective territorial extents." },
-      { name: "Second Schedule (Articles 59, 65, 75, 97, 125, 148, 158, 164, 186 & 221)", desc: "Prescribes emoluments, allowances, and privileges of the President, Governors, Presiding Officers, Judges of the Supreme Court and High Courts, and the CAG." },
-      { name: "Third Schedule (Articles 75, 84, 99, 124, 146, 173, 188 & 219)", desc: "Contains the forms of Constitutional Oaths and Affirmations for Union and State Ministers, Legislators, Judges, and Candidates." },
-      { name: "Fourth Schedule (Articles 4 & 80)", desc: "Specifies the allocation of seats in the Council of States (Rajya Sabha) to each State and Union Territory." },
-      { name: "Fifth Schedule (Article 244(1))", desc: "Provisions governing the administration and control of Scheduled Areas and Scheduled Tribes in States other than Assam, Meghalaya, Tripura, and Mizoram." },
-      { name: "Sixth Schedule (Articles 244(2) & 275(1))", desc: "Autonomous District and Regional Council governance for Tribal Areas in Assam, Meghalaya, Tripura, and Mizoram." },
-      { name: "Seventh Schedule (Article 246)", desc: "Divides legislative subjects into List I (Union List), List II (State List), and List III (Concurrent List)." },
-      { name: "Eighth Schedule (Articles 344(1) & 351)", desc: "Recognizes the 22 official languages of the Republic of India." },
-      { name: "Ninth Schedule (Article 31B)", desc: "Validation of specific Acts and Regulations (subject to Basic Structure judicial review post-24 April 1973 per I.R. Coelho)." },
-      { name: "Tenth Schedule (Articles 102(2) & 191(2))", desc: "Anti-Defection Law laying down grounds for disqualification of Members of Parliament and State Legislatures on grounds of defection." },
-      { name: "Eleventh Schedule (Article 243G)", desc: "Enumerates 29 functional subjects entrusted to Panchayats for rural local self-governance." },
-      { name: "Twelfth Schedule (Article 243W)", desc: "Enumerates 18 urban planning and civic governance functions entrusted to Municipalities." }
+      { name: "First Schedule (Arts. 1 & 4)", desc: "Territorial extents of the 28 States and 8 Union Territories of India." },
+      { name: "Second Schedule (Arts. 59–221)", desc: "Emoluments and privileges of the President, Governors, Presiding Officers, Judges, and CAG." },
+      { name: "Third Schedule (Arts. 75–219)", desc: "Forms of Constitutional Oaths and Affirmations for Ministers, Legislators, and Judges." },
+      { name: "Fourth Schedule (Arts. 4 & 80)", desc: "Allocation of seats in the Council of States (Rajya Sabha) across States and UTs." },
+      { name: "Fifth Schedule (Art. 244(1))", desc: "Administration and control of Scheduled Areas and Scheduled Tribes." },
+      { name: "Sixth Schedule (Arts. 244(2) & 275)", desc: "Autonomous District and Regional Councils in Assam, Meghalaya, Tripura, and Mizoram." },
+      { name: "Seventh Schedule (Art. 246)", desc: "Division of legislative powers: Union List, State List, and Concurrent List." },
+      { name: "Eighth Schedule (Arts. 344 & 351)", desc: "Recognition of the 22 official languages of the Republic of India." },
+      { name: "Ninth Schedule (Art. 31B)", desc: "Validation of specific Acts and Regulations subject to Basic Structure judicial review." },
+      { name: "Tenth Schedule (Arts. 102 & 191)", desc: "Anti-Defection provisions governing disqualification of legislators." },
+      { name: "Eleventh Schedule (Art. 243G)", desc: "29 functional subjects devolved to rural Panchayati Raj institutions." },
+      { name: "Twelfth Schedule (Art. 243W)", desc: "18 civic and urban planning functions devolved to Municipalities." }
     ];
 
     const PRACTICE_AREAS = [
-      { num: "01", title: "Intellectual Property Rights (IPR)", special: true, desc: "Registration, opposition, infringement suits, passing-off actions, patent validity disputes, copyright enforcement, and trade secret protection.", stat: "Trade Marks Act 1999, Patents Act 1970 & Copyright Act 1957" },
-      { num: "02", title: "White-Collar Crime & Investigations", special: true, desc: "Legal defence in PMLA, SFIO, CBI, and EOW inquiries, anticipatory and regular bail under BNSS, attachment challenges, and corporate criminal trials.", stat: "PMLA 2002, BNSS 2023 & Companies Act Sec. 447" },
-      { num: "03", title: "National Green Tribunal (NGT)", special: true, desc: "Original applications, statutory appeals under Section 16 & 22 of the NGT Act, environmental clearance compliance, and CPCB/SPCB proceedings.", stat: "NGT Act 2010 & Environment (Protection) Act 1986" },
-      { num: "04", title: "Antitrust and Competition Law", special: false, desc: "Anti-competitive agreements, abuse of dominant position inquiries, leniency filings, and combination approvals before CCI and NCLAT.", stat: "Competition Act, 2002" },
-      { num: "05", title: "Banking and Finance", special: false, desc: "Debt recovery proceedings, SARFAESI enforcement and borrower remedies before DRT/DRAT, project finance, and RBI regulatory compliance.", stat: "SARFAESI Act 2002 & RDB Act 1993" },
-      { num: "06", title: "Capital Markets", special: false, desc: "SEBI regulatory compliance, LODR/ICDR disclosures, adjudication defence, and appeals before the Securities Appellate Tribunal (SAT).", stat: "SEBI Act, 1992 & SCRA 1956" },
-      { num: "07", title: "Defence and Nuclear Law", special: false, desc: "Defence Acquisition Procedure (DAP) contracts, offset compliance, dual-use export licensing, and statutory regulatory frameworks.", stat: "DAP Guidelines & Atomic Energy Act" },
-      { num: "08", title: "Dispute Resolution - Litigation and Arbitration", special: false, desc: "Commercial suits, domestic and international institutional arbitration, Section 9 interim measures, Section 34 challenges, and decree execution.", stat: "Arbitration & Conciliation Act 1996 & Commercial Courts Act" },
-      { num: "09", title: "Employment Law", special: false, desc: "Executive service agreements, POSH Act inquiry compliance, industrial adjudication, standing orders, and workforce restructuring.", stat: "Industrial Relations Code & POSH Act 2013" },
-      { num: "10", title: "Fintech, Technology, Media and Telecommunications (TMT)", special: false, desc: "Digital Personal Data Protection compliance, intermediary due diligence, payment system regulations, and digital content licensing.", stat: "IT Act 2000 & DPDP Act 2023" },
-      { num: "11", title: "Gaming", special: false, desc: "Constitutional jurisprudence on games of skill, intermediary compliance under IT Rules, state statutory frameworks, and tax classification.", stat: "IT (Intermediary Guidelines) Rules & State Statutes" },
-      { num: "12", title: "General Corporate and Mergers & Acquisitions", special: false, desc: "Shareholders' agreements, joint ventures, slump sales, NCLT schemes of amalgamation, and board governance advisory.", stat: "Companies Act, 2013" },
-      { num: "13", title: "Insolvency and Restructuring", special: false, desc: "Corporate Insolvency Resolution Process (CIRP) petitions, Committee of Creditors advisory, resolution plans, and liquidation representation.", stat: "Insolvency & Bankruptcy Code, 2016 (NCLT / NCLAT)" },
-      { num: "14", title: "Make in India", special: false, desc: "Production Linked Incentive (PLI) structuring, Foreign Direct Investment (FDI) policy compliance, industrial land allotment, and joint ventures.", stat: "FEMA 1999 & DPIIT Consolidated FDI Policy" },
-      { num: "15", title: "Pharmaceuticals and Life Sciences", special: false, desc: "CDSCO regulatory approvals, clinical trial governance, Drug Price Control Order (DPCO) proceedings, and healthcare compliance.", stat: "Drugs & Cosmetics Act 1940 & DPCO 2013" },
-      { num: "16", title: "Projects, Infrastructure and Energy", special: false, desc: "EPC and PPP concession documentation, renewable energy tariff disputes before CERC/SERC, and infrastructure delay claims.", stat: "Electricity Act 2003 & Specific Relief Act" },
-      { num: "17", title: "Private Equity and Venture Capital", special: false, desc: "Investment term sheets, statutory due diligence, FEMA pricing guidelines, shareholder protections, and exit transactions.", stat: "FEMA Non-Debt Instruments Rules 2019" },
-      { num: "18", title: "Real Estate", special: false, desc: "RERA adjudications, title verification, commercial lease deeds, development agreements, and land acquisition compensation claims.", stat: "RERA 2016 & Transfer of Property Act 1882" },
-      { num: "19", title: "Regulatory & Tax", special: false, desc: "GST show-cause adjudication, Income Tax appellate proceedings (CIT(A), ITAT, High Court), customs valuation, and regulatory compliance.", stat: "CGST Act 2017 & Income Tax Act 1961" }
+      { num: "01", title: "Intellectual Property Rights (IPR)", special: true, desc: "Trademark registration and opposition, patent litigation, copyright enforcement, trade secrets, and infringement injunctions.", stat: "Trade Marks, Patents & Copyright Acts" },
+      { num: "02", title: "White-Collar Crime & Investigations", special: true, desc: "Defence in PMLA, SFIO, CBI, and EOW inquiries, anticipatory/regular bail under BNSS, and provisional attachment challenges.", stat: "PMLA 2002, BNSS 2023 & Companies Act" },
+      { num: "03", title: "National Green Tribunal (NGT)", special: true, desc: "Original applications, statutory appeals under Sections 16 & 22 NGT Act, environmental clearances, and CPCB/SPCB compliance.", stat: "NGT Act 2010 & Environment Protection Act" },
+      { num: "04", title: "Antitrust and Competition Law", special: false, desc: "Anti-competitive agreements, abuse of dominance inquiries, leniency filings, and combination notifications before CCI and NCLAT.", stat: "Competition Act, 2002" },
+      { num: "05", title: "Banking and Finance", special: false, desc: "Debt recovery proceedings, SARFAESI enforcement and borrower remedies before DRT/DRAT, and RBI regulatory compliance.", stat: "SARFAESI Act 2002 & RDB Act 1993" },
+      { num: "06", title: "Capital Markets", special: false, desc: "SEBI regulatory compliance, LODR/ICDR disclosures, adjudication defence, and Securities Appellate Tribunal (SAT) appeals.", stat: "SEBI Act, 1992 & SCRA 1956" },
+      { num: "07", title: "Defence and Nuclear Law", special: false, desc: "Defence Acquisition Procedure (DAP) contracts, offset obligations, dual-use export controls, and statutory compliance.", stat: "DAP Guidelines & Atomic Energy Act" },
+      { num: "08", title: "Dispute Resolution - Litigation and Arbitration", special: false, desc: "Commercial suits, institutional and ad-hoc arbitration, Section 9 interim measures, Section 34 challenges, and execution.", stat: "Arbitration & Conciliation Act, 1996" },
+      { num: "09", title: "Employment Law", special: false, desc: "Executive service contracts, POSH Act inquiry compliance, industrial adjudication, and workforce restructuring advisory.", stat: "Industrial Relations Code & POSH Act" },
+      { num: "10", title: "Fintech, Technology, Media and Telecom (TMT)", special: false, desc: "DPDP Act data governance, intermediary safe-harbour due diligence, payment regulations, and digital media licensing.", stat: "IT Act 2000 & DPDP Act 2023" },
+      { num: "11", title: "Gaming", special: false, desc: "Constitutional skill-vs-chance jurisprudence, IT Rules intermediary compliance, state statutes, and GST classification.", stat: "IT Rules & State Gaming Statutes" },
+      { num: "12", title: "General Corporate and Mergers & Acquisitions", special: false, desc: "Shareholders' agreements, joint ventures, slump sales, NCLT schemes of arrangement, and board governance.", stat: "Companies Act, 2013" },
+      { num: "13", title: "Insolvency and Restructuring", special: false, desc: "CIRP petitions, Committee of Creditors advisory, resolution plan vetting, and liquidation representation before NCLT/NCLAT.", stat: "Insolvency & Bankruptcy Code, 2016" },
+      { num: "14", title: "Make in India", special: false, desc: "PLI scheme structuring, Foreign Direct Investment (FDI) policy compliance, industrial land allotment, and joint ventures.", stat: "FEMA 1999 & DPIIT FDI Policy" },
+      { num: "15", title: "Pharmaceuticals and Life Sciences", special: false, desc: "CDSCO regulatory approvals, clinical trial governance, DPCO pricing proceedings, and healthcare compliance.", stat: "Drugs & Cosmetics Act & DPCO 2013" },
+      { num: "16", title: "Projects, Infrastructure and Energy", special: false, desc: "EPC and PPP concession agreements, renewable energy tariff disputes before CERC/SERC, and delay claims.", stat: "Electricity Act 2003 & Specific Relief Act" },
+      { num: "17", title: "Private Equity and Venture Capital", special: false, desc: "Investment term sheets, statutory due diligence, FEMA pricing compliance, shareholder rights, and exits.", stat: "FEMA Non-Debt Instruments Rules" },
+      { num: "18", title: "Real Estate", special: false, desc: "RERA adjudications, title due diligence, commercial leasing, development agreements, and land compensation claims.", stat: "RERA 2016 & Transfer of Property Act" },
+      { num: "19", title: "Regulatory & Tax", special: false, desc: "GST show-cause adjudication, Income Tax appeals (CIT(A), ITAT, High Court), and customs valuation proceedings.", stat: "CGST Act 2017 & Income Tax Act 1961" }
     ];
 
-    let activeConstGroup = 'all';
+    let activeGroup = 'all';
+
+    function toggleFolio(btn) {
+      const folio = btn.closest('.part-folio');
+      if (folio) folio.classList.toggle('is-open');
+    }
 
     function renderConstitution() {
       const container = document.getElementById('constPartsContainer');
       const q = (document.getElementById('constSearch').value || '').toLowerCase().trim();
 
-      const filteredParts = CONSTITUTION_PARTS.filter(p => {
-        if (activeConstGroup !== 'all' && p.group !== activeConstGroup) return false;
+      const filtered = CONSTITUTION_PARTS.filter(p => {
+        if (activeGroup !== 'all' && p.group !== activeGroup) return false;
         if (!q) return true;
-        const inHeader = `${p.part} ${p.title} ${p.range} ${p.summary}`.toLowerCase().includes(q);
-        const inArts = p.articles.some(a => `${a.num} ${a.title} ${a.desc}`.toLowerCase().includes(q));
-        return inHeader || inArts;
+        const headMatch = `${p.part} ${p.title} ${p.range} ${p.summary}`.toLowerCase().includes(q);
+        const artMatch = p.articles.some(a => `${a.num} ${a.title} ${a.desc}`.toLowerCase().includes(q));
+        return headMatch || artMatch;
       });
 
-      if (filteredParts.length === 0) {
-        container.innerHTML = `<div style="background:var(--white); border:1px solid var(--border-subtle); padding:36px; border-radius:6px; text-align:center; color:var(--ink-muted);">No matching Constitutional Part or Article found for your search query.</div>`;
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="background:var(--white); border:1px solid var(--line); padding:32px; border-radius:var(--radius); text-align:center; color:var(--ink-500);">No matching Constitutional Part or Article found.</div>`;
         return;
       }
 
-      container.innerHTML = filteredParts.map((p, idx) => {
+      container.innerHTML = filtered.map((p, idx) => {
         const arts = q
           ? p.articles.filter(a => `${a.num} ${a.title} ${a.desc}`.toLowerCase().includes(q) || `${p.part} ${p.title}`.toLowerCase().includes(q))
           : p.articles;
+        const openByDefault = (idx === 0 || Boolean(q)) ? 'is-open' : '';
 
         return `
-          <article class="const-part-book" data-anim="book-open" data-delay="${(idx % 2) * 80}">
-            <div class="part-header">
-              <div>
-                <div class="part-tag">${escapeHTML(p.part)}</div>
+          <article class="part-folio ${openByDefault}" data-anim="book-open" data-delay="${(idx % 3) * 60}">
+            <button type="button" class="part-toggle" onclick="toggleFolio(this)">
+              <div class="part-meta">
+                <span class="part-kicker">${escapeHTML(p.part)}</span>
                 <h3>${escapeHTML(p.title)}</h3>
               </div>
-              <span class="part-range">${escapeHTML(p.range)}</span>
-            </div>
-            <div class="part-summary">${escapeHTML(p.summary)}</div>
-            <div class="articles-list">
-              ${arts.map(a => `
-                <div class="article-leaf interactive-card">
-                  <div class="art-num">${escapeHTML(a.num)}</div>
-                  <div class="art-title">${escapeHTML(a.title)}</div>
-                  <div class="art-desc">${escapeHTML(a.desc)}</div>
-                </div>
-              `).join('')}
+              <div class="part-right">
+                <span class="range-tag">${escapeHTML(p.range)}</span>
+                <span class="chev">&#9662;</span>
+              </div>
+            </button>
+            <div class="part-body">
+              <div class="part-intro">${escapeHTML(p.summary)}</div>
+              <div class="art-grid">
+                ${arts.map(a => `
+                  <div class="art-card">
+                    <div class="art-code">${escapeHTML(a.num)}</div>
+                    <div class="art-name">${escapeHTML(a.title)}</div>
+                    <div class="art-text">${escapeHTML(a.desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </article>
         `;
@@ -1361,7 +1453,7 @@
     function renderSchedules() {
       const grid = document.getElementById('schedulesGrid');
       grid.innerHTML = TWELVE_SCHEDULES.map((s, idx) => `
-        <div class="sched-card" data-anim="book-open" data-delay="${(idx % 3) * 60}">
+        <div class="sched-item" data-anim="fade-up" data-delay="${(idx % 3) * 50}">
           <strong>${escapeHTML(s.name)}</strong>
           <span>${escapeHTML(s.desc)}</span>
         </div>
@@ -1372,26 +1464,26 @@
     function renderPractice() {
       const grid = document.getElementById('practiceGrid');
       grid.innerHTML = PRACTICE_AREAS.map((p, idx) => `
-        <article class="practice-card interactive-card ${p.special ? 'is-special' : ''}" data-anim="book-open" data-delay="${(idx % 3) * 65}">
+        <article class="prac-card interactive-card ${p.special ? 'flagship' : ''}" data-anim="book-open" data-delay="${(idx % 3) * 55}">
           <div>
-            <div class="practice-num">
-              <span>${p.num}</span>
-              ${p.special ? '<span class="special-tag">Flagship Practice</span>' : ''}
+            <div class="prac-top">
+              <span class="prac-no">${p.num}</span>
+              ${p.special ? '<span class="flagship-badge">Flagship</span>' : ''}
             </div>
             <h3>${escapeHTML(p.title)}</h3>
             <p>${escapeHTML(p.desc)}</p>
           </div>
-          <div class="practice-statutes">${escapeHTML(p.stat)}</div>
+          <div class="prac-act">${escapeHTML(p.stat)}</div>
         </article>
       `).join('');
       observeAnimations(grid);
     }
 
-    document.querySelectorAll('.const-tab').forEach(btn => {
+    document.querySelectorAll('.tab-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.const-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        activeConstGroup = btn.getAttribute('data-group');
+        activeGroup = btn.getAttribute('data-group');
         renderConstitution();
       });
     });
@@ -1423,8 +1515,8 @@
       const btn = document.getElementById('cSubmitBtn');
       const status = document.getElementById('cStatus');
       btn.disabled = true;
-      btn.textContent = 'Logging Brief with Chambers...';
-      status.className = 'status-banner';
+      btn.textContent = 'Transmitting Brief...';
+      status.className = 'f-alert';
 
       try {
         const res = await fetch(API_URL, {
@@ -1441,18 +1533,18 @@
         });
         const json = await res.json();
         if (json.status === 'success') {
-          status.className = 'status-banner ok';
-          status.textContent = `Reference ID ${json.id}: Your factual brief has been recorded with AS Law Firm & Associates.`;
+          status.className = 'f-alert ok';
+          status.textContent = `Reference ID ${json.id}: Your factual brief has been logged with AS Law Firm & Associates.`;
           e.target.reset();
         } else {
           throw new Error(json.message || 'Submission failed');
         }
       } catch (err) {
-        status.className = 'status-banner err';
-        status.textContent = 'Unable to transmit online. Please contact +91 73988 83532 directly.';
+        status.className = 'f-alert err';
+        status.textContent = 'Unable to submit online. Please call +91 73988 83532 directly.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Transmit Confidential Brief';
+        btn.textContent = 'Submit Confidential Brief';
       }
     });
   </script>
