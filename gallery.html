@@ -978,25 +978,78 @@
       return `https://www.aslawfirm.co.in/gallery?photo=${encodeURIComponent(item.ID || item.Title || 'photo')}`;
     }
 
-    function sharePhoto(idx) {
-      const item = GALLERY_ITEMS.filter(g => activeGalCat === 'all' || String(g.Category || '') === activeGalCat)[idx];
-      if (!item) return;
-      const url = getPhotoShareUrl(item);
-      const title = item.Title || 'AS Law Firm & Associates';
-      const text = `${title} — AS Law Firm & Associates\n${url}`;
+    async function sourceToPngBlob(src) {
+      // Converts a base64 data URI or image URL into a PNG Blob (required for ClipboardItem)
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = src;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      return await new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Blob conversion failed'));
+        }, 'image/png');
+      });
+    }
 
-      if (navigator.share) {
-        navigator.share({ title, text: `${title} — AS Law Firm & Associates`, url })
-          .catch(() => {
-            iframeSafeCopy(text)
-              .then(() => asNotify('Photo link copied to clipboard.', 'success', 'Link Copied'))
-              .catch(() => asNotify(`Manual copy: ${url}`, 'warning', 'Share Photo'));
-          });
-      } else {
-        iframeSafeCopy(text)
-          .then(() => asNotify('Photo link copied to clipboard.', 'success', 'Link Copied'))
-          .catch(() => asNotify(`Manual copy: ${url}`, 'warning', 'Share Photo'));
+    async function base64OrUrlToBlob(src) {
+      if (String(src || '').startsWith('data:')) {
+        const res = await fetch(src);
+        return await res.blob();
       }
+      const res = await fetch(src);
+      return await res.blob();
+    }
+
+    async function sharePhoto(idx) {
+      const item = GALLERY_ITEMS.filter(g => activeGalCat === 'all' || String(g.Category || '') === activeGalCat)[idx];
+      if (!item || !item.Image_URL) return;
+      const src = String(item.Image_URL);
+      const title = item.Title || 'AS Law Firm & Associates';
+      const url = getPhotoShareUrl(item);
+
+      // 1. Mobile / supporting browsers: share the actual image file directly
+      try {
+        const rawBlob = await base64OrUrlToBlob(src);
+        const ext = (rawBlob.type && rawBlob.type.split('/')[1]) || 'png';
+        const file = new File([rawBlob], `AS-Law-Firm-${Date.now()}.${ext}`, { type: rawBlob.type || 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title, text: `${title} — AS Law Firm & Associates` });
+          if (window.asNotify) asNotify('Photo shared successfully.', 'success', 'Shared');
+          return;
+        }
+      } catch (e) {
+        // User cancelled share or browser blocked file share -> fall through to clipboard copy
+      }
+
+      // 2. Desktop / iframe: copy the actual photo (PNG Blob) to clipboard
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          const pngBlob = await sourceToPngBlob(src);
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+          if (window.asNotify) asNotify('Actual photo copied to clipboard! Paste anywhere (Ctrl+V).', 'success', 'Photo Copied');
+          return;
+        }
+      } catch (e) {
+        // ClipboardItem blocked by iframe sandbox or CORS -> fall through to base64/URL copy
+      }
+
+      // 3. Final fallback: copy the raw Base64 image data / Image URL itself
+      iframeSafeCopy(src)
+        .then(() => {
+          if (window.asNotify) asNotify('Image data copied to clipboard.', 'success', 'Copied');
+        })
+        .catch(() => {
+          if (window.asNotify) asNotify(`Photo link: ${url}`, 'warning', 'Share Photo');
+        });
     }
     function checkSharedPhotoParam() {
       const params = new URLSearchParams(window.location.search);
