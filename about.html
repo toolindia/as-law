@@ -473,6 +473,172 @@
     .counsel-strip { flex-direction: column; align-items: flex-start; }
   }
 
+
+  /* === IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM SYSTEM (GOOGLE SITES READY) === */
+  #as-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999995;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .as-toast {
+    pointer-events: auto;
+    background: var(--teal-950, #061D1B);
+    color: #FFFFFF;
+    border-left: 4px solid var(--gold-500, #B89352);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 16px 40px rgba(6, 29, 27, 0.32);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .as-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  .as-toast.success { border-left-color: #2E9E5B; }
+  .as-toast.error { border-left-color: #D9484F; }
+  .as-toast.warning { border-left-color: #DFB04C; }
+  .as-toast.info { border-left-color: var(--gold-500, #B89352); }
+  .as-toast-body { flex: 1; }
+  .as-toast-title {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold-300, #DFC38D);
+    margin-bottom: 2px;
+  }
+  .as-toast.success .as-toast-title { color: #7EE2A8; }
+  .as-toast.error .as-toast-title { color: #FFB3B7; }
+  .as-toast-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .as-toast-close:hover { color: #FFFFFF; }
+
+  #as-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 29, 27, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 999996;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #as-confirm-overlay.open { display: flex; }
+  .as-confirm-card {
+    background: #FFFFFF;
+    border-top: 4px solid var(--teal-800, #0D3B38);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 28px;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+  }
+  .as-confirm-card h3 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.48rem;
+    color: var(--teal-900, #0A2E2B);
+    margin-bottom: 8px;
+  }
+  .as-confirm-card p {
+    font-size: 0.9rem;
+    color: var(--ink-700, #384A48);
+    line-height: 1.58;
+    margin-bottom: 22px;
+  }
+  .as-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 600px) {
+    #as-toast-stack { top: 12px; right: 12px; left: 12px; max-width: none; }
+    .as-confirm-actions { flex-direction: column; }
+    .as-confirm-actions .btn { width: 100%; }
+  }
+
+
+  .social-row { flex-wrap: wrap; }
+  .social-link.social-wa:hover { background: #1E9E5A; border-color: #1E9E5A; color: #FFFFFF; }
+  .footer-links a { cursor: pointer; position: relative; z-index: 2; }
+  .footer-blog-item a { cursor: pointer; position: relative; z-index: 2; }
+
+
+  /* === INTERACTIVE COURTS & TRIBUNALS DIRECTORY === */
+  .courts-dir-section { background: var(--teal-50); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .courts-filter-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 24px; padding-bottom: 4px; }
+  .courts-filter-bar::-webkit-scrollbar { display: none; }
+  .court-chip {
+    flex: 0 0 auto; min-height: 40px; padding: 8px 16px; background: var(--white);
+    border: 1px solid var(--line); border-radius: 4px; font-size: 0.81rem; font-weight: 600;
+    color: var(--ink-700); white-space: nowrap; transition: all 0.2s ease; cursor: pointer;
+  }
+  .court-chip.active, .court-chip:hover { background: var(--teal-800); color: var(--white); border-color: var(--teal-800); }
+  .courts-dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cdir-card {
+    background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--teal-800);
+    border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column;
+    justify-content: space-between; text-align: left; width: 100%; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(6, 29, 27, 0.04);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
+  }
+  .cdir-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(6, 29, 27, 0.09); border-top-color: var(--gold-500); }
+  .cdir-card.is-apex { border-top-color: var(--gold-500); background: linear-gradient(180deg, var(--white) 0%, #FDFBF5 100%); }
+  .cdir-badge {
+    display: inline-block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px;
+    background: var(--teal-100); color: var(--teal-800); margin-bottom: 10px;
+  }
+  .cdir-card.is-apex .cdir-badge { background: var(--teal-800); color: var(--gold-300); }
+  .cdir-card h3 { font-family: var(--serif); font-size: 1.32rem; color: var(--teal-900); margin-bottom: 6px; line-height: 1.22; }
+  .cdir-loc { font-size: 0.78rem; color: var(--ink-500); font-weight: 600; margin-bottom: 8px; }
+  .cdir-desc { font-size: 0.85rem; color: var(--ink-700); line-height: 1.55; margin-bottom: 14px; }
+  .cdir-foot { font-size: 0.78rem; font-weight: 700; color: var(--teal-800); padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+
+  /* Court Detail Modal */
+  .court-modal-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0 20px 0; }
+  .cm-stat { background: var(--teal-50); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; }
+  .cm-stat strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-600); margin-bottom: 2px; }
+  .cm-stat span { font-size: 0.88rem; color: var(--ink-900); font-weight: 600; }
+  .cm-block { margin-bottom: 18px; }
+  .cm-block h4 { font-family: var(--serif); font-size: 1.22rem; color: var(--teal-900); margin-bottom: 6px; }
+  .cm-block p { font-size: 0.9rem; color: var(--ink-700); line-height: 1.68; }
+  .cm-list { list-style: none; display: grid; gap: 6px; margin-top: 6px; }
+  .cm-list li { font-size: 0.87rem; color: var(--ink-900); padding-left: 14px; position: relative; }
+  .cm-list li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-500); position: absolute; left: 0; top: 8px; }
+  .cm-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 960px) { .courts-dir-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) {
+    .courts-dir-grid, .court-modal-meta { grid-template-columns: 1fr; }
+    .cm-actions .btn { width: 100%; }
+  }
+
 </style>
 </head>
 <body>
@@ -481,7 +647,7 @@
     <div class="container" data-anim="text-unfold">
       <span class="kicker" style="color: var(--gold-300);">Chambers Profile &bull; Est. 14 July 2026</span>
       <h1>Institutional Architecture, Judicial Forums &amp; Branch Network</h1>
-      <p>Established on 14 July 2026 under Founding Principals Adv. Satyapal Yadav and Vivek Nainwal, AS Law Firm &amp; Associates integrates constitutional scholarship with multi-forum courtroom advocacy.</p>
+      <p>Established on 14 July 2026 under Founders And Directors Adv. Satyapal Yadav and Vivek Nainwal, AS Law Firm &amp; Associates integrates constitutional scholarship with multi-forum courtroom advocacy.</p>
     </div>
   </section>
 
@@ -503,9 +669,9 @@
 
       <div class="book-stage">
         <div class="principal-box" data-anim="book-open" data-delay="100">
-          <img id="aboutFounderImg" src="https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg" alt="Founding Principals - AS Law Firm & Associates">
+          <img id="aboutFounderImg" src="https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg" alt="Founders And Directors - AS Law Firm & Associates">
           <h3>Adv. Satyapal Yadav &amp; Vivek Nainwal</h3>
-          <div class="principal-role">Founding Principals &bull; New Delhi</div>
+          <div class="principal-role">Founders And Directors &bull; New Delhi</div>
           <div class="bar-chip" id="aboutBarDetails">Enrolled Advocate (Bar Council of Delhi) &bull; LL.B. &bull; Delhi High Court Bar Association</div>
           <p style="font-size: 0.87rem; color: var(--ink-700);">Directing constitutional writs, commercial arbitration, IPR litigation, economic offence defence, and NGT proceedings.</p>
         </div>
@@ -596,6 +762,36 @@
     </div>
   </div>
 
+  
+  <!-- INTERACTIVE COURTS & TRIBUNALS DIRECTORY (Supreme Court, North India High Courts, District Courts & Tribunals) -->
+  <section class="section courts-dir-section" id="courts-directory">
+    <div class="container">
+      <div class="section-header" data-anim="text-unfold">
+        <span class="kicker">Judicial Directory &amp; Institutional Reference</span>
+        <h2>Supreme Court, North India High Courts, District Courts &amp; Tribunals</h2>
+        <p>Select any court or tribunal below to inspect its history, constitutional basis, jurisdiction, leadership / notable judges, and official website link.</p>
+      </div>
+
+      <div class="courts-filter-bar" id="courtsFilterBar" data-anim="fade-up">
+        <button type="button" class="court-chip active" data-ctype="all">All Courts &amp; Tribunals</button>
+        <button type="button" class="court-chip" data-ctype="apex">Supreme Court</button>
+        <button type="button" class="court-chip" data-ctype="hc">North India High Courts</button>
+        <button type="button" class="court-chip" data-ctype="dc">District Courts &amp; Benches</button>
+        <button type="button" class="court-chip" data-ctype="tribunal">Tribunals (NGT, NCLAT, CBI)</button>
+      </div>
+
+      <div class="courts-dir-grid book-stage" id="courtsDirGrid"></div>
+    </div>
+  </section>
+
+  <!-- COURT DETAIL MODAL -->
+  <div class="modal-backdrop" id="courtDetailModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="modal-box" style="max-width: 780px;">
+      <button type="button" class="modal-close" onclick="document.getElementById('courtDetailModal').classList.remove('open')" aria-label="Close">&times;</button>
+      <div id="courtDetailBody"></div>
+    </div>
+  </div>
+
   <footer class="as-footer">
     <div class="container">
       <div class="footer-grid" data-anim="fade-up">
@@ -612,7 +808,7 @@
             </div>
           </div>
           <p class="footer-desc">
-            Founding Principals: Adv. Satyapal Yadav &amp; Vivek Nainwal. Constitutional reference, statutory commentary, Intellectual Property Rights, White-Collar Defence, and National Green Tribunal jurisprudence.
+            Founders And Directors: Adv. Satyapal Yadav &amp; Vivek Nainwal. Constitutional reference, statutory commentary, Intellectual Property Rights, White-Collar Defence, and National Green Tribunal jurisprudence.
           </p>
           <div class="social-row">
             <a id="socLinkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn" title="LinkedIn">
@@ -627,17 +823,19 @@
             <a id="socYoutube" href="https://www.youtube.com" target="_blank" rel="noopener" class="social-link" aria-label="YouTube" title="YouTube">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
+            <a id="socWhatsapp" href="https://wa.me/917398883532?text=Hello%20AS%20Law%20Firm%20%26%20Associates%2C%20I%20would%20like%20to%20inquire." target="_blank" rel="noopener" class="social-link social-wa" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+            </a>
           </div>
         </div>
 
         <div class="footer-col">
           <h4>Chambers Index</h4>
           <ul class="footer-links">
-            <li><a href="https://home.com" target="_top">Constitution &amp; Practice Areas</a></li>
-            <li><a href="https://about.com" target="_top">About Chambers &amp; Branches</a></li>
-            <li><a href="https://blogs.com" target="_top">Law Review &amp; Publications</a></li>
-            <li><a href="https://gallery.com" target="_top">Chambers Gallery</a></li>
-            <li><a href="https://admin.com" target="_top">Partner Admin Portal</a></li>
+            <li><a href="https://www.aslawfirm.co.in/about-us" target="_top" rel="noopener">Constitution &amp; Practice Areas</a></li>
+            <li><a href="https://www.aslawfirm.co.in/about-us" target="_top" rel="noopener">About Chambers &amp; Branches</a></li>
+            <li><a href="https://www.aslawfirm.co.in/gallery" target="_top" rel="noopener">Chambers Gallery</a></li>
+            <li><a href="https://www.aslawfirm.co.in/blog" target="_top" rel="noopener">Law Review &amp; Publications</a></li>
           </ul>
         </div>
 
@@ -646,15 +844,15 @@
           <div class="footer-blog-list" id="footerBlogs">
             <div class="footer-blog-item">
               <div class="footer-blog-cat">Constitutional Law</div>
-              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">National Green Tribunal</div>
-              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">White-Collar &amp; BNSS</div>
-              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
             </div>
           </div>
         </div>
@@ -713,7 +911,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
-    const FOOTER_BLOGS_PAGE_URL = "https://blogs.com";
+    const FOOTER_BLOGS_PAGE_URL = "https://www.aslawfirm.co.in/blog";
 
     (function initBciGate() {
       const gate = document.getElementById('bciGateOverlay');
@@ -856,6 +1054,18 @@
           if (s.facebook_url) document.getElementById('socFacebook').href = s.facebook_url;
           if (s.instagram_url) document.getElementById('socInstagram').href = s.instagram_url;
           if (s.youtube_url) document.getElementById('socYoutube').href = s.youtube_url;
+          const waEl = document.getElementById('socWhatsapp');
+          if (waEl) {
+            if (s.whatsapp_url) {
+              waEl.href = s.whatsapp_url;
+            } else if (s.phones) {
+              const firstNum = String(s.phones).split(',')[0].replace(/[^0-9]/g, '');
+              if (firstNum.length >= 10) {
+                const fullNum = firstNum.length === 10 ? '91' + firstNum : firstNum;
+                waEl.href = 'https://wa.me/' + fullNum;
+              }
+            }
+          }
           if (s.hq_address) document.getElementById('ftAddress').textContent = s.hq_address;
           if (s.email) {
             const em = document.getElementById('ftEmail');
@@ -888,7 +1098,7 @@
         Branch_Email: "advocatesatyapal95@gmail.com",
         Is_HQ: "Yes",
         Lawyer_Name: "Adv. Satyapal Yadav & Vivek Nainwal",
-        Lawyer_Designation: "Founding Principals | LL.B. | Bar Council of Delhi",
+        Lawyer_Designation: "Founders And Directors | LL.B. | Bar Council of Delhi",
         Lawyer_Bio: "Directing multi-forum litigation and statutory advisory across Delhi High Court, District Courts, NCLT, NGT, and coordinated Supreme Court representation.",
         Lawyer_Photo_URL: "https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg",
         Map_Query: "B-151 Dayanand Colony Lajpat Nagar IV New Delhi 110024"
@@ -954,5 +1164,451 @@
       } catch (e) {}
     })();
   </script>
+
+  <!-- IFRAME-SAFE ON-SCREEN NOTIFICATION STACK & CONFIRM MODAL -->
+  <div id="as-toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <div id="as-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="asConfirmTitle">
+    <div class="as-confirm-card">
+      <h3 id="asConfirmTitle">Confirm Action</h3>
+      <p id="asConfirmMsg">Are you sure you want to proceed?</p>
+      <div class="as-confirm-actions">
+        <button type="button" class="btn btn-outline" id="asConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="asConfirmOk" style="background:#A51D24; border-color:#A51D24;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // === GLOBAL IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM ENGINE ===
+    // Replaces native browser alert() / confirm() dialogs that are blocked or show "github.io says" inside Google Sites iframes.
+    (function () {
+      window.asNotify = function (message, type = 'info', title = '') {
+        let stack = document.getElementById('as-toast-stack');
+        if (!stack) {
+          stack = document.createElement('div');
+          stack.id = 'as-toast-stack';
+          document.body.appendChild(stack);
+        }
+        const titles = { success: 'Success', error: 'Notice / Error', warning: 'Attention', info: 'Chambers Notice' };
+        const el = document.createElement('div');
+        el.className = 'as-toast ' + type;
+        el.innerHTML = `
+          <div class="as-toast-body">
+            <span class="as-toast-title">${escapeHTML(title || titles[type] || 'Notice')}</span>
+            <div>${escapeHTML(String(message || ''))}</div>
+          </div>
+          <button type="button" class="as-toast-close" aria-label="Dismiss">&times;</button>
+        `;
+        stack.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+
+        const dismiss = () => {
+          el.classList.remove('show');
+          setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+        };
+        el.querySelector('.as-toast-close').addEventListener('click', dismiss);
+        setTimeout(dismiss, type === 'error' ? 5500 : 3800);
+      };
+
+      window.asConfirm = function (message, title = 'Confirm Action', okLabel = 'Confirm') {
+        return new Promise((resolve) => {
+          const overlay = document.getElementById('as-confirm-overlay');
+          const msgEl = document.getElementById('asConfirmMsg');
+          const titleEl = document.getElementById('asConfirmTitle');
+          const okBtn = document.getElementById('asConfirmOk');
+          const cancelBtn = document.getElementById('asConfirmCancel');
+          if (!overlay) return resolve(true);
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          okBtn.textContent = okLabel;
+          overlay.classList.add('open');
+
+          const cleanup = (result) => {
+            overlay.classList.remove('open');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(result);
+          };
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      };
+
+      // Override native alert() so nothing ever triggers a blocked "github.io says" popup
+      window.alert = function (msg) {
+        window.asNotify(msg, 'info', 'Notice');
+      };
+
+      // Override showToast if present (used in ADMIN.txt)
+      window.showToast = function (msg, type = 'info') {
+        const lower = String(msg || '').toLowerCase();
+        if (lower.includes('error') || lower.includes('fail') || lower.includes('invalid')) type = 'error';
+        else if (lower.includes('success') || lower.includes('saved') || lower.includes('published') || lower.includes('synchronized') || lower.includes('updated')) type = 'success';
+        window.asNotify(msg, type);
+      };
+    })();
+  </script>
+
+
+  <script>
+    const COURTS_DIRECTORY = [
+      {
+        id: "sci",
+        type: "apex",
+        badge: "Apex Constitutional Court",
+        name: "Supreme Court of India",
+        location: "Tilak Marg, New Delhi - 110001",
+        established: "28 January 1950",
+        website: "https://www.sci.gov.in",
+        shortDesc: "Highest court of appeal and final interpreter of the Constitution of India under Articles 124–147.",
+        story: "Inaugurated on 28 January 1950 in the Chamber of Princes of the Parliament House before moving to its iconic Indo-British building on Tilak Marg in 1958, the Supreme Court succeeded the Federal Court of India and the Judicial Committee of the Privy Council. It stands as a Court of Record (Art. 129) whose declared law is binding on all courts within India (Art. 141).",
+        judgesNote: "Sanctioned strength: 34 Judges (including the Chief Justice of India). Because bench composition and Chief Justice appointments rotate periodically, please verify the live roster and cause lists directly on the official website.",
+        notable: "Key Constitutional Doctrines: Basic Structure (Kesavananda Bharati, 1973), Right to Privacy (K.S. Puttaswamy, 2017), Due Process & Personal Liberty (Maneka Gandhi, 1978).",
+        jurisdiction: [
+          "Original Federal Jurisdiction (Article 131) between Union and States",
+          "Fundamental Rights Writ Jurisdiction (Article 32)",
+          "Appellate & Special Leave Petitions (Articles 132–136)",
+          "Advisory Jurisdiction on Presidential Reference (Article 143)"
+        ]
+      },
+      {
+        id: "dhc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "High Court of Delhi",
+        location: "Sher Shah Road, New Delhi - 110503",
+        established: "31 October 1966",
+        website: "https://delhihighcourt.nic.in",
+        shortDesc: "Constitutional High Court exercising original civil/commercial, IPR, and writ jurisdiction over NCT of Delhi.",
+        story: "Established on 31 October 1966 under the Delhi High Court Act, 1966, the Delhi High Court is one of India's premier commercial and constitutional courts. It was among the first High Courts in India to create a dedicated Intellectual Property Division (IPD) following the abolition of the IPAB.",
+        judgesNote: "Headed by the Chief Justice and companion Puisne Judges. For current sitting Judges and Division/Single Bench rosters, consult the official Delhi High Court portal.",
+        notable: "Jurisdiction Highlights: Dedicated IP Division, Commercial Division, Arbitration petitions, and Writ jurisdiction under Article 226/227.",
+        jurisdiction: [
+          "Ordinary Original Civil Jurisdiction (above pecuniary threshold)",
+          "Dedicated Intellectual Property Rights (IPR) Division",
+          "Writ Jurisdiction (Articles 226 & 227) over NCT of Delhi authorities",
+          "Appellate jurisdiction over all Delhi District & Sessions Courts"
+        ]
+      },
+      {
+        id: "ahc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "High Court of Judicature at Allahabad",
+        location: "Prayagraj (Principal Seat), Uttar Pradesh",
+        established: "17 March 1866",
+        website: "https://www.allahabadhighcourt.in",
+        shortDesc: "One of India's oldest and largest High Courts, with Principal Seat at Prayagraj and a Bench at Lucknow.",
+        story: "Originally established as the High Court of Judicature for the North-Western Provinces at Agra in 1866 and shifted to Allahabad (now Prayagraj) in 1869, it holds one of the largest sanctioned judicial strengths in the world and a rich heritage of landmark constitutional jurisprudence.",
+        judgesNote: "Headed by the Chief Justice of Allahabad High Court with Principal Seat Judges at Prayagraj and Bench Judges at Lucknow. Live judge rosters are published on the official website.",
+        notable: "Jurisdiction Highlights: Covers the entire state of Uttar Pradesh (shared between Prayagraj Principal Seat and Lucknow Bench).",
+        jurisdiction: [
+          "Plenary Writ Jurisdiction (Articles 226 & 227) across Uttar Pradesh",
+          "Civil, Criminal, Service, Tax & Constitutional appeals",
+          "Supervisory control over all District Courts in UP"
+        ]
+      },
+      {
+        id: "ahc-lucknow",
+        type: "dc",
+        badge: "High Court Bench",
+        name: "Lucknow Bench (Allahabad High Court)",
+        location: "Gomti Nagar, Lucknow, Uttar Pradesh",
+        established: "1948 (Amalgamation Order)",
+        website: "https://www.allahabadhighcourt.in",
+        shortDesc: "Permanent Bench of the Allahabad High Court exercising jurisdiction over the Awadh districts of Uttar Pradesh.",
+        story: "Formed through the United Provinces High Courts (Amalgamation) Order, 1948, the Lucknow Bench serves the historic Awadh region and houses modern digital courtrooms in Gomti Nagar, handling high-stakes administrative, service, writ, and criminal matters arising from the state capital and adjoining districts.",
+        judgesNote: "Presided over by Senior Judge and assigned companion Judges of the Allahabad High Court. Consult the official portal for current bench rosters.",
+        notable: "Districts Covered: Lucknow, Barabanki, Rae Bareli, Sitapur, Hardoi, Unnao, Ayodhya (Faizabad), Sultanpur, Pratapgarh, Gonda, Bahraich, Shravasti, Balrampur, and Ambedkar Nagar.",
+        jurisdiction: [
+          "Writ Petitions (Article 226) originating in Awadh jurisdiction",
+          "Criminal & Civil Appeals from subordinate courts of the region",
+          "State government service and regulatory litigation"
+        ]
+      },
+      {
+        id: "phhc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "Punjab and Haryana High Court",
+        location: "Sector 1, Capitol Complex, Chandigarh",
+        established: "15 August 1947 (Chandigarh from 1955)",
+        website: "https://highcourtchd.gov.in",
+        shortDesc: "Common High Court for the States of Punjab, Haryana, and the Union Territory of Chandigarh.",
+        story: "Designed by renowned architect Le Corbusier as part of Chandigarh's UNESCO World Heritage Capitol Complex, the Punjab and Haryana High Court serves as the common constitutional court for two states and the Union Territory of Chandigarh.",
+        judgesNote: "Headed by the Chief Justice and companion Judges. Current sitting Judge list and daily cause lists are available on the official website.",
+        notable: "Jurisdiction Highlights: Punjab, Haryana, and UT of Chandigarh—major hub for agrarian, constitutional, corporate, and criminal appellate litigation.",
+        jurisdiction: [
+          "Writ Jurisdiction (Articles 226 & 227) for Punjab, Haryana & Chandigarh",
+          "Criminal, Civil, Service & Land Acquisition appeals",
+          "Matrimonial, Commercial & Company law matters"
+        ]
+      },
+      {
+        id: "rhc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "Rajasthan High Court",
+        location: "Jodhpur (Principal Seat) & Jaipur Bench",
+        established: "29 August 1949",
+        website: "https://hcraj.nic.in",
+        shortDesc: "High Court for the State of Rajasthan with Principal Seat at Jodhpur and a permanent Bench at Jaipur.",
+        story: "Inaugurated in August 1949 following the integration of the princely states of Rajputana, the Rajasthan High Court operates out of its grand new heritage-inspired complex in Jodhpur and its permanent bench at Jaipur.",
+        judgesNote: "Headed by the Chief Justice of Rajasthan High Court. Check the official hcraj.nic.in portal for current Judges at Jodhpur and Jaipur.",
+        notable: "Jurisdiction Highlights: Complete territorial jurisdiction over the State of Rajasthan.",
+        jurisdiction: [
+          "Constitutional Writs (Articles 226 & 227) across Rajasthan",
+          "Civil, Criminal, Mining, Environmental & Revenue appeals",
+          "Arbitration and Commercial Court appeals"
+        ]
+      },
+      {
+        id: "hphc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "High Court of Himachal Pradesh",
+        location: "Ravenswood, Shimla - 171001",
+        established: "25 January 1971",
+        website: "https://hphighcourt.nic.in",
+        shortDesc: "High Court for the State of Himachal Pradesh seated in Shimla.",
+        story: "Established on the day Himachal Pradesh attained full statehood in 1971, the High Court sits at Ravenswood in Shimla and plays a vital role in environmental, hydroelectric, land, and constitutional jurisprudence across the Himalayan region.",
+        judgesNote: "Headed by the Chief Justice and companion Judges. Live roster details are published on the official High Court portal.",
+        notable: "Jurisdiction Highlights: State of Himachal Pradesh, including hydroelectric, forest, and municipal governance disputes.",
+        jurisdiction: [
+          "Writ Petitions & Public Interest Litigation (Articles 226 & 227)",
+          "Original Civil Jurisdiction & Commercial matters",
+          "Criminal & Civil Appellate Jurisdiction"
+        ]
+      },
+      {
+        id: "ukhc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "High Court of Uttarakhand",
+        location: "Mallital, Nainital - 263002",
+        established: "9 November 2000",
+        website: "https://highcourtofuttarakhand.gov.in",
+        shortDesc: "High Court for the State of Uttarakhand located in the historic hill town of Nainital.",
+        story: "Carved out of the Allahabad High Court when Uttarakhand became a separate state in November 2000, the High Court occupies a historic Gothic building in Nainital and is widely noted for landmark rulings on riverine ecology and Himalayan conservation.",
+        judgesNote: "Headed by the Chief Justice and companion Judges. Check the official portal for current Judges and bench assignments.",
+        notable: "Jurisdiction Highlights: Entire State of Uttarakhand across Garhwal and Kumaon divisions.",
+        jurisdiction: [
+          "Constitutional & Environmental Writ Petitions (Art. 226)",
+          "Civil, Criminal, Service & Tax appeals",
+          "Supervisory control over Uttarakhand District Judiciary"
+        ]
+      },
+      {
+        id: "jklhc",
+        type: "hc",
+        badge: "North India High Court",
+        name: "High Court of Jammu & Kashmir and Ladakh",
+        location: "Srinagar (Summer) & Jammu (Winter)",
+        established: "26 March 1928",
+        website: "https://jkhighcourt.nic.in",
+        shortDesc: "Common High Court for the Union Territories of Jammu & Kashmir and Ladakh.",
+        story: "One of North India's oldest High Courts, established in 1928, it functions from two scenic wings in Srinagar and Jammu, delivering constitutional, commercial, and criminal justice across both Union Territories.",
+        judgesNote: "Headed by the Chief Justice and companion Judges. Verify the live Judge roster on the official jkhighcourt.nic.in portal.",
+        notable: "Jurisdiction Highlights: Union Territory of Jammu & Kashmir and Union Territory of Ladakh.",
+        jurisdiction: [
+          "Writ Jurisdiction (Articles 226 & 227) across J&K and Ladakh",
+          "Civil, Criminal & Preventive Detention petitions",
+          "Appellate and Arbitration jurisdiction"
+        ]
+      },
+      {
+        id: "varanasi-dc",
+        type: "dc",
+        badge: "District Court",
+        name: "Varanasi District Court (District & Sessions Court)",
+        location: "Kutchery, Varanasi, Uttar Pradesh",
+        established: "Colonial Era Civil & Sessions Establishment",
+        website: "https://varanasi.dcourts.gov.in",
+        shortDesc: "Principal Civil and Sessions Court for Varanasi district under the Allahabad High Court.",
+        story: "Located at Kutchery in the historic city of Varanasi, the District and Sessions Court handles a vast docket of civil suits, land/property disputes, matrimonial litigation, commercial disputes, and criminal sessions trials in eastern Uttar Pradesh.",
+        judgesNote: "Headed by the District & Sessions Judge alongside Additional District Judges, Chief Judicial Magistrate, and Civil Judges. Check the eCourts portal for current judicial officers.",
+        notable: "Jurisdiction Highlights: Varanasi District under supervisory jurisdiction of the High Court of Judicature at Allahabad.",
+        jurisdiction: [
+          "Original Civil Suits, Title Disputes & Injunctions",
+          "Criminal Sessions Trials & Bail Applications (BNSS 2023)",
+          "Commercial Court, Family Court & MACT matters"
+        ]
+      },
+      {
+        id: "saket-dc",
+        type: "dc",
+        badge: "District Court (Delhi)",
+        name: "Saket District Court Complex",
+        location: "Sector 6, Pushp Vihar, Saket, New Delhi - 110017",
+        established: "28 August 2010",
+        website: "https://southdelhi.dcourts.gov.in",
+        shortDesc: "Major District & Sessions Court Complex serving South and South-East Delhi (near Lajpat Nagar IV HQ).",
+        story: "Inaugurated in August 2010 as a modern architectural court complex in South Delhi, Saket District Court serves both South and South-East Delhi judicial districts—handling high-value commercial suits, civil disputes, and economic/criminal trials right near AS Law Firm's Lajpat Nagar IV headquarters.",
+        judgesNote: "Presided over by the Principal District & Sessions Judges (South and South-East) along with ADJs, Commercial Judges, and Magistrates. Current postings are on the eCourts portal.",
+        notable: "Proximity: Located close to Dayanand Colony / Lajpat Nagar IV, New Delhi.",
+        jurisdiction: [
+          "Civil, Commercial & Summary Suits (Order XXXVII CPC)",
+          "Criminal Trials, Anticipatory & Regular Bail (BNSS 2023)",
+          "Family Courts, Rent Controller & Motor Accident Claims"
+        ]
+      },
+      {
+        id: "rouse-dc",
+        type: "dc",
+        badge: "District Court (Delhi)",
+        name: "Rouse Avenue District Court Complex",
+        location: "Deen Dayal Upadhyay Marg, New Delhi - 110002",
+        established: "9 April 2019",
+        website: "https://rouseavenue.dcourts.gov.in",
+        shortDesc: "Dedicated court complex in Central Delhi housing Special CBI, ED (PMLA), MP/MLA, and Labour Courts.",
+        story: "Inaugurated in 2019 on Deen Dayal Upadhyay Marg, Rouse Avenue Court is a key focal point in India for white-collar crime, anti-corruption, and economic offence litigation, housing dedicated Special Judges for CBI, Prevention of Corruption Act, ED/PMLA, and MP/MLA trials.",
+        judgesNote: "Headed by the Principal District & Sessions Judge-cum-Special Judge (PC Act) (CBI), alongside Special CBI/ED Judges and Labour Judges. Live roster available on eCourts.",
+        notable: "Core Relevance: Primary Delhi trial hub for White-Collar Crime, CBI, PMLA, and Labour adjudication.",
+        jurisdiction: [
+          "Special CBI & Prevention of Corruption Act Trials",
+          "Enforcement Directorate (ED / PMLA) Scheduled Offence Matters",
+          "Special Courts for MP/MLA matters & Labour Tribunals"
+        ]
+      },
+      {
+        id: "ngt",
+        type: "tribunal",
+        badge: "Statutory Tribunal",
+        name: "National Green Tribunal (NGT)",
+        location: "Faridkot House, Copernicus Marg, New Delhi - 110001",
+        established: "18 October 2010",
+        website: "https://www.greentribunal.gov.in",
+        shortDesc: "Specialized environmental tribunal established under the NGT Act, 2010 with Principal Bench in New Delhi.",
+        story: "Created to ensure expeditious disposal of cases relating to environmental protection and conservation of forests and natural resources, the NGT makes India one of the few nations worldwide with a dedicated environmental court. Its Principal Bench sits at Faridkot House, New Delhi, with four Zonal Benches (Bhopal, Pune, Kolkata, Chennai).",
+        judgesNote: "Chaired by a Chairperson (retired Judge of the Supreme Court or Chief Justice of a High Court) alongside Judicial and Expert Members. Check the official site for current benches.",
+        notable: "Core Principles (Section 20): Sustainable Development, Precautionary Principle, and Polluter Pays Principle.",
+        jurisdiction: [
+          "Original Applications under Section 14 (Seven Scheduled Environmental Acts)",
+          "Relief & Compensation for environmental damage (Section 15)",
+          "Appeals against Environmental Clearances & CPCB/SPCB orders (Section 16)"
+        ]
+      },
+      {
+        id: "nclat",
+        type: "tribunal",
+        badge: "Appellate Tribunal",
+        name: "National Company Law Appellate Tribunal (NCLAT)",
+        location: "Mahanagar Doorsanchar Sadan, CGO Complex, Lodhi Road, New Delhi",
+        established: "1 June 2016",
+        website: "https://nclat.nic.in",
+        shortDesc: "Appellate tribunal for NCLT (Companies Act & IBC), Competition Commission of India (CCI), and NFRA orders.",
+        story: "Constituted under Section 410 of the Companies Act, 2013, the NCLAT hears appeals against orders passed by the National Company Law Tribunal (NCLT), Insolvency and Bankruptcy Board of India (IBBI), Competition Commission of India (CCI), and National Financial Reporting Authority (NFRA), with its Principal Bench in New Delhi and a bench in Chennai.",
+        judgesNote: "Headed by a Chairperson along with Judicial and Technical Members. Verify current Chairperson and Bench Members on nclat.nic.in.",
+        notable: "Direct statutory appeal lies from NCLAT to the Supreme Court of India under Section 62 of the IBC and Section 423 of the Companies Act.",
+        jurisdiction: [
+          "Insolvency & Bankruptcy Code (IBC 2016) Appeals (Section 61)",
+          "Companies Act, 2013 Appeals (Mergers, Oppression & Mismanagement)",
+          "Competition Commission of India (CCI) Appeals"
+        ]
+      },
+      {
+        id: "cbi-tribunal",
+        type: "tribunal",
+        badge: "Special Court / Economic Tribunal",
+        name: "Special CBI Courts & Anti-Corruption Tribunal Forum (CBU / CBI)",
+        location: "Rouse Avenue Court Complex, New Delhi & State Capitals",
+        established: "Delhi Special Police Establishment Act, 1946",
+        website: "https://rouseavenue.dcourts.gov.in",
+        shortDesc: "Specialized courts trying offences investigated by the CBI, banking frauds, and Prevention of Corruption Act matters.",
+        story: "Constituted under the Prevention of Corruption Act, 1988 and the Delhi Special Police Establishment (DSPE) Act, 1946, Special CBI Courts (and Central agency benches dealing with CBU / bank-fraud prosecutions) adjudicate high-value white-collar crimes, corporate financial frauds, and statutory corruption charges across India.",
+        judgesNote: "Presided over by notified Special Judges (District & Sessions Judge rank). Check the respective District Court eCourts portal for current Special Judge postings.",
+        notable: "Covers scheduled offences investigated by central agencies with appellate remedies before the High Court and Supreme Court.",
+        jurisdiction: [
+          "Prevention of Corruption Act, 1988 Trials",
+          "CBI-investigated Economic, Banking & Corporate Fraud cases",
+          "Bail, Discharge & Quashing coordination before High Courts"
+        ]
+      }
+    ];
+
+    function renderCourtsDirectory(filterType = 'all') {
+      const grid = document.getElementById('courtsDirGrid');
+      if (!grid) return;
+      const items = COURTS_DIRECTORY.filter(c => filterType === 'all' ? true : c.type === filterType);
+      grid.innerHTML = items.map((c, idx) => `
+        <button type="button" class="cdir-card interactive-card ${c.type === 'apex' ? 'is-apex' : ''}" data-anim="book-open" data-delay="${(idx % 3) * 45}" onclick="openCourtModal('${c.id}')">
+          <div>
+            <span class="cdir-badge">${escapeHTML(c.badge)}</span>
+            <h3>${escapeHTML(c.name)}</h3>
+            <div class="cdir-loc">${escapeHTML(c.location)}</div>
+            <p class="cdir-desc">${escapeHTML(c.shortDesc)}</p>
+          </div>
+          <div class="cdir-foot">
+            <span>Est. ${escapeHTML(c.established)}</span>
+            <span>Inspect Details &rarr;</span>
+          </div>
+        </button>
+      `).join('');
+      if (typeof observeAnimations === 'function') observeAnimations(grid);
+    }
+
+    window.openCourtModal = function(courtId) {
+      const c = COURTS_DIRECTORY.find(item => item.id === courtId);
+      if (!c) return;
+      const body = document.getElementById('courtDetailBody');
+      body.innerHTML = `
+        <span class="cdir-badge">${escapeHTML(c.badge)}</span>
+        <h2 id="cmTitle" style="font-family:var(--serif); font-size:clamp(1.55rem, 3vw, 2.05rem); color:var(--teal-900); margin-bottom:6px;">${escapeHTML(c.name)}</h2>
+        <div class="court-modal-meta">
+          <div class="cm-stat"><strong>Seat / Location</strong><span>${escapeHTML(c.location)}</span></div>
+          <div class="cm-stat"><strong>Established</strong><span>${escapeHTML(c.established)}</span></div>
+        </div>
+        <div class="cm-block">
+          <h4>History &amp; Institutional Background</h4>
+          <p>${escapeHTML(c.story)}</p>
+        </div>
+        <div class="cm-block">
+          <h4>Judges &amp; Bench Composition</h4>
+          <p>${escapeHTML(c.judgesNote)}</p>
+        </div>
+        <div class="cm-block">
+          <h4>Jurisdiction &amp; Matters</h4>
+          <ul class="cm-list">${c.jurisdiction.map(j => `<li>${escapeHTML(j)}</li>`).join('')}</ul>
+        </div>
+        <div class="cm-block">
+          <h4>Notable Highlights</h4>
+          <p>${escapeHTML(c.notable)}</p>
+        </div>
+        <div class="cm-actions">
+          <a href="${escapeHTML(c.website)}" target="_blank" rel="noopener" class="btn btn-primary">Visit Official Website &rarr;</a>
+          <button type="button" class="btn btn-outline" onclick="shareCourt('${escapeHTML(c.name)}', '${escapeHTML(c.website)}')">Share Court Details</button>
+        </div>
+      `;
+      document.getElementById('courtDetailModal').classList.add('open');
+    };
+
+    window.shareCourt = function(name, url) {
+      const shareText = `${name} — Official Portal: ${url} | Reference via AS Law Firm & Associates (https://www.aslawfirm.co.in)`;
+      if (navigator.share) {
+        navigator.share({ title: name, text: shareText, url }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText).then(() => {
+          if (window.asNotify) asNotify(`${name} details copied for sharing.`, 'success', 'Shared');
+        });
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCourtsDirectory('all');
+      const bar = document.getElementById('courtsFilterBar');
+      if (bar) {
+        bar.querySelectorAll('.court-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bar.querySelectorAll('.court-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCourtsDirectory(btn.getAttribute('data-ctype'));
+          });
+        });
+      }
+    });
+  </script>
+
 </body>
 </html>
