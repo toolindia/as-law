@@ -485,58 +485,34 @@
   .hero-portrait-wrap { display: flex; justify-content: center; align-items: flex-end; }
   .hero-portrait-frame {
     width: 100%;
-    max-width: 390px;
+    max-width: 370px;
     background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(223, 195, 141, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-bottom: none;
     border-radius: 8px 8px 0 0;
-    padding: 12px 12px 14px 12px;
+    padding: 12px 12px 0 12px;
     position: relative;
   }
   .hero-portrait-frame img {
     width: 100%;
-    height: clamp(300px, 38vw, 400px);
+    height: clamp(320px, 42vw, 435px);
     object-fit: cover;
     object-position: top center;
-    border-radius: 5px;
-    display: block;
+    border-radius: 5px 5px 0 0;
   }
   .hero-nameplate {
-    margin-top: 12px;
-    background: linear-gradient(180deg, rgba(6, 29, 27, 0.96) 0%, rgba(10, 46, 43, 0.98) 100%);
-    border: 1px solid rgba(223, 195, 141, 0.42);
-    border-top: 3px solid var(--gold-500);
-    padding: 14px 16px;
-    border-radius: 5px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-  }
-  .hero-nameplate strong { display: block; font-family: var(--serif); font-size: 1.18rem; color: var(--white); line-height: 1.25; }
-  .hero-nameplate .np-sub { display: block; font-size: 0.7rem; color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-top: 2px; margin-bottom: 8px; }
-  .hero-edu-list {
-    list-style: none;
-    border-top: 1px solid rgba(223, 195, 141, 0.22);
-    padding-top: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .hero-edu-list li {
-    font-size: 0.74rem;
-    color: rgba(255, 255, 255, 0.88);
-    line-height: 1.4;
-    padding-left: 11px;
-    position: relative;
-  }
-  .hero-edu-list li::before {
-    content: "";
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--gold-500);
     position: absolute;
-    left: 0;
-    top: 7px;
+    bottom: 14px;
+    left: 22px;
+    right: 22px;
+    background: rgba(6, 29, 27, 0.92);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(223, 195, 141, 0.38);
+    padding: 10px 14px;
+    border-radius: 4px;
   }
+  .hero-nameplate strong { display: block; font-family: var(--serif); font-size: 1.12rem; color: var(--white); }
+  .hero-nameplate span { font-size: 0.7rem; color: var(--gold-300); text-transform: uppercase; letter-spacing: 0.1em; }
 
   /* KEY METRICS BAR */
   .metrics-bar { background: var(--white); border-bottom: 1px solid var(--line); box-shadow: 0 4px 16px rgba(6, 29, 27, 0.04); }
@@ -802,7 +778,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy" data-anim="text-unfold">
-        <div class="hero-pill"><img src="https://i.pinimg.com/736x/1b/08/ec/1b08ecc5e1a514ab350ef1f31baf1d6d.jpg" alt="AS Law Firm Logo" style="width:22px; height:22px; object-fit:contain; border-radius:3px; background:#fff; padding:1px;"> AS Law Firm &amp; Associates &bull; Est. 14 July 2026</div>
+        <div class="hero-pill">AS Law Firm &amp; Associates &bull; Est. 14 July 2026</div>
         <h1>Constitutional Law, <span>Statutory Reference</span> &amp; Chambers Portal</h1>
         <p class="hero-lead">
           Led by Founding Principals <strong>Adv. Satyapal Yadav</strong> and <strong>Vivek Nainwal</strong>, AS Law Firm &amp; Associates maintains an institutional reference across the Constitution of India, Intellectual Property Rights (IPR), White-Collar Crime &amp; Investigations, National Green Tribunal (NGT) jurisprudence, and 19 practice verticals.
@@ -821,13 +797,7 @@
           <img id="heroFounderImg" src="https://i.pinimg.com/736x/7f/9e/40/7f9e40db85ed0797b6b6a51b1bee3704.jpg" alt="Adv. Satyapal Yadav - AS Law Firm & Associates">
           <div class="hero-nameplate">
             <strong>Adv. Satyapal Yadav &amp; Vivek Nainwal</strong>
-            <span class="np-sub">Founding Principals &bull; New Delhi Chambers</span>
-            <ul class="hero-edu-list">
-              <li><strong>Adv. Satyapal Yadav (Academic Credentials):</strong></li>
-              <li>LL.B. &mdash; University of Allahabad</li>
-              <li>Master&rsquo;s &mdash; Banaras Hindu University (BHU)</li>
-              <li>Post Graduate Diploma in Cyber Security &amp; Law &mdash; Delhi University</li>
-            </ul>
+            <span>Founding Principals &bull; New Delhi Chambers</span>
           </div>
         </div>
       </div>
@@ -920,9 +890,7 @@
           <h3>Chambers Directory (BCI Rule 36)</h3>
           <div class="dir-row">
             <div class="dir-k">Founding Principals</div>
-            <div class="dir-v">
-              <strong>Adv. Satyapal Yadav</strong> (LL.B., University of Allahabad; Master&rsquo;s Pursuing, Banaras Hindu University; Post Graduate Diploma in Cyber Security &amp; Law, Delhi University) &amp; <strong>Vivek Nainwal</strong>
-            </div>
+            <div class="dir-v">Adv. Satyapal Yadav &amp; Vivek Nainwal</div>
           </div>
           <div class="dir-row">
             <div class="dir-k">Bar Council Enrollment &amp; Qualification</div>
@@ -1022,8 +990,10 @@
       <div class="footer-grid" data-anim="fade-up">
         <div>
           <div class="footer-brand-row">
-            <div class="footer-side-logo" aria-hidden="true" style="overflow:hidden; padding:2px; background:#FFFFFF;">
-              <img src="https://i.pinimg.com/736x/1b/08/ec/1b08ecc5e1a514ab350ef1f31baf1d6d.jpg" alt="AS Law Firm &amp; Associates Logo" style="width:100%; height:100%; object-fit:contain; border-radius:2px;">
+            <div class="footer-side-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3V21M5 7H19M7 7L4 13H10L7 7ZM17 7L14 13H20L17 7ZM8 21H16" stroke="#DFC38D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <div>
               <div class="footer-brand-title">AS Law Firm &amp; Associates</div>
