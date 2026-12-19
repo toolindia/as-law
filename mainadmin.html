@@ -453,13 +453,122 @@
   @media (max-width: 900px) { .c-grid { grid-template-columns: 1fr; } }
   @media (max-width: 580px) { .f-two { grid-template-columns: 1fr; } }
 
+
+  /* === IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM SYSTEM (GOOGLE SITES READY) === */
+  #as-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999995;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .as-toast {
+    pointer-events: auto;
+    background: var(--teal-950, #061D1B);
+    color: #FFFFFF;
+    border-left: 4px solid var(--gold-500, #B89352);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 16px 40px rgba(6, 29, 27, 0.32);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .as-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  .as-toast.success { border-left-color: #2E9E5B; }
+  .as-toast.error { border-left-color: #D9484F; }
+  .as-toast.warning { border-left-color: #DFB04C; }
+  .as-toast.info { border-left-color: var(--gold-500, #B89352); }
+  .as-toast-body { flex: 1; }
+  .as-toast-title {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold-300, #DFC38D);
+    margin-bottom: 2px;
+  }
+  .as-toast.success .as-toast-title { color: #7EE2A8; }
+  .as-toast.error .as-toast-title { color: #FFB3B7; }
+  .as-toast-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .as-toast-close:hover { color: #FFFFFF; }
+
+  #as-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 29, 27, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 999996;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #as-confirm-overlay.open { display: flex; }
+  .as-confirm-card {
+    background: #FFFFFF;
+    border-top: 4px solid var(--teal-800, #0D3B38);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 28px;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+  }
+  .as-confirm-card h3 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.48rem;
+    color: var(--teal-900, #0A2E2B);
+    margin-bottom: 8px;
+  }
+  .as-confirm-card p {
+    font-size: 0.9rem;
+    color: var(--ink-700, #384A48);
+    line-height: 1.58;
+    margin-bottom: 22px;
+  }
+  .as-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 600px) {
+    #as-toast-stack { top: 12px; right: 12px; left: 12px; max-width: none; }
+    .as-confirm-actions { flex-direction: column; }
+    .as-confirm-actions .btn { width: 100%; }
+  }
+
 </style>
 </head>
 <body>
 
   <section class="auth-wrap" id="authScreen">
     <div class="auth-box">
-      <span class="kicker"><img src="https://i.pinimg.com/736x/1b/08/ec/1b08ecc5e1a514ab350ef1f31baf1d6d.jpg" alt="Logo" style="width:20px; height:20px; object-fit:contain; border-radius:3px; background:#fff; padding:1px; border:1px solid var(--line);"> Partner Portal</span>
+      <span class="kicker">Partner Portal</span>
       <h1>AS Law Firm Console</h1>
       <p style="font-size: 0.88rem; color: var(--ink-500); margin-bottom: 20px;">Enter your Partner Security Key to manage publications, gallery uploads, regional branches, and client briefs.</p>
       <form id="loginForm">
@@ -475,12 +584,9 @@
 
   <section class="container console-wrap" id="adminShell">
     <div class="console-head">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <img src="https://i.pinimg.com/736x/1b/08/ec/1b08ecc5e1a514ab350ef1f31baf1d6d.jpg" alt="AS Law Firm Logo" style="width:42px; height:42px; object-fit:contain; border-radius:4px; background:#FFFFFF; padding:2px; border:1.5px solid var(--gold-500);">
-        <div>
-          <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-300);">AS Law Firm &amp; Associates</div>
-          <h1 style="font-size: 1.55rem; color: var(--white);">Chambers Database Console</h1>
-        </div>
+      <div>
+        <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-300);">AS Law Firm &amp; Associates</div>
+        <h1 style="font-size: 1.55rem; color: var(--white);">Chambers Database Console</h1>
       </div>
       <div style="display: flex; gap: 8px;">
         <button type="button" class="btn btn-ghost-light" style="min-height: 38px; padding: 7px 14px; font-size: 0.8rem;" onclick="refreshAllAdminData()">Sync</button>
@@ -504,7 +610,7 @@
           <div class="fg"><label>Category *</label><input type="text" id="bCategory" class="fc" required value="Constitutional Law"></div>
           <div class="f-two">
             <div class="fg"><label>Author Name</label><input type="text" id="bAuthor" class="fc" value="Adv. Satyapal Yadav"></div>
-            <div class="fg"><label>Author Role &amp; Qualification</label><input type="text" id="bRole" class="fc" value="Founding Principal | LL.B. (Univ. of Allahabad), Master's Pursuing (BHU), PG Diploma in Cyber Security & Law (DU)"></div>
+            <div class="fg"><label>Author Role &amp; Qualification</label><input type="text" id="bRole" class="fc" value="Founding Principal | LL.B. | Bar Council of Delhi"></div>
           </div>
           <div class="fg"><label>Summary *</label><textarea id="bSummary" class="fc" rows="2" required></textarea></div>
           <div class="fg"><label>Full Article Body *</label><textarea id="bContent" class="fc" rows="5" required></textarea></div>
@@ -606,8 +712,10 @@
       <div class="footer-grid" data-anim="fade-up">
         <div>
           <div class="footer-brand-row">
-            <div class="footer-side-logo" aria-hidden="true" style="overflow:hidden; padding:2px; background:#FFFFFF;">
-              <img src="https://i.pinimg.com/736x/1b/08/ec/1b08ecc5e1a514ab350ef1f31baf1d6d.jpg" alt="AS Law Firm &amp; Associates Logo" style="width:100%; height:100%; object-fit:contain; border-radius:2px;">
+            <div class="footer-side-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3V21M5 7H19M7 7L4 13H10L7 7ZM17 7L14 13H20L17 7ZM8 21H16" stroke="#DFC38D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <div>
               <div class="footer-brand-title">AS Law Firm &amp; Associates</div>
@@ -1011,9 +1119,16 @@
     }
 
     async function deleteItem(sheetName, id) {
-      if (!confirm('Delete this record permanently?')) return;
+      const ok = await asConfirm('This record will be permanently removed from Google Sheets.', 'Delete Record', 'Yes, Delete');
+      if (!ok) return;
+      showToast('Deleting record...', 'info');
       const res = await apiPost({ action: 'deleteRecord', sheetName, id });
-      if (res.status === 'success') await refreshAllAdminData();
+      if (res.status === 'success') {
+        await refreshAllAdminData();
+        showToast('Record deleted successfully.', 'success');
+      } else {
+        showToast(res.message || 'Delete failed.', 'error');
+      }
     }
 
     document.getElementById('blogForm').addEventListener('submit', async (e) => {
@@ -1116,5 +1231,92 @@
       }).catch(() => {});
     }
   </script>
+
+  <!-- IFRAME-SAFE ON-SCREEN NOTIFICATION STACK & CONFIRM MODAL -->
+  <div id="as-toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <div id="as-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="asConfirmTitle">
+    <div class="as-confirm-card">
+      <h3 id="asConfirmTitle">Confirm Action</h3>
+      <p id="asConfirmMsg">Are you sure you want to proceed?</p>
+      <div class="as-confirm-actions">
+        <button type="button" class="btn btn-outline" id="asConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="asConfirmOk" style="background:#A51D24; border-color:#A51D24;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // === GLOBAL IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM ENGINE ===
+    // Replaces native browser alert() / confirm() dialogs that are blocked or show "github.io says" inside Google Sites iframes.
+    (function () {
+      window.asNotify = function (message, type = 'info', title = '') {
+        let stack = document.getElementById('as-toast-stack');
+        if (!stack) {
+          stack = document.createElement('div');
+          stack.id = 'as-toast-stack';
+          document.body.appendChild(stack);
+        }
+        const titles = { success: 'Success', error: 'Notice / Error', warning: 'Attention', info: 'Chambers Notice' };
+        const el = document.createElement('div');
+        el.className = 'as-toast ' + type;
+        el.innerHTML = `
+          <div class="as-toast-body">
+            <span class="as-toast-title">${escapeHTML(title || titles[type] || 'Notice')}</span>
+            <div>${escapeHTML(String(message || ''))}</div>
+          </div>
+          <button type="button" class="as-toast-close" aria-label="Dismiss">&times;</button>
+        `;
+        stack.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+
+        const dismiss = () => {
+          el.classList.remove('show');
+          setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+        };
+        el.querySelector('.as-toast-close').addEventListener('click', dismiss);
+        setTimeout(dismiss, type === 'error' ? 5500 : 3800);
+      };
+
+      window.asConfirm = function (message, title = 'Confirm Action', okLabel = 'Confirm') {
+        return new Promise((resolve) => {
+          const overlay = document.getElementById('as-confirm-overlay');
+          const msgEl = document.getElementById('asConfirmMsg');
+          const titleEl = document.getElementById('asConfirmTitle');
+          const okBtn = document.getElementById('asConfirmOk');
+          const cancelBtn = document.getElementById('asConfirmCancel');
+          if (!overlay) return resolve(true);
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          okBtn.textContent = okLabel;
+          overlay.classList.add('open');
+
+          const cleanup = (result) => {
+            overlay.classList.remove('open');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(result);
+          };
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      };
+
+      // Override native alert() so nothing ever triggers a blocked "github.io says" popup
+      window.alert = function (msg) {
+        window.asNotify(msg, 'info', 'Notice');
+      };
+
+      // Override showToast if present (used in ADMIN.txt)
+      window.showToast = function (msg, type = 'info') {
+        const lower = String(msg || '').toLowerCase();
+        if (lower.includes('error') || lower.includes('fail') || lower.includes('invalid')) type = 'error';
+        else if (lower.includes('success') || lower.includes('saved') || lower.includes('published') || lower.includes('synchronized') || lower.includes('updated')) type = 'success';
+        window.asNotify(msg, type);
+      };
+    })();
+  </script>
+
 </body>
 </html>
