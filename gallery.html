@@ -448,6 +448,121 @@
   @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 580px) { .gal-grid { grid-template-columns: 1fr; } }
 
+
+  /* === IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM SYSTEM (GOOGLE SITES READY) === */
+  #as-toast-stack {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999995;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(380px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  .as-toast {
+    pointer-events: auto;
+    background: var(--teal-950, #061D1B);
+    color: #FFFFFF;
+    border-left: 4px solid var(--gold-500, #B89352);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: 0 16px 40px rgba(6, 29, 27, 0.32);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  }
+  .as-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  .as-toast.success { border-left-color: #2E9E5B; }
+  .as-toast.error { border-left-color: #D9484F; }
+  .as-toast.warning { border-left-color: #DFB04C; }
+  .as-toast.info { border-left-color: var(--gold-500, #B89352); }
+  .as-toast-body { flex: 1; }
+  .as-toast-title {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold-300, #DFC38D);
+    margin-bottom: 2px;
+  }
+  .as-toast.success .as-toast-title { color: #7EE2A8; }
+  .as-toast.error .as-toast-title { color: #FFB3B7; }
+  .as-toast-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .as-toast-close:hover { color: #FFFFFF; }
+
+  #as-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 29, 27, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 999996;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #as-confirm-overlay.open { display: flex; }
+  .as-confirm-card {
+    background: #FFFFFF;
+    border-top: 4px solid var(--teal-800, #0D3B38);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 28px;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+    font-family: var(--sans, 'Plus Jakarta Sans', sans-serif);
+  }
+  .as-confirm-card h3 {
+    font-family: var(--serif, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.48rem;
+    color: var(--teal-900, #0A2E2B);
+    margin-bottom: 8px;
+  }
+  .as-confirm-card p {
+    font-size: 0.9rem;
+    color: var(--ink-700, #384A48);
+    line-height: 1.58;
+    margin-bottom: 22px;
+  }
+  .as-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 600px) {
+    #as-toast-stack { top: 12px; right: 12px; left: 12px; max-width: none; }
+    .as-confirm-actions { flex-direction: column; }
+    .as-confirm-actions .btn { width: 100%; }
+  }
+
+
+  .social-row { flex-wrap: wrap; }
+  .social-link.social-wa:hover { background: #1E9E5A; border-color: #1E9E5A; color: #FFFFFF; }
+  .footer-links a { cursor: pointer; position: relative; z-index: 2; }
+  .footer-blog-item a { cursor: pointer; position: relative; z-index: 2; }
+
 </style>
 </head>
 <body>
@@ -478,6 +593,10 @@
       <div class="lightbox-cap">
         <h3 id="lbTitle" style="font-size: 1.4rem; margin-bottom: 4px;"></h3>
         <p id="lbDesc" style="font-size: 0.88rem; color: rgba(255,255,255,0.78);"></p>
+        <div style="margin-top:12px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" id="lbShareBtn" class="btn btn-gold" style="min-height:38px; padding:7px 16px; font-size:0.82rem;">Share This Photo</button>
+          <a id="lbWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-ghost-light" style="min-height:38px; padding:7px 16px; font-size:0.82rem;">WhatsApp</a>
+        </div>
       </div>
     </div>
   </div>
@@ -515,7 +634,7 @@
             </div>
           </div>
           <p class="footer-desc">
-            Founding Principals: Adv. Satyapal Yadav &amp; Vivek Nainwal. Constitutional reference, statutory commentary, Intellectual Property Rights, White-Collar Defence, and National Green Tribunal jurisprudence.
+            Founders And Directors: Adv. Satyapal Yadav &amp; Vivek Nainwal. Constitutional reference, statutory commentary, Intellectual Property Rights, White-Collar Defence, and National Green Tribunal jurisprudence.
           </p>
           <div class="social-row">
             <a id="socLinkedin" href="https://www.linkedin.com" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn" title="LinkedIn">
@@ -530,17 +649,19 @@
             <a id="socYoutube" href="https://www.youtube.com" target="_blank" rel="noopener" class="social-link" aria-label="YouTube" title="YouTube">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
+            <a id="socWhatsapp" href="https://wa.me/917398883532?text=Hello%20AS%20Law%20Firm%20%26%20Associates%2C%20I%20would%20like%20to%20inquire." target="_blank" rel="noopener" class="social-link social-wa" aria-label="WhatsApp" title="WhatsApp">
+              <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+            </a>
           </div>
         </div>
 
         <div class="footer-col">
           <h4>Chambers Index</h4>
           <ul class="footer-links">
-            <li><a href="https://home.com" target="_top">Constitution &amp; Practice Areas</a></li>
-            <li><a href="https://about.com" target="_top">About Chambers &amp; Branches</a></li>
-            <li><a href="https://blogs.com" target="_top">Law Review &amp; Publications</a></li>
-            <li><a href="https://gallery.com" target="_top">Chambers Gallery</a></li>
-            <li><a href="https://admin.com" target="_top">Partner Admin Portal</a></li>
+            <li><a href="https://www.aslawfirm.co.in/about-us" target="_top" rel="noopener">Constitution &amp; Practice Areas</a></li>
+            <li><a href="https://www.aslawfirm.co.in/about-us" target="_top" rel="noopener">About Chambers &amp; Branches</a></li>
+            <li><a href="https://www.aslawfirm.co.in/gallery" target="_top" rel="noopener">Chambers Gallery</a></li>
+            <li><a href="https://www.aslawfirm.co.in/blog" target="_top" rel="noopener">Law Review &amp; Publications</a></li>
           </ul>
         </div>
 
@@ -549,15 +670,15 @@
           <div class="footer-blog-list" id="footerBlogs">
             <div class="footer-blog-item">
               <div class="footer-blog-cat">Constitutional Law</div>
-              <a href="https://blogs.com" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Articles 32, 136 and 226 of the Constitution of India: Writ Remedies &amp; SLPs</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">National Green Tribunal</div>
-              <a href="https://blogs.com" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Article 21 and Article 48A: Constitutional Foundations of Environmental Law</a>
             </div>
             <div class="footer-blog-item">
               <div class="footer-blog-cat">White-Collar &amp; BNSS</div>
-              <a href="https://blogs.com" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
+              <a href="https://www.aslawfirm.co.in/blog" target="_top">Article 20(3), Article 22 and BNSS 2023: Procedural Safeguards in Inquiries</a>
             </div>
           </div>
         </div>
@@ -616,7 +737,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzITicbyLveZchUYuRg3urNLEwVmRC2urjHhh-UhaOXdUl1dtcQ76dQl9yFyumF4YWXhA/exec";
-    const FOOTER_BLOGS_PAGE_URL = "https://blogs.com";
+    const FOOTER_BLOGS_PAGE_URL = "https://www.aslawfirm.co.in/blog";
 
     (function initBciGate() {
       const gate = document.getElementById('bciGateOverlay');
@@ -759,6 +880,18 @@
           if (s.facebook_url) document.getElementById('socFacebook').href = s.facebook_url;
           if (s.instagram_url) document.getElementById('socInstagram').href = s.instagram_url;
           if (s.youtube_url) document.getElementById('socYoutube').href = s.youtube_url;
+          const waEl = document.getElementById('socWhatsapp');
+          if (waEl) {
+            if (s.whatsapp_url) {
+              waEl.href = s.whatsapp_url;
+            } else if (s.phones) {
+              const firstNum = String(s.phones).split(',')[0].replace(/[^0-9]/g, '');
+              if (firstNum.length >= 10) {
+                const fullNum = firstNum.length === 10 ? '91' + firstNum : firstNum;
+                waEl.href = 'https://wa.me/' + fullNum;
+              }
+            }
+          }
           if (s.hq_address) document.getElementById('ftAddress').textContent = s.hq_address;
           if (s.email) {
             const em = document.getElementById('ftEmail');
@@ -802,6 +935,7 @@
             <div class="gal-cat">${escapeHTML(item.Category || 'Chambers Archive')}</div>
             <h3>${escapeHTML(item.Title || 'AS Law Firm & Associates')}</h3>
             ${item.Caption ? `<p>${escapeHTML(item.Caption)}</p>` : ''}
+            <button type="button" class="btn btn-outline" style="min-height:36px; padding:5px 12px; font-size:0.76rem; margin-top:10px;" onclick="event.stopPropagation(); sharePhoto(${idx});">Share Photo</button>
           </figcaption>
         </figure>
       `).join('');
@@ -849,5 +983,92 @@
       renderGallery();
     })();
   </script>
+
+  <!-- IFRAME-SAFE ON-SCREEN NOTIFICATION STACK & CONFIRM MODAL -->
+  <div id="as-toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <div id="as-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="asConfirmTitle">
+    <div class="as-confirm-card">
+      <h3 id="asConfirmTitle">Confirm Action</h3>
+      <p id="asConfirmMsg">Are you sure you want to proceed?</p>
+      <div class="as-confirm-actions">
+        <button type="button" class="btn btn-outline" id="asConfirmCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="asConfirmOk" style="background:#A51D24; border-color:#A51D24;">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // === GLOBAL IFRAME-SAFE ON-SCREEN NOTIFICATION & CONFIRM ENGINE ===
+    // Replaces native browser alert() / confirm() dialogs that are blocked or show "github.io says" inside Google Sites iframes.
+    (function () {
+      window.asNotify = function (message, type = 'info', title = '') {
+        let stack = document.getElementById('as-toast-stack');
+        if (!stack) {
+          stack = document.createElement('div');
+          stack.id = 'as-toast-stack';
+          document.body.appendChild(stack);
+        }
+        const titles = { success: 'Success', error: 'Notice / Error', warning: 'Attention', info: 'Chambers Notice' };
+        const el = document.createElement('div');
+        el.className = 'as-toast ' + type;
+        el.innerHTML = `
+          <div class="as-toast-body">
+            <span class="as-toast-title">${escapeHTML(title || titles[type] || 'Notice')}</span>
+            <div>${escapeHTML(String(message || ''))}</div>
+          </div>
+          <button type="button" class="as-toast-close" aria-label="Dismiss">&times;</button>
+        `;
+        stack.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+
+        const dismiss = () => {
+          el.classList.remove('show');
+          setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+        };
+        el.querySelector('.as-toast-close').addEventListener('click', dismiss);
+        setTimeout(dismiss, type === 'error' ? 5500 : 3800);
+      };
+
+      window.asConfirm = function (message, title = 'Confirm Action', okLabel = 'Confirm') {
+        return new Promise((resolve) => {
+          const overlay = document.getElementById('as-confirm-overlay');
+          const msgEl = document.getElementById('asConfirmMsg');
+          const titleEl = document.getElementById('asConfirmTitle');
+          const okBtn = document.getElementById('asConfirmOk');
+          const cancelBtn = document.getElementById('asConfirmCancel');
+          if (!overlay) return resolve(true);
+
+          titleEl.textContent = title;
+          msgEl.textContent = message;
+          okBtn.textContent = okLabel;
+          overlay.classList.add('open');
+
+          const cleanup = (result) => {
+            overlay.classList.remove('open');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+            resolve(result);
+          };
+          okBtn.onclick = () => cleanup(true);
+          cancelBtn.onclick = () => cleanup(false);
+        });
+      };
+
+      // Override native alert() so nothing ever triggers a blocked "github.io says" popup
+      window.alert = function (msg) {
+        window.asNotify(msg, 'info', 'Notice');
+      };
+
+      // Override showToast if present (used in ADMIN.txt)
+      window.showToast = function (msg, type = 'info') {
+        const lower = String(msg || '').toLowerCase();
+        if (lower.includes('error') || lower.includes('fail') || lower.includes('invalid')) type = 'error';
+        else if (lower.includes('success') || lower.includes('saved') || lower.includes('published') || lower.includes('synchronized') || lower.includes('updated')) type = 'success';
+        window.asNotify(msg, type);
+      };
+    })();
+  </script>
+
 </body>
 </html>
