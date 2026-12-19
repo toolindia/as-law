@@ -1096,36 +1096,73 @@
       document.getElementById('articleModal').classList.remove('open');
     }
 
+
+    function iframeSafeCopy(text) {
+      return new Promise((resolve, reject) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(resolve).catch(() => fallbackCopy(text, resolve, reject));
+        } else {
+          fallbackCopy(text, resolve, reject);
+        }
+      });
+    }
+
+    function fallbackCopy(text, resolve, reject) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('Copy blocked'));
+      } catch (err) {
+        reject(err);
+      }
+    }
+
     function getArticleShareUrl(b) {
       const id = encodeURIComponent(b.ID || b.Headline || 'article');
-      const base = window.location.href.split('#')[0].split('?')[0];
-      return `${base}?article=${id}`;
+      return `https://www.aslawfirm.co.in/blog?article=${id}`;
+    }
+
+    function copyAndNotify(text, url, msg) {
+      iframeSafeCopy(text).then(() => {
+        if (window.asNotify) asNotify(msg, 'success', 'Link Copied');
+      }).catch(() => {
+        if (window.asNotify) asNotify(`Manual copy link: ${url}`, 'warning', 'Share Link');
+      });
     }
 
     function shareArticle(idx) {
       const b = getFilteredBlogs()[idx];
       if (!b) return;
       const url = getArticleShareUrl(b);
-      const text = `${b.Headline} — AS Law Firm & Associates`;
+      const text = `${b.Headline} — AS Law Firm & Associates\n${url}`;
       if (navigator.share) {
-        navigator.share({ title: b.Headline, text, url }).catch(() => {});
+        navigator.share({ title: b.Headline, text: `${b.Headline} — AS Law Firm & Associates`, url })
+          .catch(() => copyAndNotify(text, url, 'Direct share link copied to clipboard.'));
       } else {
-        navigator.clipboard.writeText(`${text}\n${url}`).then(() => {
-          asNotify('Direct share link for this article copied to clipboard.', 'success', 'Link Copied');
-        }).catch(() => {
-          asNotify(url, 'info', 'Share Link');
-        });
+        copyAndNotify(text, url, 'Direct share link copied to clipboard.');
       }
     }
 
     function copyCitation(btn, headline) {
-      const base = window.location.href.split('#')[0].split('?')[0];
-      const url = `${base}?article=${encodeURIComponent(headline)}`;
-      navigator.clipboard.writeText(`${headline} — AS Law Firm & Associates (${url})`).then(() => {
+      const url = `https://www.aslawfirm.co.in/blog?article=${encodeURIComponent(headline)}`;
+      const text = `${headline} — AS Law Firm & Associates (${url})`;
+      iframeSafeCopy(text).then(() => {
         const orig = btn.textContent;
         btn.textContent = 'Copied';
-        asNotify('Citation link copied to clipboard.', 'success', 'Copied');
+        if (window.asNotify) asNotify('Citation link copied to clipboard.', 'success', 'Copied');
         setTimeout(() => { btn.textContent = orig; }, 1800);
+      }).catch(() => {
+        if (window.asNotify) asNotify(`Manual copy link: ${url}`, 'warning', 'Copy Link');
       });
     }
 
