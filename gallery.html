@@ -943,12 +943,85 @@
       observeAnimations(grid);
     }
 
+
+    function iframeSafeCopy(text) {
+      return new Promise((resolve, reject) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(resolve).catch(() => fallbackCopy(text, resolve, reject));
+        } else {
+          fallbackCopy(text, resolve, reject);
+        }
+      });
+    }
+
+    function fallbackCopy(text, resolve, reject) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 99999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error('Copy blocked'));
+      } catch (err) {
+        reject(err);
+      }
+    }
+
+    function getPhotoShareUrl(item) {
+      return `https://www.aslawfirm.co.in/gallery?photo=${encodeURIComponent(item.ID || item.Title || 'photo')}`;
+    }
+
+    function sharePhoto(idx) {
+      const item = GALLERY_ITEMS.filter(g => activeGalCat === 'all' || String(g.Category || '') === activeGalCat)[idx];
+      if (!item) return;
+      const url = getPhotoShareUrl(item);
+      const title = item.Title || 'AS Law Firm & Associates';
+      const text = `${title} — AS Law Firm & Associates\n${url}`;
+
+      if (navigator.share) {
+        navigator.share({ title, text: `${title} — AS Law Firm & Associates`, url })
+          .catch(() => {
+            iframeSafeCopy(text)
+              .then(() => asNotify('Photo link copied to clipboard.', 'success', 'Link Copied'))
+              .catch(() => asNotify(`Manual copy: ${url}`, 'warning', 'Share Photo'));
+          });
+      } else {
+        iframeSafeCopy(text)
+          .then(() => asNotify('Photo link copied to clipboard.', 'success', 'Link Copied'))
+          .catch(() => asNotify(`Manual copy: ${url}`, 'warning', 'Share Photo'));
+      }
+    }
+    function checkSharedPhotoParam() {
+      const params = new URLSearchParams(window.location.search);
+      const target = params.get('photo');
+      if (!target) return;
+      const decoded = decodeURIComponent(target).toLowerCase();
+      const idx = GALLERY_ITEMS.findIndex(i => String(i.ID || '').toLowerCase() === decoded || String(i.Title || '').toLowerCase() === decoded);
+      if (idx !== -1) {
+        activeGalCat = 'all';
+        renderGallery();
+        setTimeout(() => openLightbox(idx), 250);
+      }
+    }
+
     function openLightbox(idx) {
       const item = GALLERY_ITEMS.filter(g => activeGalCat === 'all' || String(g.Category || '') === activeGalCat)[idx];
       if (!item) return;
       document.getElementById('lbImg').src = item.Image_URL;
       document.getElementById('lbTitle').textContent = item.Title || '';
       document.getElementById('lbDesc').textContent = item.Caption || '';
+      const shareUrl = getPhotoShareUrl(item);
+      const lbShare = document.getElementById('lbShareBtn');
+      const lbWa = document.getElementById('lbWaBtn');
+      if (lbShare) lbShare.onclick = () => sharePhoto(idx);
+      if (lbWa) lbWa.href = `https://wa.me/?text=${encodeURIComponent((item.Title || 'AS Law Firm Gallery') + ' — ' + shareUrl)}`;
       document.getElementById('lightbox').classList.add('open');
     }
 
@@ -981,6 +1054,7 @@
         }
       } catch (e) {}
       renderGallery();
+      checkSharedPhotoParam();
     })();
   </script>
 
